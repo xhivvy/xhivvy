@@ -128,8 +128,8 @@ a.g-head[aria-current="page"], .g.current > .g-head { background: color-mix(in s
 
 /* banner with artwork */
 .banner { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,10,25,0.92) 0%, rgba(6,10,25,0.7) 45%, rgba(6,10,25,0.05) 100%), linear-gradient(0deg, rgba(6,10,25,0.85), transparent 45%); }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 72%; }
+.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,10,25,0.9) 0%, rgba(6,10,25,0.74) 38%, rgba(6,10,25,0.3) 60%, rgba(6,10,25,0) 80%), linear-gradient(0deg, rgba(6,10,25,0.75), transparent 40%); }
 .banner .wrap { position: relative; z-index: 1; padding-top: 70px; padding-bottom: 38px; display: flex; flex-direction: column; gap: 12px; }
 .eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sec); }
 .banner h1 { font-weight: 600; font-size: clamp(2.2rem, 4.2vw, 3.3rem); line-height: 1.05; letter-spacing: -.015em; color: #fff; max-width: 18ch; }
@@ -296,7 +296,7 @@ a.card:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); tran
 /* home hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); min-height: 520px; display: flex; align-items: flex-end; }
 .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,10,25,0.94) 0%, rgba(6,10,25,0.55) 50%, rgba(6,10,25,0) 100%), linear-gradient(0deg, rgba(6,10,25,1) 0%, transparent 35%); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,10,25,0.92) 0%, rgba(6,10,25,0.66) 40%, rgba(6,10,25,0.15) 62%, rgba(6,10,25,0) 78%), linear-gradient(0deg, rgba(6,10,25,1) 0%, transparent 30%); }
 .hero .wrap { position: relative; z-index: 1; padding-top: 110px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 16px; }
 .hero h1 { font-weight: 600; font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1.02; letter-spacing: -.02em; color: #fff; max-width: 14ch; }
 .hero .lede { font-size: 1.1rem; color: #cdd4ee; max-width: 56ch; }
@@ -336,3 +336,8 @@ a.chip { text-decoration: none; padding: 6px 14px; font-size: .84rem; }
 a.chip:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
 
 .grid.quick { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* note for today */
+.card.note { padding: 22px 24px; }
+.card.note p { font-family: var(--display); font-size: 1.22rem; line-height: 1.5; color: #fff; max-width: 62ch; }
+.card.note .k { margin-top: 10px; }
