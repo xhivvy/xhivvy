@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation course · Joana's Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="animation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g" style="--g: var(--c-coding)"><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g current" style="--g: var(--c-animation)" open><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html" aria-current="page">Course map</a><ul class="sub"><li><a href="#about">About this course</a></li><li><a href="#map">Course map</a></li><li><a href="#anatomy">Anatomy of an animation</a></li><li><a href="#two-ways">Two ways to drive it</a></li><li><a href="#saving">Saving & sharing</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#cheats">Cheat sheet</a></li></ul></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Animation <i>·</i> Course map</span></header>
+<header class="banner"><img src="assets/art/animation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Animation course · learning matplotlib</span><h1>Animating physics with <em>Python</em></h1><p class="lede">A course in eight parts, from the first <code>plt.plot</code> to quantum wave packets, built while learning from Francisco Moura's lectures. Every example is runnable, and every animation was produced by the code beside it, drawn in the site's dark plot style (Part 1 shows how).</p></div></header><div class="wrap"><article class="content"><section class="s" id="about"><header><span class="eyebrow">Start here</span><h2>About this course</h2></header><div class="prose"><p>I'm learning to animate physics in Python. This course follows the order of the lectures I'm learning from: plotting foundations, first animations, collisions, vectors and rotated objects, pendulums and friction, then the numerical methods behind simulations (Euler to RK4, Verlet, Boris) and field and quantum simulations (finite differences, Crank–Nicolson, split-step Fourier, Monte Carlo). The last part applies all of it to physics from my own labs.</p></div><p class="credit">Based on Francisco Moura's lecture series <i>Introduction to Python and Matplotlib</i> and his numerical-methods tutorials. The code is adapted, re-run and commented in my own words; every GIF here was produced by the code shown above it.</p></section><section class="s" id="map"><header><span class="eyebrow">Parts</span><h2>Course map</h2></header><div class="grid"><a class="card" href="anim-foundations.html"><span class="k">Part 1</span><h3>Foundations</h3><p>Python essentials, NumPy, the eight basic plot types, reading data tables, subplots, saving figures. (Lectures 1, 1.5, 2)</p><span class="go">Open →</span></a><a class="card" href="anim-first.html"><span class="k">Part 2</span><h3>First animations</h3><p>FuncAnimation, growing curves, moving markers, a two-panel motion vs graph view, Jupyter and saving. (Lectures 2–3)</p><span class="go">Open →</span></a><a class="card" href="anim-collisions.html"><span class="k">Part 3</span><h3>Collisions</h3><p>Elastic and inelastic collisions in 1D, a 2D billiard with impulses, a bouncing ball with restitution. (Lecture 4)</p><span class="go">Open →</span></a><a class="card" href="anim-vectors.html"><span class="k">Part 4</span><h3>Vectors & rotation</h3><p>quiver arrows, Affine2D rotations, projectile vectors, air resistance and terminal velocity. (Lectures 4.5–5)</p><span class="go">Open →</span></a><a class="card" href="anim-mechanics.html"><span class="k">Part 5</span><h3>Pendulums & friction</h3><p>Pendulum forces, driven resonance, an inclined plane and a bowl with friction, all with Euler–Cromer. (Lectures 6–7)</p><span class="go">Open →</span></a><a class="card" href="anim-methods.html"><span class="k">Part 6</span><h3>Numerical methods</h3><p>Euler, Euler–Cromer, RK4, Adams–Bashforth, Verlet; damped spring with RK4; the Boris pusher for charged particles.</p><span class="go">Open →</span></a><a class="card" href="anim-fields.html"><span class="k">Part 7</span><h3>Waves, quantum & Monte Carlo</h3><p>1D/2D wave equations (FDTD, absorbing layers), Crank–Nicolson diffusion, split-step Schrödinger, the Potts model.</p><span class="go">Open →</span></a><a class="card" href="anim-labs.html"><span class="k">Part 8</span><h3>My labs in motion</h3><p>Standing waves, a heated rod, a diffraction sweep, a tidally locked planet and NMR precession, from my labs.</p><span class="go">Open →</span></a></div></section><section class="s" id="anatomy"><header><span class="eyebrow">Core idea</span><h2>The anatomy of every animation</h2></header><div class="prose"><p>A matplotlib animation is a flip-book: build a figure <b>once</b>, then a function you write changes what's drawn, frame by frame. <code>FuncAnimation</code> calls that function over and over.</p></div><div class="steps"><div class="step"><h4>Physics / data</h4><p>Arrays of what to show, ideally computed before animating.</p></div><div class="step"><h4>Figure, built once</h4><p>Axes, limits, labels, and <i>empty</i> artists to fill in later.</p></div><div class="step"><h4>update(frame)</h4><p>Changes those artists for frame number <code>frame</code> and returns them.</p></div><div class="step"><h4>FuncAnimation</h4><p>Calls <code>update</code> per frame; then <code>plt.show()</code> or <code>anim.save()</code>.</p></div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">the smallest complete example: a curve drawn over time</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+g = 9.81
+t = np.linspace(0, 5, 100)
+y = 0.5 * g * t**2
+
+fig, ax = plt.subplots()
+line, = ax.plot([], [], 'r', lw=2)
+ax.set_xlim(0, 5)
+ax.set_ylim(0, y.max())
+ax.set_xlabel('Time (s)')
+ax.set_ylabel('Distance fallen (m)')
+
+def update(frame):
+    line.set_data(t[:frame], y[:frame])     # reveal the curve up to this frame
+    return line,
+
+anim = FuncAnimation(fig, update, frames=len(t), interval=50, blit=True)
+plt.show()</code></pre></div></figure></section><section class="s" id="two-ways"><header><span class="eyebrow">Design choice</span><h2>Two ways to drive an animation</h2></header><div class="tbl"><table><thead><tr><th></th><th>Live state (the lectures' style)</th><th>Simulate first, animate second (my preference)</th></tr></thead><tbody><tr><td>How</td><td>Positions and velocities are <code>global</code> variables; <code>update</code> advances the physics one step and draws</td><td>A loop fills arrays with the whole trajectory; <code>update(i)</code> only looks up step <code>i</code></td></tr><tr><td>Pros</td><td>Short; feels like a real-time simulation</td><td>Can plot, check energy, or re-style without re-running; frames can skip steps; no hidden state</td></tr><tr><td>Cons</td><td><code>FuncAnimation</code> also calls <code>update</code> once to initialise, and again if you show <i>and</i> save, so the state silently advances</td><td>Needs memory for the arrays (rarely a problem)</td></tr></tbody></table></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">the same animation both ways</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="src"><code class="language-python"># live state: the physics happens inside update
+x, v = 0.0, 2.0
+def update(frame):
+    global x, v                # needed because we re-assign them
+    x += v * dt
+    ball.set_data([x], [0])
+    return ball,
+
+# simulate first: update only reads
+t = np.arange(0, 10, dt)
+x = x0 + v * t                 # or a loop that fills an array
+def update(i):
+    ball.set_data([x[i]], [0])
+    return ball,</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Tip</span><div>With live state, give <code>FuncAnimation</code> an <code>init_func</code> that resets the variables, or re-run the setup cell before saving. Otherwise the saved file starts where the on-screen animation stopped.</div></div></section><section class="s" id="saving"><header><span class="eyebrow">Output</span><h2>Saving and sharing</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">GIF, MP4 or a single frame</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre class="src"><code class="language-python">from matplotlib.animation import PillowWriter, FFMpegWriter
+
+# GIF: works everywhere (slides, websites, Teams), bigger files, 256 colours
+anim.save('wave.gif', writer=PillowWriter(fps=25), dpi=100)
+
+# MP4: small and sharp, best for PowerPoint; needs ffmpeg
+#   macOS:  brew install ffmpeg      conda: conda install -c conda-forge ffmpeg
+anim.save('wave.mp4', writer=FFMpegWriter(fps=30, bitrate=1800), dpi=200)
+
+# Save one particular frame as a still image for a report figure
+update(40)
+fig.savefig('wave_frame40.pdf')</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">rendering without a screen</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3</pre><pre class="src"><code class="language-python">import matplotlib
+matplotlib.use('Agg')          # no window: render straight to files (servers, batch jobs)
+import matplotlib.pyplot as plt</code></pre></div></figure><div class="tbl"><table><thead><tr><th>Format</th><th>Good for</th><th>Watch out for</th></tr></thead><tbody><tr><td>GIF (<code>writer='pillow'</code>)</td><td>Websites, Teams, slides; loops; no installs</td><td>Large files; 256 colours. Keep dpi ≈ 70–100, frames &lt; 200</td></tr><tr><td>MP4 (<code>writer='ffmpeg'</code>)</td><td>PowerPoint/Keynote, long or smooth videos</td><td>Needs ffmpeg (<code>brew install ffmpeg</code> / <code>conda install ffmpeg</code>)</td></tr><tr><td><code>HTML(anim.to_jshtml())</code></td><td>Viewing inside Jupyter</td><td>Every frame is stored in the notebook</td></tr></tbody></table></div></section><section class="s" id="trouble"><header><span class="eyebrow">When it breaks</span><h2>Troubleshooting</h2></header><div class="tbl"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>Only the first frame shows (Jupyter)</td><td>Inline backend draws once</td><td><code>HTML(anim.to_jshtml())</code> or <code>%matplotlib widget</code></td></tr><tr><td>Warning: animation was deleted</td><td>Not stored in a variable</td><td><code>anim = FuncAnimation(...)</code></td></tr><tr><td><code>set_data</code> complains it needs a sequence</td><td>Single numbers passed</td><td>Wrap in lists: <code>ball.set_data([x], [y])</code></td></tr><tr><td>Objects pass through each other</td><td>Collision test fires every step while overlapping</td><td>Only collide when approaching (<code>v1 &gt; v2</code>, or \(\vec v_{rel}\cdot\hat n &lt; 0\))</td></tr><tr><td>Energy grows in an oscillator</td><td>Plain Euler</td><td>Euler–Cromer, Verlet or RK4</td></tr><tr><td>Arrows of very different sizes</td><td>Each <code>quiver</code> auto-scales separately</td><td><code>scale_units='xy', angles='xy', scale=1</code> + your own display factor</td></tr><tr><td>Saved file starts mid-motion</td><td>Global state already advanced</td><td>Simulate first, or reset in <code>init_func</code></td></tr><tr><td>Text/arrows don't update with <code>blit=True</code></td><td>Not returned from <code>update</code></td><td>Return every artist that changes</td></tr><tr><td>3D or <code>ax.clear()</code> animations look wrong</td><td>Blitting can't handle full redraws</td><td><code>blit=False</code></td></tr><tr><td>MP4 save fails</td><td>ffmpeg missing</td><td>Install ffmpeg, or save a GIF</td></tr></tbody></table></div></section><section class="s" id="cheats"><header><span class="eyebrow">Reference</span><h2>What to update on each artist</h2></header><div class="tbl"><table><thead><tr><th>Artist</th><th>Create</th><th>Update</th></tr></thead><tbody><tr><td>Line</td><td><code>ln, = ax.plot([], [])</code></td><td><code>ln.set_data(x, y)</code>, <code>ln.set_ydata(y)</code></td></tr><tr><td>Marker</td><td><code>pt, = ax.plot([], [], 'o')</code></td><td><code>pt.set_data([x], [y])</code></td></tr><tr><td>Scatter</td><td><code>sc = ax.scatter(x, y)</code></td><td><code>sc.set_offsets(np.column_stack([x, y]))</code></td></tr><tr><td>Text</td><td><code>tx = ax.text(0.02, 0.9, '', transform=ax.transAxes)</code></td><td><code>tx.set_text(f'...')</code></td></tr><tr><td>Image</td><td><code>im = ax.imshow(A, vmin=…, vmax=…)</code></td><td><code>im.set_data(A_new)</code></td></tr><tr><td>Arrow (quiver)</td><td><code>q = ax.quiver(0, 0, 0, 0, scale_units='xy', angles='xy', scale=1)</code></td><td><code>q.set_offsets([x, y])</code>; <code>q.set_UVC(u, v)</code></td></tr><tr><td>Circle</td><td><code>c = ax.add_patch(Circle((0, 0), r))</code></td><td><code>c.set_center((x, y))</code></td></tr><tr><td>Rotated rectangle</td><td><code>r = ax.add_patch(Rectangle((-w/2, -h/2), w, h))</code></td><td><code>r.set_transform(Affine2D().rotate(a).translate(x, y) + ax.transData)</code></td></tr><tr><td>3D line</td><td><code>ln, = ax3d.plot([], [], [])</code></td><td><code>ln.set_data_3d(x, y, z)</code></td></tr></tbody></table></div></section><div class="pager"><a class="next" href="anim-foundations.html"><span class="k">Next →</span>Foundations</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

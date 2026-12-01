@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collisions · Animation course</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="animation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g" style="--g: var(--c-coding)"><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g current" style="--g: var(--c-animation)" open><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html" aria-current="page">3 · Collisions</a><ul class="sub"><li><a href="#one-d">1D collisions</a></li><li><a href="#billiard">2D billiard</a></li><li><a href="#bounce">Bouncing ball</a></li></ul></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Animation <i>·</i> 3 · Collisions</span></header>
+<header class="banner"><img src="assets/art/animation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Animation course · Part 3 of 8</span><h1><em>Collisions</em></h1><p class="lede">Momentum and energy conservation made visible: elastic and inelastic collisions on a track, impulses in a 2D billiard, and a bouncing ball that stops in finite time.</p></div></header><div class="wrap"><article class="content"><section class="s" id="one-d"><header><span class="eyebrow">Lecture 4</span><h2>Collisions in one dimension</h2></header><div class="prose"><p>Both kinds of collision conserve momentum. An <b>elastic</b> collision also conserves kinetic energy, which fixes both final velocities:</p></div><div class="math">\[v_1' = \frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1 + m_2}, \qquad v_2' = \frac{2m_1v_1 + (m_2 - m_1)v_2}{m_1 + m_2}\]</div><div class="prose"><p>For equal masses this reduces to swapping velocities. A <b>perfectly inelastic</b> collision sticks the bodies together: \(v_f = (m_1v_1 + m_2v_2)/(m_1 + m_2)\), and kinetic energy is lost.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">collisions_1d.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+def simulate(m1, m2, x1, x2, v1, v2, elastic=True, radius=0.5, dt=0.02, steps=300):
+    """Step two blocks along a line. Returns positions and velocities, shape (steps, 2)."""
+    X, V = np.zeros((steps, 2)), np.zeros((steps, 2))
+    stuck = False
+    for n in range(steps):
+        X[n], V[n] = (x1, x2), (v1, v2)
+        x1 += v1 * dt
+        x2 += v2 * dt
+        touching = abs(x2 - x1) &lt;= 2 * radius
+        if touching and v1 &gt; v2 and not stuck:          # in contact AND approaching
+            if elastic:      # momentum and kinetic energy both conserved
+                v1, v2 = (((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2),
+                          (2 * m1 * v1 + (m2 - m1) * v2) / (m1 + m2))
+            else:            # perfectly inelastic: only momentum conserved
+                v1 = v2 = (m1 * v1 + m2 * v2) / (m1 + m2)
+                stuck = True
+    return X, V
+
+m1, m2 = 2.0, 1.0
+runs = {'Elastic': simulate(m1, m2, 1.0, 12.0, 2.0, -1.0, elastic=True),
+        'Perfectly inelastic': simulate(m1, m2, 1.0, 12.0, 2.0, -1.0, elastic=False)}
+
+fig, axes = plt.subplots(2, 1, figsize=(8, 3.4))
+artists = []
+for ax, title in zip(axes, runs):
+    ax.set_xlim(0, 18)
+    ax.set_ylim(-0.8, 1.0)
+    ax.axis('off')
+    ax.plot([0, 18], [-0.55, -0.55], '-', color='grey', lw=2)
+    ax.set_title(title, fontsize=10, loc='left')
+    b1, = ax.plot([], [], 's', color='tab:red', ms=20)     # m1 = 2 kg
+    b2, = ax.plot([], [], 's', color='tab:blue', ms=14)    # m2 = 1 kg
+    info = ax.text(18, 0.75, '', ha='right', fontsize=9, family='monospace')
+    artists.append((b1, b2, info))
+fig.tight_layout()
+
+def update(n):
+    changed = []
+    for (b1, b2, info), (X, V) in zip(artists, runs.values()):
+        b1.set_data([X[n, 0]], [-0.1])
+        b2.set_data([X[n, 1]], [-0.2])
+        p = m1 * V[n, 0] + m2 * V[n, 1]
+        K = 0.5 * m1 * V[n, 0]**2 + 0.5 * m2 * V[n, 1]**2
+        info.set_text(f'p = {p:+.2f} kg m/s   K = {K:.2f} J')
+        changed += [b1, b2, info]
+    return changed
+
+anim = FuncAnimation(fig, update, frames=range(0, 300, 2), interval=40, blit=True)
+anim.save('collisions_1d.gif', writer=PillowWriter(fps=25), dpi=80)</code></pre></div></figure><figure class="fig"><img src="assets/course/collisions_1d.gif" alt="Same start for both: m₁ = 2 kg at 2 m/s meets m₂ = 1 kg at −1 m/s. p stays 3.00 in both; K stays 4.50 J (elastic) or drops to 1.50 J (inelastic). In the elastic case the heavy block stops dead." loading="lazy"><figcaption>Same start for both: m₁ = 2 kg at 2 m/s meets m₂ = 1 kg at −1 m/s. p stays 3.00 in both; K stays 4.50 J (elastic) or drops to 1.50 J (inelastic). In the elastic case the heavy block stops dead.</figcaption></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Only collide when approaching</span><div>Checking just <code>abs(x1 - x2) &lt;= 2*radius</code> can fire on several consecutive steps while the blocks overlap, flipping the velocities back and forth so the blocks stick or pass through each other. Adding <code>v1 &gt; v2</code> (they're closing in) fixes it.</div></div></section><section class="s" id="billiard"><header><span class="eyebrow">Lecture 4</span><h2>A 2D billiard</h2></header><div class="prose"><p>Walls flip the velocity component normal to the wall. Between balls, momentum is exchanged only along the line joining their centres, \(\hat n = (\vec r_1 - \vec r_2)/|\vec r_1 - \vec r_2|\), through a scalar impulse:</p></div><div class="math">\[J = \frac{2\,(\vec v_{rel}\cdot\hat n)\,m_1m_2}{m_1 + m_2}, \qquad \vec v_1' = \vec v_1 - \frac{J}{m_1}\hat n, \qquad \vec v_2' = \vec v_2 + \frac{J}{m_2}\hat n\]</div><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Where J comes from</span><div>Impulse along \(\hat n\) changes the velocities by \(\mp (J/m)\hat n\). An elastic collision reverses the normal relative velocity: \(\vec v_{rel}'\cdot\hat n = -\vec v_{rel}\cdot\hat n\). Substituting gives \(-\vec v_{rel}\cdot\hat n = \vec v_{rel}\cdot\hat n - J(1/m_1 + 1/m_2)\), so J above.</div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">billiard_2d.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.patches import Circle
+
+m = np.array([2.0, 1.0])                     # masses
+R, box = 0.5, 10.0                           # ball radius, box size
+pos = np.array([[2.0, 3.0], [8.0, 7.0]])     # one row per ball
+vel = np.array([[3.5, 2.0], [-3.0, -1.5]])
+dt, steps = 0.02, 400
+
+traj = np.zeros((steps, 2, 2))
+for n in range(steps):
+    traj[n] = pos
+    pos = pos + vel * dt
+    # walls: point the normal velocity component back into the box
+    vel[pos[:, 0] &lt; R, 0] = np.abs(vel[pos[:, 0] &lt; R, 0])
+    vel[pos[:, 0] &gt; box - R, 0] = -np.abs(vel[pos[:, 0] &gt; box - R, 0])
+    vel[pos[:, 1] &lt; R, 1] = np.abs(vel[pos[:, 1] &lt; R, 1])
+    vel[pos[:, 1] &gt; box - R, 1] = -np.abs(vel[pos[:, 1] &gt; box - R, 1])
+    # ball-ball: an impulse J along the line joining the centres
+    d = pos[0] - pos[1]
+    dist = np.linalg.norm(d)
+    if dist &lt;= 2 * R:
+        n_hat = d / dist
+        v_rel_n = np.dot(vel[0] - vel[1], n_hat)
+        if v_rel_n &lt; 0:                                  # approaching
+            J = 2 * v_rel_n * m[0] * m[1] / (m[0] + m[1])
+            vel[0] -= J / m[0] * n_hat
+            vel[1] += J / m[1] * n_hat
+
+fig, ax = plt.subplots(figsize=(4.6, 4.6))
+ax.set_xlim(0, box)
+ax.set_ylim(0, box)
+ax.set_aspect('equal')
+ax.set_xticks([]); ax.set_yticks([])
+balls = [ax.add_patch(Circle(traj[0, k], R, color=c, zorder=3))
+         for k, c in enumerate(['tab:red', 'tab:blue'])]
+trails = [ax.plot([], [], color=c, lw=1, alpha=0.5)[0] for c in ['tab:red', 'tab:blue']]
+fig.tight_layout()
+
+def update(n):
+    for k in range(2):
+        balls[k].set_center(traj[n, k])
+        start = max(0, n - 40)                           # last 40 positions
+        trails[k].set_data(traj[start:n + 1, k, 0], traj[start:n + 1, k, 1])
+    return balls + trails
+
+anim = FuncAnimation(fig, update, frames=range(0, steps, 2), interval=40, blit=True)
+anim.save('billiard_2d.gif', writer=PillowWriter(fps=25), dpi=72)</code></pre></div></figure><figure class="fig"><img src="assets/course/billiard_2d.gif" alt="Circle patches have their true radius, so contact looks right; trails show the last 40 steps." loading="lazy"><figcaption>Circle patches have their true radius, so contact looks right; trails show the last 40 steps.</figcaption></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Tip</span><div>Rather than <code>vel *= -1</code> at a wall, set the sign explicitly (<code>np.abs</code> on the left wall, <code>-np.abs</code> on the right). A ball that overshoots into the wall can then never get trapped flipping back and forth.</div></div></section><section class="s" id="bounce"><header><span class="eyebrow">Lecture 4</span><h2>A bouncing ball with energy loss</h2></header><div class="prose"><p>The coefficient of restitution \(e = |v'|/|v|\) removes a fraction \(1-e^2\) of the kinetic energy at each bounce, so the heights form a geometric series \(h_n = h_0e^{2n}\). Infinitely many bounces still take a finite time:</p></div><div class="math">\[T = \sqrt{\frac{2h_0}{g}}\;\frac{1+e}{1-e}\]</div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">bouncing_ball.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+g, e = 9.81, 0.8                   # gravity, coefficient of restitution
+h0, R = 10.0, 0.3                  # drop height of the ball's bottom, radius
+dt, t_max = 0.002, 14.0
+
+# --- simulate (Euler-Cromer: new velocity first, then position) ---
+t = np.arange(0, t_max, dt)
+y = np.zeros_like(t)
+yn, vn = h0, 0.0
+for i in range(len(t)):
+    y[i] = yn
+    vn -= g * dt
+    yn += vn * dt
+    if yn &lt;= 0:                    # hit the ground: reverse and damp
+        yn = 0.0
+        vn = -e * vn
+        if abs(vn) &lt; 0.05:         # too slow to bounce: it has come to rest
+            vn = 0.0
+T_stop = np.sqrt(2 * h0 / g) * (1 + e) / (1 - e)   # sum of the geometric series
+
+frames = range(0, len(t), 35)                      # every 0.07 s
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.8),
+                               gridspec_kw={'width_ratios': [1, 3]})
+ax1.set_xlim(-1, 1); ax1.set_ylim(0, 11)
+ax1.set_xticks([]); ax1.set_ylabel('height (m)')
+ax1.axhline(0, color='grey', lw=3)
+ball, = ax1.plot([], [], 'o', color='tab:green', ms=14)
+
+ax2.set_xlim(0, t_max); ax2.set_ylim(0, 11)
+ax2.set_xlabel('t (s)')
+ax2.axvline(T_stop, color='grey', ls='--', lw=1)
+ax2.text(T_stop - 0.2, 9.5, f'theory: stops at {T_stop:.1f} s', ha='right', fontsize=9, color='grey')
+trace, = ax2.plot([], [], color='tab:green', lw=1.5)
+ax2.grid(True, linestyle='--', alpha=0.4)
+fig.tight_layout()
+
+def update(i):
+    ball.set_data([0], [y[i] + R])
+    trace.set_data(t[:i + 1], y[:i + 1])
+    return ball, trace
+
+anim = FuncAnimation(fig, update, frames=frames, interval=40, blit=True)
+anim.save('bouncing_ball.gif', writer=PillowWriter(fps=25), dpi=72)</code></pre></div></figure><figure class="fig"><img src="assets/course/bouncing_ball.gif" alt="For h₀ = 10 m and e = 0.8 the series predicts 12.9 s, and the simulation comes to rest there." loading="lazy"><figcaption>For h₀ = 10 m and e = 0.8 the series predicts 12.9 s, and the simulation comes to rest there.</figcaption></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">The rest condition</span><div>A real simulation can't do infinitely many bounces: with finite <code>dt</code> the ball would jitter on the floor. Setting the velocity to zero once a bounce is slower than a threshold is a standard fix.</div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Homework from the lecture</span><div>Give the ball a horizontal velocity and add side walls. With restitution only on the floor, does the horizontal kinetic energy change?</div></div></section><div class="pager"><a href="anim-first.html"><span class="k">← Previous</span>First animations</a><a class="next" href="anim-vectors.html"><span class="k">Next →</span>Vectors & rotation</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

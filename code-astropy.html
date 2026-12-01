@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>astropy · Joana's Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="coding">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g current" style="--g: var(--c-coding)" open><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html" aria-current="page">astropy</a><ul class="sub"><li><a href="#why">Why astropy</a></li><li><a href="#units">Units & constants</a></li><li><a href="#time">Time</a></li><li><a href="#fits">FITS files</a></li><li><a href="#coords">Coordinates</a></li></ul></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Coding to learn <i>·</i> astropy</span></header>
+<header class="banner"><img src="assets/art/coding.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Coding to learn · astronomy</span><h1><em>astropy</em> essentials</h1><p class="lede">Units that check your algebra, astronomical times, FITS light-curve files and sky coordinates.</p></div></header><div class="wrap"><article class="content"><section class="s" id="why"><header><span class="eyebrow">Overview</span><h2>Why astropy</h2></header><div class="prose"><code>astropy</code> is the core package of Python astronomy. Most of the dissertation tools (lightkurve included) are built on it. The four parts used most are units, time, coordinates and file input/output.</div><figure class="code" data-lang="bash"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Terminal</span><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-bash">pip install astropy</code></pre></div></figure></section><section class="s" id="units"><header><span class="eyebrow">units</span><h2>Units and constants that check your algebra</h2></header><div class="prose"><p>Attach units to numbers and astropy carries them through every calculation. A wrong formula gives wrong units, which is an instant error check:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">units.py · needs astropy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre class="src"><code class="language-python">import numpy as np
+import astropy.units as u
+import astropy.constants as const
+
+T_star = 6400 * u.K
+R_star = 1.2 * const.R_sun
+a = 0.02 * u.au
+
+T_eq = T_star * np.sqrt(R_star / (2 * a))      # full redistribution, zero albedo
+print(T_eq.to(u.K))                            # astropy cancels R_sun against au for you
+
+P = 0.94 * u.day
+M_star = 1.2 * const.M_sun
+a_kepler = ((const.G * M_star * P**2) / (4 * np.pi**2))**(1 / 3)
+print(a_kepler.to(u.au), (a_kepler / R_star).decompose())</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Run this on your Mac</span><div>This block uses <code>astropy</code>, so it wasn't run to make this page. Install once in Terminal with <code>pip install astropy</code>. The runnable from-scratch version next to it shows what the library does under the hood.</div></div><div class="prose"><p>Without astropy, <code>scipy.constants</code> gives the same constants as plain SI numbers (this one was run):</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">constants_si.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre class="src"><code class="language-python">import numpy as np
+from scipy.constants import G, au      # plain floats in SI units
+R_sun, M_sun = 6.957e8, 1.989e30       # scipy.constants has no solar values: add them yourself
+
+T_eq = 6400 * np.sqrt(1.2 * R_sun / (2 * 0.02 * au))
+a = (G * 1.2 * M_sun * (0.94 * 86400)**2 / (4 * np.pi**2))**(1 / 3)
+print(f'T_eq = {T_eq:.0f} K, a = {a / au:.4f} au')</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-text">T_eq = 2391 K, a = 0.0200 au</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Converting</span><div><code>.to(u.km)</code> converts; <code>.value</code> strips the unit for matplotlib or SciPy; <code>.decompose()</code> simplifies ratios to dimensionless numbers.</div></div></section><section class="s" id="time"><header><span class="eyebrow">time</span><h2>Times: JD, MJD and BJD</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">times.py · needs astropy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre class="src"><code class="language-python">from astropy.time import Time
+
+t = Time('2026-12-01T12:00:00', scale='utc')
+print(t.jd, t.mjd)                       # Julian Date, Modified Julian Date
+
+# TESS times are BTJD = BJD_TDB - 2457000
+btjd = 1354.512
+t_bjd = Time(btjd + 2457000, format='jd', scale='tdb')
+print(t_bjd.iso)</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Why BJD</span><div>Light from a star reaches Earth up to ~8 minutes earlier or later depending on where Earth is in its orbit. <b>Barycentric</b> Julian Date corrects every timestamp to the Solar System's centre of mass, so transit times from different months can be compared. TESS and Kepler files are already in BJD (minus an offset: BTJD = BJD − 2457000, BKJD = BJD − 2454833).</div></div></section><section class="s" id="fits"><header><span class="eyebrow">io.fits</span><h2>Reading a TESS light-curve file</h2></header><div class="prose"><p>Astronomical data come as <b>FITS</b> files: a list of "extensions", each with a header (keywords) and data (an image or a table). lightkurve does this for you, but it's worth knowing what's underneath:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">read_fits.py · needs astropy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17</pre><pre class="src"><code class="language-python">import numpy as np
+from astropy.io import fits
+
+with fits.open('tess2018206045859-s0001-0000000100100827-0120-s_lc.fits') as hdul:
+    hdul.info()                                  # list the extensions
+    header = hdul[0].header
+    print(header['OBJECT'], header['SECTOR'])
+    data = hdul[1].data
+    t = data['TIME']
+    flux = data['PDCSAP_FLUX']
+    flux_err = data['PDCSAP_FLUX_ERR']
+    quality = data['QUALITY']
+
+good = (quality == 0) &amp; np.isfinite(flux)
+t, flux, flux_err = t[good], flux[good], flux_err[good]
+flux_err = flux_err / np.median(flux)
+flux = flux / np.median(flux)</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Byte order</span><div>FITS data are big-endian. Most NumPy maths is fine, but pandas may complain; convert with <code>np.asarray(flux, dtype=float)</code> first.</div></div></section><section class="s" id="coords"><header><span class="eyebrow">coordinates</span><h2>Sky coordinates</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">coords.py · needs astropy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre class="src"><code class="language-python">from astropy.coordinates import SkyCoord
+import astropy.units as u
+
+target = SkyCoord(ra=24.354 * u.deg, dec=-45.678 * u.deg)
+print(target.to_string('hmsdms'))
+print(target.galactic)                           # same point in galactic coordinates
+
+other = SkyCoord('01h37m30s -45d40m00s')
+print(target.separation(other).to(u.arcsec))     # angle between two objects</code></pre></div></figure></section><div class="pager"><a href="code-signals.html"><span class="k">← Previous</span>FFTs & filtering</a><a class="next" href="code-git.html"><span class="k">Next →</span>Git & GitHub</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

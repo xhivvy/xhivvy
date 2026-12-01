@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python pipeline · Dissertation · Joana's Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="dissertation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g current" style="--g: var(--c-dissertation)" open><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html" aria-current="page">Python pipeline</a><ul class="sub"><li><a href="#setup">Setup</a></li><li><a href="#download">1 · Download</a></li><li><a href="#clean">2 · Clean & detrend</a></li><li><a href="#period">3 · Find the period</a></li><li><a href="#model">4 · Transit model</a></li><li><a href="#mcmc">5 · Fit with MCMC</a></li><li><a href="#results">6 · Interpret</a></li></ul></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g" style="--g: var(--c-coding)"><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Dissertation <i>·</i> Python pipeline</span></header>
+<header class="banner"><img src="assets/art/dissertation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Dissertation · analysis</span><h1>A phase-curve <em>pipeline</em> in Python</h1><p class="lede">From downloading TESS light curves to MCMC uncertainties, step by step, with the library code and a runnable from-scratch version of each step.</p></div></header><div class="wrap"><article class="content"><section class="s" id="setup"><header><span class="eyebrow">Step 0</span><h2>Install the tools</h2></header><div class="prose"><p>The standard exoplanet stack is a handful of packages. Install them once in Terminal:</p></div><figure class="code" data-lang="bash"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Terminal</span><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-bash">pip install lightkurve batman-package emcee corner astropy</code></pre></div></figure><div class="tbl"><table><thead><tr><th>Package</th><th>Does</th></tr></thead><tbody><tr><td><code>lightkurve</code></td><td>Searches and downloads TESS/Kepler light curves; cleaning, folding, periodograms</td></tr><tr><td><code>batman-package</code></td><td>Fast, accurate transit and secondary-eclipse models (imported as <code>batman</code>)</td></tr><tr><td><code>emcee</code></td><td>MCMC sampler for parameter uncertainties</td></tr><tr><td><code>corner</code></td><td>Corner plots of MCMC samples</td></tr><tr><td><code>astropy</code></td><td>Units, times (BJD), FITS files; lightkurve uses it underneath</td></tr></tbody></table></div><div class="callout mine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="t">How this page works</span><div>Each step shows the library version I'll actually use, plus a from-scratch version in plain NumPy that was run to make the figures here. The from-scratch versions are for understanding; use the libraries for the dissertation.</div></div></section><section class="s" id="download"><header><span class="eyebrow">Step 1</span><h2>Download the light curves</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">download.py · needs lightkurve</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+import lightkurve as lk
+
+search = lk.search_lightcurve('WASP-18', mission='TESS', author='SPOC', exptime=120)
+print(search)                          # a table of every available sector
+
+lcs = search.download_all()            # bad-quality cadences are dropped by default
+lc = lcs.stitch()                      # normalise each sector and join them
+lc.plot()</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Run this on your Mac</span><div>This block uses <code>lightkurve</code>, so it wasn't run to make this page. Install once in Terminal with <code>pip install lightkurve</code>. The runnable from-scratch version next to it shows what the library does under the hood.</div></div><div class="tbl"><table><thead><tr><th>Choice</th><th>Options</th><th>Advice</th></tr></thead><tbody><tr><td><code>author</code></td><td>SPOC (2-min targets), TESS-SPOC and QLP (from full-frame images)</td><td>SPOC 2-min if it exists: best precision</td></tr><tr><td><code>exptime</code></td><td>20, 120, 200, 600, 1800 s</td><td>120 s for bright hot-Jupiter hosts</td></tr><tr><td>Flux column</td><td><code>pdcsap_flux</code> (default) or <code>sap_flux</code></td><td>Start with PDCSAP; compare with SAP to check nothing astrophysical was removed</td></tr></tbody></table></div></section><section class="s" id="clean"><header><span class="eyebrow">Step 2</span><h2>Clean and detrend</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">clean.py · needs lightkurve</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre class="src"><code class="language-python">lc = lc.remove_nans()
+# clip only UPWARD outliers (cosmic rays, flares): a symmetric clip would delete the transits
+lc = lc.remove_outliers(sigma_upper=4, sigma_lower=50)
+
+# mask transits (and eclipses) so the detrending doesn't eat them
+in_transit = lc.create_transit_mask(period=P, transit_time=t0, duration=1.5 * duration)
+flat = lc.flatten(window_length=1441, mask=in_transit)    # 1441 x 2 min ~ 2 days</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Detrending can delete the signal you want</span><div><code>flatten</code> fits a smooth curve and divides it out. That's fine for transits, but a phase curve <i>is</i> a smooth variation on the orbital timescale (~1 day), so flattening with a ~2-day window removes much of it. For phase curves, most papers instead fit a slow polynomial in time for each data segment <b>at the same time as</b> the astrophysical model:</div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">systematics.py · fit trends and physics together</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre class="src"><code class="language-python">def full_model(theta, t, phase, segment):
+    """Astrophysics x a slow polynomial in time for each data segment (orbit/sector)."""
+    F0, A, delta, *poly = theta
+    astro = 1 + F0 - A * np.cos(2 * np.pi * phase + delta)
+    trend = np.ones_like(t)
+    for s in np.unique(segment):
+        m = segment == s
+        c0, c1 = poly[2 * s], poly[2 * s + 1]
+        tt = t[m] - t[m].mean()
+        trend[m] = c0 + c1 * tt                       # linear drift per segment
+    return astro * trend</code></pre></div></figure></section><section class="s" id="period"><header><span class="eyebrow">Step 3</span><h2>Find the period with Box Least Squares</h2></header><div class="prose"><p>BLS slides a box-shaped dip across the folded light curve for many trial periods and durations, and scores how much a box improves the fit (Kovács et al. 2002). The best period is the highest peak.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">period.py · needs lightkurve</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre class="src"><code class="language-python">pg = lc.to_periodogram(method='bls', period=np.linspace(0.5, 10, 20000), duration=[0.05, 0.08, 0.12])
+P = pg.period_at_max_power.value
+t0 = pg.transit_time_at_max_power.value
+duration = pg.duration_at_max_power.value
+print(f'P = {P:.5f} d, t0 = {t0:.4f}, duration = {duration * 24:.2f} h')
+
+folded = flat.fold(period=P, epoch_time=t0)
+folded.scatter(alpha=0.1)
+folded.bin(time_bin_size=0.005).plot()      # 0.005 d ~ 7 minutes</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">bls_from_scratch.py · what BLS does, in NumPy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------- a fake TESS sector: 27 days, 2-minute cadence, two transits per ~3 days ----------
+rng = np.random.default_rng(4)
+t = np.arange(0, 27, 2 / 1440)
+t = t[(t &lt; 13.0) | (t &gt; 14.2)]                   # mid-sector data gap, like the real thing
+P_true, t0_true, dur, depth = 3.141, 1.20, 0.11, 0.004
+phase_true = ((t - t0_true) / P_true + 0.5) % 1 - 0.5
+flux = 1 - depth * (np.abs(phase_true * P_true) &lt; dur / 2) + rng.normal(0, 0.0015, t.size)
+
+def bls(t, y, periods, durations, nbins=300):
+    """Box Least Squares from scratch: fold, bin, slide a box, keep the best 'signal residue'."""
+    y = y - np.mean(y)
+    power = np.zeros(len(periods))
+    best = []
+    for i, P in enumerate(periods):
+        ph = (t % P) / P
+        idx = (ph * nbins).astype(int)
+        s = np.bincount(idx, weights=y, minlength=nbins)       # sum of flux per phase bin
+        n = np.bincount(idx, minlength=nbins).astype(float)    # points per bin
+        s2, n2 = np.concatenate([s, s]), np.concatenate([n, n])  # wrap around phase 1 -&gt; 0
+        cs, cn = np.concatenate([[0], np.cumsum(s2)]), np.concatenate([[0], np.cumsum(n2)])
+        best_here = (0, 0, 0)
+        for d in durations:
+            w = max(1, int(round(d / P * nbins)))
+            S = cs[w:w + nbins] - cs[:nbins]                    # flux sum inside each box position
+            N = cn[w:w + nbins] - cn[:nbins]
+            ok = N &gt; 0
+            r = np.zeros(nbins)
+            r[ok] = S[ok]**2 / (N[ok] * (len(y) - N[ok]))       # signal residue (Kovacs et al. 2002)
+            j = np.argmax(r)
+            if r[j] &gt; best_here[0]:
+                best_here = (r[j], j / nbins * P, d)
+        power[i] = best_here[0]
+        best.append(best_here)
+    k = np.argmax(power)
+    return power, periods[k], best[k][1], best[k][2]
+
+periods = np.linspace(0.8, 10, 4000)
+power, P, start, d = bls(t, flux, periods, durations=[0.06, 0.09, 0.12, 0.16])
+t_mid = start + d / 2
+
+fig = plt.figure(figsize=(11, 7))
+gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.1])
+ax0 = fig.add_subplot(gs[0, :])
+ax0.plot(t, flux, '.', ms=1, alpha=0.5)
+ax0.set_xlabel('time (days)'); ax0.set_ylabel('flux'); ax0.set_title('Simulated light curve')
+ax1 = fig.add_subplot(gs[1, 0])
+ax1.plot(periods, power / power.max(), lw=1)
+ax1.axvline(P, color='#ff9e5e', ls='--', lw=1)
+ax1.set_xlabel('trial period (days)'); ax1.set_ylabel('BLS power (normalised)')
+ax1.set_title(f'Best period: {P:.3f} d  (true {P_true})')
+ax2 = fig.add_subplot(gs[1, 1])
+ph = ((t - t_mid) / P + 0.5) % 1 - 0.5
+ax2.plot(ph * P * 24, flux, '.', ms=1, alpha=0.25)
+bins = np.linspace(-6, 6, 61)
+centres = 0.5 * (bins[1:] + bins[:-1])
+binned = [flux[(ph * P * 24 &gt;= lo) &amp; (ph * P * 24 &lt; hi)].mean() for lo, hi in zip(bins[:-1], bins[1:])]
+ax2.plot(centres, binned, 'o', ms=4, color='#ff9e5e')
+ax2.set_xlim(-6, 6)
+ax2.set_xlabel('hours from mid-transit'); ax2.set_title('Folded on the best period')
+for a in (ax0, ax1, ax2):
+    a.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('bls_from_scratch.png', dpi=110)</code></pre></div></figure><figure class="fig"><img src="assets/diss/bls_from_scratch.png" alt="Top: a simulated TESS sector. Bottom left: the BLS periodogram recovers the injected period. The smaller peaks at multiples are aliases. Bottom right: folded and binned." loading="lazy"><figcaption>Top: a simulated TESS sector. Bottom left: the BLS periodogram recovers the injected period. The smaller peaks at multiples are aliases. Bottom right: folded and binned.</figcaption></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Aliases</span><div>Peaks at \(2P\), \(P/2\) and other simple ratios of the true period always appear. Check the folded light curve at each candidate: at \(2P\) only every other orbit has a transit.</div></div></section><section class="s" id="model"><header><span class="eyebrow">Step 4</span><h2>Model the transit and eclipse</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">transit_model.py · needs batman-package</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre class="src"><code class="language-python">import batman
+
+params = batman.TransitParams()
+params.t0 = 0.0             # mid-transit time
+params.per = P              # orbital period (days)
+params.rp = 0.097           # Rp / R*
+params.a = 3.5              # a / R*
+params.inc = 84.0           # inclination (degrees)
+params.ecc = 0.0
+params.w = 90.0             # argument of periastron (degrees)
+params.limb_dark = 'quadratic'
+params.u = [0.35, 0.25]
+params.fp = 380e-6          # planet-to-star flux ratio (for the eclipse)
+params.t_secondary = P / 2
+
+t = np.linspace(-0.1 * P, 1.1 * P, 5000)
+transit = batman.TransitModel(params, t).light_curve(params)
+eclipse = batman.TransitModel(params, t, transittype='secondary').light_curve(params)</code></pre></div></figure><div class="prose"><p>The from-scratch version of this (overlap area of two discs plus quadratic limb darkening) is in <code>lightcurve_model.py</code> on <a href="diss-physics.html#phase-curves">the physics page</a>.</p></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Supersampling long cadences</span><div>With 10- or 30-minute full-frame-image data, the model must be averaged over each exposure or the fitted transit shape is biased. batman does this with <code>supersample_factor</code> and <code>exp_time</code>.</div></div></section><section class="s" id="mcmc"><header><span class="eyebrow">Step 5</span><h2>Fit the phase curve with MCMC</h2></header><div class="prose"><p>A least-squares fit gives one best answer. MCMC instead draws thousands of parameter sets in proportion to how well they fit (the posterior), so the spread of the samples is the uncertainty, including correlations between parameters.</p></div><div class="math">\[p(\theta\,|\,\text{data}) \propto \underbrace{\exp\!\left(-\tfrac12\chi^2(\theta)\right)}_{\text{likelihood}} \times \underbrace{p(\theta)}_{\text{prior}}\]</div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">mcmc_from_scratch.py · Metropolis–Hastings in NumPy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------- simulated, binned phase-curve data (transit and eclipse already masked) ----------
+rng = np.random.default_rng(7)
+phi = np.linspace(0.06, 0.94, 60)
+phi = phi[np.abs(phi - 0.5) &gt; 0.05]
+truth = dict(F0=210e-6, A=170e-6, delta=np.radians(12))
+
+def model(theta, phi):
+    F0, A, delta = theta
+    return F0 - A * np.cos(2 * np.pi * phi + delta)     # planet flux vs phase
+
+sigma = 25e-6
+y = model([truth['F0'], truth['A'], truth['delta']], phi) + rng.normal(0, sigma, phi.size)
+
+def log_prior(theta):
+    F0, A, delta = theta
+    if 0 &lt; A &lt; F0 and -np.pi / 2 &lt; delta &lt; np.pi / 2:  # night side can't be negative; |offset| &lt; 90 deg
+        return 0.0
+    return -np.inf
+
+def log_likelihood(theta):
+    return -0.5 * np.sum(((y - model(theta, phi)) / sigma)**2)    # Gaussian errors -&gt; chi^2
+
+def log_posterior(theta):
+    lp = log_prior(theta)
+    return lp + log_likelihood(theta) if np.isfinite(lp) else -np.inf
+
+# ---------- Metropolis-Hastings: propose a step, accept it with probability min(1, ratio) ----------
+step = np.array([8e-6, 8e-6, 0.04])        # proposal sizes (tune for ~25-50% acceptance)
+theta = np.array([150e-6, 100e-6, 0.0])    # starting guess
+lp = log_posterior(theta)
+chain, accepted = [], 0
+for i in range(40000):
+    trial = theta + step * rng.normal(size=3)
+    lp_trial = log_posterior(trial)
+    if np.log(rng.random()) &lt; lp_trial - lp:
+        theta, lp = trial, lp_trial
+        accepted += 1
+    chain.append(theta.copy())
+chain = np.array(chain)[5000:]             # drop the burn-in
+print(f'acceptance rate: {accepted / 40000:.2f}')
+
+labels = [r'$F_0$ (ppm)', r'$A$ (ppm)', r'offset $\delta$ (deg)']
+names = ['F0 (ppm)', 'A (ppm)', 'offset (deg)']
+samples = np.column_stack([chain[:, 0] * 1e6, chain[:, 1] * 1e6, np.degrees(chain[:, 2])])
+for name, s in zip(names, samples.T):
+    lo, med, hi = np.percentile(s, [16, 50, 84])          # median and 1-sigma interval
+    print(f'{name:&gt;13}: {med:.1f} +{hi - med:.1f} -{med - lo:.1f}')
+
+# ---------- a hand-made corner plot + the data with posterior draws ----------
+fig = plt.figure(figsize=(12, 6))
+gs = fig.add_gridspec(3, 6)
+for i in range(3):
+    for j in range(i + 1):
+        ax = fig.add_subplot(gs[i, j])
+        if i == j:
+            ax.hist(samples[:, i], bins=40, color='#ff9e5e', histtype='stepfilled', alpha=0.8)
+            ax.set_yticks([])
+        else:
+            ax.hist2d(samples[:, j], samples[:, i], bins=50, cmap='magma')
+        if i == 2: ax.set_xlabel(labels[j], fontsize=9)
+        else: ax.set_xticklabels([])
+        if j == 0 and i &gt; 0: ax.set_ylabel(labels[i], fontsize=9)
+        ax.tick_params(labelsize=7)
+axd = fig.add_subplot(gs[:, 3:])
+grid = np.linspace(0, 1, 300)
+for s in chain[rng.integers(0, len(chain), 60)]:
+    axd.plot(grid, model(s, grid) * 1e6, color='#ff9e5e', alpha=0.08)
+axd.errorbar(phi, y * 1e6, yerr=sigma * 1e6, fmt='o', ms=4, capsize=2, color='#6cb8ff', label='data')
+axd.axvline(0.5, color='grey', ls=':', lw=1)
+axd.set_xlabel('orbital phase'); axd.set_ylabel('planet flux (ppm)')
+axd.set_title('Data with 60 posterior draws'); axd.legend(fontsize=8)
+axd.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('mcmc_phase_curve.png', dpi=110)</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4</pre><pre class="src"><code class="language-text">acceptance rate: 0.22
+     F0 (ppm): 203.6 +3.4 -3.3
+      A (ppm): 157.9 +5.3 -5.6
+ offset (deg): 11.0 +1.7 -1.6</code></pre></div></figure><figure class="fig"><img src="assets/diss/mcmc_phase_curve.png" alt="Left: a corner plot (each parameter's distribution and how pairs correlate). Right: 60 random posterior draws over the data." loading="lazy"><figcaption>Left: a corner plot (each parameter's distribution and how pairs correlate). Right: 60 random posterior draws over the data.</figcaption></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">mcmc_emcee.py · the same fit with emcee · needs emcee, corner</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="src"><code class="language-python">import emcee
+import corner
+
+ndim, nwalkers = 3, 32
+start = np.array([150e-6, 100e-6, 0.0])
+scale = np.array([1e-6, 1e-6, 1e-3])
+p0 = start + scale * np.random.randn(nwalkers, ndim)     # a small ball of starting points
+
+sampler = emcee.EnsembleSampler(nwalkers, ndim, log_posterior)
+sampler.run_mcmc(p0, 5000, progress=True)
+print('autocorrelation times:', sampler.get_autocorr_time())   # burn-in ~ a few of these
+
+flat = sampler.get_chain(discard=1000, thin=10, flat=True)
+corner.corner(flat, labels=['F0', 'A', 'offset'], quantiles=[0.16, 0.5, 0.84], show_titles=True)</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Run this on your Mac</span><div>This block uses <code>emcee corner</code>, so it wasn't run to make this page. Install once in Terminal with <code>pip install emcee corner</code>. The runnable from-scratch version next to it shows what the library does under the hood.</div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Reporting results</span><div>Quote the median with the 16th and 84th percentiles: e.g. \(A = 158^{+5}_{-6}\) ppm. That's the MCMC version of "value ± 1σ", and it handles lopsided distributions properly.</div></div></section><section class="s" id="results"><header><span class="eyebrow">Step 6</span><h2>From fitted numbers to physics</h2></header><div class="tbl"><table><thead><tr><th>Fitted quantity</th><th>Converts to</th><th>How</th></tr></thead><tbody><tr><td>Eclipse depth</td><td>Day-side brightness temperature</td><td>Solve the thermal-flux equation for \(T_p\) (e.g. <code>scipy.optimize.brentq</code>)</td></tr><tr><td>Night-side flux</td><td>Night-side temperature</td><td>Same, with the phase-curve minimum</td></tr><tr><td>\(T_{\rm day}\), \(T_{\rm night}\)</td><td>\(A_B\) and \(\varepsilon\)</td><td>Invert the Cowan &amp; Agol relations</td></tr><tr><td>Phase offset</td><td>Hot-spot longitude</td><td>Direct: offset in degrees east of the substellar point</td></tr><tr><td>Ellipsoidal amplitude</td><td>\(M_p/M_\star\)</td><td>Invert the ellipsoidal formula, compare with the RV mass</td></tr></tbody></table></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Reflected vs thermal</span><div>In the TESS band, hot day sides emit thermally and may also reflect. A single eclipse depth can't separate the two; papers usually quote a range of \(A_g\) and \(T_{\rm day}\) consistent with it.</div></div></section><div class="pager"><a href="diss-physics.html"><span class="k">← Previous</span>The physics</a><a class="next" href="diss-data-review.html"><span class="k">Next →</span>Data review report</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

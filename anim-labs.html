@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My labs in motion · Animation course</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="animation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g" style="--g: var(--c-coding)"><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g current" style="--g: var(--c-animation)" open><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html" aria-current="page">8 · My labs in motion</a><ul class="sub"><li><a href="#standing">Standing waves</a></li><li><a href="#rod">Newton's cooling rod</a></li><li><a href="#sweep">Diffraction sweep</a></li><li><a href="#planet">Tidally locked planet</a></li><li><a href="#nmr">NMR precession</a></li><li><a href="#replay">Replaying data</a></li><li><a href="#practice">Practice</a></li></ul></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Animation <i>·</i> 8 · My labs in motion</span></header>
+<header class="banner"><img src="assets/art/animation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Animation course · Part 8 of 8</span><h1>My labs in <em>motion</em></h1><p class="lede">Putting the course to work on physics I've measured: waves, a heated rod, diffraction, a tidally locked planet and NMR.</p></div></header><div class="wrap"><article class="content"><section class="s" id="standing"><header><span class="eyebrow">From my labs</span><h2>Standing waves</h2></header><div class="prose"><p>Two counter-propagating waves sum to \(2\sin kx\cos\omega t\): nodes that never move.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">standing_wave.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+k, omega = 2 * np.pi / 2.0, 2 * np.pi    # wavelength 2 m, period 1 s
+x = np.linspace(0, 6, 400)
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 4.6), sharex=True)
+right, = ax1.plot([], [], color='tab:blue', lw=1.8, label='moving right')
+left,  = ax1.plot([], [], color='tab:green', lw=1.8, label='moving left')
+total, = ax2.plot([], [], color='tab:purple', lw=2.2, label='sum')
+nodes = np.arange(0, 6.01, 1.0)              # sin(kx) = 0 every half wavelength
+ax2.plot(nodes, np.zeros_like(nodes), 'o', color='grey', ms=5, label='nodes')
+
+for ax, lim in ((ax1, 1.3), (ax2, 2.4)):
+    ax.set_ylim(-lim, lim)
+    ax.grid(True, linestyle='--', alpha=0.4)
+    ax.legend(loc='upper right', fontsize=8, ncol=2, framealpha=0.7)
+ax1.set_xlim(0, 6)
+ax1.set_ylabel('y (m)')
+ax2.set_ylabel('y (m)')
+ax2.set_xlabel('x (m)')
+fig.tight_layout()
+
+fps = 25
+def update(frame):
+    t = frame / fps
+    y1 = np.sin(k * x - omega * t)
+    y2 = np.sin(k * x + omega * t)
+    right.set_data(x, y1)
+    left.set_data(x, y2)
+    total.set_data(x, y1 + y2)        # = 2 sin(kx) cos(ωt): a standing wave
+    return right, left, total
+
+anim = FuncAnimation(fig, update, frames=fps, interval=1000 / fps, blit=True)
+anim.save('standing_wave.gif', writer=PillowWriter(fps=fps), dpi=90)
+plt.show()</code></pre></div></figure><figure class="fig"><img src="assets/anim/standing_wave.gif" alt="Top: the two travelling waves. Bottom: their sum." loading="lazy"><figcaption>Top: the two travelling waves. Bottom: their sum.</figcaption></figure></section><section class="s" id="rod"><header><span class="eyebrow">From my labs</span><h2>Newton's cooling rod</h2></header><div class="prose"><p>The heat equation with lateral losses, \(\partial_tT = D\,\partial_z^2T - h(T-T_R)\), tuned to the lab's \(\beta = 2.8\) m⁻¹, with the 16 thermocouple positions marked.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">heated_rod.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+# 1D heat equation with lateral losses, like the Newton's cooling rod:
+#   dT/dt = D d2T/dz2 - h (T - T_R)
+L_rod, nz = 0.8, 81                    # rod length (m), grid points
+z = np.linspace(0, L_rod, nz)
+dz = z[1] - z[0]
+D = 1e-4                               # thermal diffusivity (m^2/s), roughly aluminium
+beta = 2.8                             # decay constant from the lab (1/m)
+h = D * beta**2                        # loss rate that gives that beta
+T_R, T_L = 20.2, 114.0                 # room and oven temperatures (C)
+dt = 0.4 * dz**2 / D                   # stable time step for this simple method
+
+# --- run the simulation first and keep snapshots (fast to animate later) ---
+T = np.full(nz, T_R)
+snapshots, times = [], []
+steps_per_frame = int(60 / dt)         # one frame per simulated minute
+for frame in range(76):                # 75 minutes, like the real run
+    snapshots.append(T.copy())
+    times.append(frame)
+    for _ in range(steps_per_frame):
+        lap = np.zeros_like(T)
+        lap[1:-1] = (T[2:] - 2 * T[1:-1] + T[:-2]) / dz**2
+        T = T + dt * (D * lap - h * (T - T_R))
+        T[0] = T_L                     # heated end held at oven temperature
+        T[-1] = T[-2]                  # far end insulated
+
+# --- figure: the rod as a coloured strip + the temperature profile ---
+fig, (ax_rod, ax) = plt.subplots(2, 1, figsize=(7, 4.6),
+                                 gridspec_kw={'height_ratios': [1, 4]})
+img = ax_rod.imshow(snapshots[0][None, :], aspect='auto', cmap='inferno',
+                    vmin=T_R, vmax=T_L, extent=[0, L_rod, 0, 1])
+ax_rod.set_yticks([])
+ax_rod.set_xticks([])
+ax_rod.set_title('Aluminium rod, oven at z = 0')
+
+tc = np.linspace(0.05, 0.8, 16)                      # 16 thermocouple positions
+ax.plot(z, T_R + (T_L - T_R) * np.exp(-beta * z), '--', color='grey',
+        label=r'exponential model, $\beta = 2.8$ m$^{-1}$')
+profile, = ax.plot([], [], color='tab:red', lw=2, label='simulation')
+dots = ax.scatter(tc, np.interp(tc, z, snapshots[0]), s=18, color='grey',
+                  zorder=3, label='thermocouples')
+label = ax.text(0.98, 0.9, '', transform=ax.transAxes, ha='right')
+ax.set_xlim(0, L_rod)
+ax.set_ylim(15, 120)
+ax.set_xlabel('z (m)')
+ax.set_ylabel('T (°C)')
+ax.legend(loc='center right', fontsize=8, framealpha=0.7)
+ax.grid(True, linestyle='--', alpha=0.4)
+fig.tight_layout()
+
+def update(i):
+    T_now = snapshots[i]
+    img.set_data(T_now[None, :])                     # imshow wants a 2D array
+    profile.set_data(z, T_now)
+    dots.set_offsets(np.column_stack([tc, np.interp(tc, z, T_now)]))  # scatter: (N, 2)
+    label.set_text(f't = {times[i]} min')
+    return img, profile, dots, label
+
+anim = FuncAnimation(fig, update, frames=len(snapshots), interval=80, blit=True)
+anim.save('heated_rod.gif', writer=PillowWriter(fps=12), dpi=90)
+plt.show()</code></pre></div></figure><figure class="fig"><img src="assets/anim/heated_rod.gif" alt="The profile settles to the exponential; it sits above it near the far end because the simulated end is insulated." loading="lazy"><figcaption>The profile settles to the exponential; it sits above it near the far end because the simulated end is insulated.</figcaption></figure></section><section class="s" id="sweep"><header><span class="eyebrow">From my labs</span><h2>Diffraction sweep</h2></header><div class="prose"><p>The Fraunhofer double-slit pattern swept across the visible spectrum, coloured by wavelength.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">double_slit_sweep.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+def wavelength_to_rgb(wl):
+    """Rough colour of visible light; wl in nm (380-750)."""
+    if wl &lt; 440:   r, g, b = (440 - wl) / 60, 0, 1
+    elif wl &lt; 490: r, g, b = 0, (wl - 440) / 50, 1
+    elif wl &lt; 510: r, g, b = 0, 1, (510 - wl) / 20
+    elif wl &lt; 580: r, g, b = (wl - 510) / 70, 1, 0
+    elif wl &lt; 645: r, g, b = 1, (645 - wl) / 65, 0
+    else:          r, g, b = 1, 0, 0
+    return np.clip([r, g, b], 0, 1)
+
+# Fraunhofer double slit: I = cos^2(pi d y / lam L) * sinc^2(w y / lam L)
+w, d, L = 0.1e-3, 0.4e-3, 1.0           # slit width, separation, screen distance (m)
+y = np.linspace(-15e-3, 15e-3, 900)      # positions on the screen (m)
+
+def intensity(lam):
+    s = y / L                            # small angles: sin(theta) ~ y/L
+    return np.cos(np.pi * d * s / lam)**2 * np.sinc(w * s / lam)**2
+    # note: np.sinc(x) = sin(pi x)/(pi x), so no extra pi inside
+
+# sweep 400 -&gt; 700 -&gt; 400 nm so the GIF loops smoothly
+lams = np.concatenate([np.linspace(400, 700, 45), np.linspace(700, 400, 45)])
+
+fig, (ax_scr, ax) = plt.subplots(2, 1, figsize=(7, 4.4), sharex=True,
+                                 gridspec_kw={'height_ratios': [1, 3]})
+screen = ax_scr.imshow(np.zeros((20, len(y), 3)), aspect='auto',
+                       extent=[y[0] * 1e3, y[-1] * 1e3, 0, 1])
+ax_scr.set_yticks([])
+ax_scr.set_title('What the screen looks like')
+curve, = ax.plot([], [], lw=2)
+envelope, = ax.plot([], [], '--', color='grey', lw=1, label='single-slit envelope')
+title = ax.text(0.02, 0.88, '', transform=ax.transAxes)
+ax.set_xlim(y[0] * 1e3, y[-1] * 1e3)
+ax.set_ylim(0, 1.08)
+ax.set_xlabel('position on screen (mm)')
+ax.set_ylabel(r'$I/I_0$')
+ax.legend(loc='upper right', fontsize=8)
+ax.grid(True, linestyle='--', alpha=0.4)
+fig.tight_layout()
+
+def update(i):
+    lam = lams[i] * 1e-9
+    I = intensity(lam)
+    rgb = wavelength_to_rgb(lams[i])
+    screen.set_data(np.tile(I[None, :, None] * rgb, (20, 1, 1)))  # (rows, cols, RGB)
+    curve.set_data(y * 1e3, I)
+    curve.set_color(rgb * 0.85)                    # darken a bit so yellow is visible
+    envelope.set_data(y * 1e3, np.sinc(w * y / L / lam)**2)
+    title.set_text(fr'$\lambda$ = {lams[i]:.0f} nm')
+    return screen, curve, envelope, title
+
+anim = FuncAnimation(fig, update, frames=len(lams), interval=60, blit=True)
+anim.save('double_slit_sweep.gif', writer=PillowWriter(fps=16), dpi=80)
+plt.show()</code></pre></div></figure><figure class="fig"><img src="assets/anim/double_slit_sweep.gif" alt="Longer wavelengths spread the fringes and the envelope." loading="lazy"><figcaption>Longer wavelengths spread the fringes and the envelope.</figcaption></figure></section><section class="s" id="planet"><header><span class="eyebrow">From my labs</span><h2>Tidally locked planet</h2></header><div class="prose"><p>A toy phase curve for the bachelor project: the lit fraction we see changes with orbital phase.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">tidally_locked_phase_curve.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.patches import Circle, Wedge
+
+# Toy model of a tidally locked planet seen from Earth (Earth is far below the plot).
+# Phase angle alpha: angle star-planet-observer. Visible lit fraction = (1 + cos alpha) / 2
+phi = np.linspace(-np.pi / 2, 3 * np.pi / 2, 160, endpoint=False)  # start at transit
+orb_phase = (phi + np.pi / 2) / (2 * np.pi)                        # 0 = transit, 0.5 = eclipse
+lit = (1 + np.sin(phi)) / 2
+behind_star = (np.abs(np.cos(phi)) &lt; 0.12) &amp; (np.sin(phi) &gt; 0)
+flux = np.where(behind_star, 0, lit)                # secondary eclipse: planet hidden
+
+fig, (ax_o, ax_p) = plt.subplots(1, 2, figsize=(8, 3.6),
+                                 gridspec_kw={'width_ratios': [1, 1.4]})
+# left: the orbit, viewed from above
+ax_o.set_aspect('equal')
+ax_o.set_xlim(-1.5, 1.5)
+ax_o.set_ylim(-1.7, 1.4)
+ax_o.axis('off')
+ax_o.add_patch(Circle((0, 0), 0.22, color='#f2b43c'))
+ax_o.add_patch(Circle((0, 0), 1, fill=False, ls=':', color='grey'))
+ax_o.annotate('to observer', xy=(0, -1.65), xytext=(0, -1.25), ha='center',
+              fontsize=8, arrowprops=dict(arrowstyle='-&gt;', color='grey'))
+night = Circle((0, -1), 0.13, color='#1d2a4d', zorder=3)
+day = Wedge((0, -1), 0.13, 0, 180, color='#f0cf86', zorder=4)
+ax_o.add_patch(night)
+ax_o.add_patch(day)
+
+# right: the phase curve being drawn
+curve, = ax_p.plot([], [], color='tab:orange', lw=2)
+now, = ax_p.plot([], [], 'o', color='tab:red')
+ax_p.set_xlim(0, 1)
+ax_p.set_ylim(-0.05, 1.1)
+ax_p.set_xlabel('orbital phase')
+ax_p.set_ylabel('visible day-side fraction')
+ax_p.axvline(0.5, color='grey', ls='--', lw=0.8)
+ax_p.text(0.51, 0.05, 'secondary\neclipse', fontsize=7, color='grey')
+ax_p.grid(True, linestyle='--', alpha=0.4)
+fig.tight_layout()
+
+def update(i):
+    px, py = np.cos(phi[i]), np.sin(phi[i])
+    to_star = np.degrees(np.arctan2(-py, -px))       # day side always faces the star
+    for patch in (night, day):
+        patch.set_center((px, py))
+    day.set_theta1(to_star - 90)
+    day.set_theta2(to_star + 90)
+    hidden = behind_star[i]
+    night.set_alpha(0.15 if hidden else 1)
+    day.set_alpha(0.15 if hidden else 1)
+    curve.set_data(orb_phase[:i + 1], flux[:i + 1])
+    now.set_data([orb_phase[i]], [flux[i]])
+    return night, day, curve, now
+
+anim = FuncAnimation(fig, update, frames=len(phi), interval=40, blit=True)
+anim.save('tidally_locked_phase_curve.gif', writer=PillowWriter(fps=25), dpi=90)
+plt.show()</code></pre></div></figure><figure class="fig"><img src="assets/anim/tidally_locked_phase_curve.gif" alt="The curve peaks either side of the secondary eclipse at phase 0.5." loading="lazy"><figcaption>The curve peaks either side of the secondary eclipse at phase 0.5.</figcaption></figure></section><section class="s" id="nmr"><header><span class="eyebrow">From my labs</span><h2>NMR precession</h2></header><div class="prose"><p>After a 90° pulse the magnetisation precesses while \(T_2\) shrinks the xy part and \(T_1\) restores \(M_z\).</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">nmr_precession.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+# Magnetisation after a 90-degree pulse: precesses about B0 (z axis) while
+# relaxing, the xy part decays with T2 and the z part recovers with T1.
+M0, T1, T2 = 1.0, 3.0, 1.0            # arbitrary units; T2 &lt; T1 as in the oils
+f_L = 1.5                             # (slowed-down) Larmor frequency
+t = np.linspace(0, 6, 120)
+Mx = M0 * np.exp(-t / T2) * np.cos(2 * np.pi * f_L * t)
+My = M0 * np.exp(-t / T2) * np.sin(2 * np.pi * f_L * t)
+Mz = M0 * (1 - np.exp(-t / T1))
+
+fig = plt.figure(figsize=(5.5, 4.6))
+ax = fig.add_subplot(projection='3d')
+ax.set_xlim(-1, 1); ax.set_ylim(-1, 1); ax.set_zlim(0, 1.05)
+ax.set_xlabel('$M_x$'); ax.set_ylabel('$M_y$'); ax.set_zlabel('$M_z$')
+ax.plot([0, 0], [0, 0], [0, 1.05], color='grey', lw=1, ls='--')   # B0 direction
+arrow, = ax.plot([], [], [], color='tab:red', lw=3)
+tip, = ax.plot([], [], [], 'o', color='tab:red', ms=6)
+trail, = ax.plot([], [], [], color='tab:blue', lw=1, alpha=0.7)
+info = ax.text2D(0.02, 0.95, '', transform=ax.transAxes)
+
+def update(i):
+    arrow.set_data_3d([0, Mx[i]], [0, My[i]], [0, Mz[i]])   # 3D lines use set_data_3d
+    tip.set_data_3d([Mx[i]], [My[i]], [Mz[i]])
+    trail.set_data_3d(Mx[:i + 1], My[:i + 1], Mz[:i + 1])
+    info.set_text(f't = {t[i]:.2f}   |M_xy| = {np.hypot(Mx[i], My[i]):.2f}   M_z = {Mz[i]:.2f}')
+    ax.view_init(elev=22, azim=-60 + 0.6 * i)              # slowly orbit the camera
+    return arrow, tip, trail, info
+
+# blit=False: 3D axes and a moving camera redraw everything anyway
+anim = FuncAnimation(fig, update, frames=len(t), interval=50, blit=False)
+anim.save('nmr_precession.gif', writer=PillowWriter(fps=20), dpi=72)
+plt.show()</code></pre></div></figure><figure class="fig"><img src="assets/anim/nmr_precession.gif" alt="The spiral collapses quickly (T₂) while M_z recovers more slowly (T₁)." loading="lazy"><figcaption>The spiral collapses quickly (T₂) while M_z recovers more slowly (T₁).</figcaption></figure></section><section class="s" id="replay"><header><span class="eyebrow">From my labs</span><h2>Replaying real measurements</h2></header><div class="prose"><p>A DataFrame with one row per time step animates directly, for example the 16 thermocouples of the uniform run.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">replay the uniform run</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre class="src"><code class="language-python"># Replay a measured data set as if it were being recorded (e.g. 16 thermocouples)
+df = uni_df['°C']                       # rows = minutes, columns = thermocouples
+z = np.linspace(0.05, 0.8, 16)
+
+fig, ax = plt.subplots()
+line, = ax.plot([], [], 'o-')
+ax.set_xlim(0, 0.85)
+ax.set_ylim(df.values.min() - 2, df.values.max() + 2)
+ax.set_xlabel('z (m)')
+ax.set_ylabel('T (°C)')
+stamp = ax.text(0.7, 0.9, '', transform=ax.transAxes)
+
+def update(i):
+    line.set_data(z, df.iloc[i].values)
+    stamp.set_text(f'{df.index[i]:.0f} min')
+    return line, stamp
+
+anim = FuncAnimation(fig, update, frames=len(df), interval=100, blit=True)</code></pre></div></figure></section><section class="s" id="practice"><header><span class="eyebrow">Exercises</span><h2>Practice ideas</h2></header><div class="grid"><div class="card"><span class="k">Part 3</span><h3>Newton's cradle</h3><p>Five equal balls in a row, elastic collisions only between neighbours.</p></div><div class="card"><span class="k">Part 5</span><h3>Damped, driven pendulum</h3><p>Add \(-\gamma\dot\theta\) and sweep Ω to trace out a resonance curve.</p></div><div class="card"><span class="k">Part 6</span><h3>Kepler orbit</h3><p>Verlet vs RK4 for 100 orbits: which conserves energy and angular momentum?</p></div><div class="card"><span class="k">Part 7</span><h3>Muon decay histogram</h3><p>Fill a histogram event by event (<code>bar.set_height</code>) and fit the exponential at the end.</p></div><div class="card"><span class="k">Part 7</span><h3>Quantum tunnelling</h3><p>Split-step a packet onto a thin barrier and plot the transmitted probability against energy.</p></div><div class="card"><span class="k">Part 7</span><h3>Fresnel to Fraunhofer</h3><p>FDTD a single slit and move the screen out until the pattern becomes a sinc².</p></div></div></section><div class="pager"><a href="anim-fields.html"><span class="k">← Previous</span>Waves, quantum & Monte Carlo</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

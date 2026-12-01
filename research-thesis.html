@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dissertation template · Joana's Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="research">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g current" style="--g: var(--c-research)" open><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html" aria-current="page">Dissertation template</a><ul class="sub"><li><a href="#download">Download</a></li><li><a href="#files">What's inside</a></li><li><a href="#main">main.tex</a></li><li><a href="#bib">references.bib</a></li><li><a href="#tips">Writing tips</a></li></ul></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g" style="--g: var(--c-coding)"><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Research & writing <i>·</i> Dissertation template</span></header>
+<header class="banner"><img src="assets/art/research.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Research & writing · LaTeX template</span><h1>The dissertation <em>template</em></h1><p class="lede">A complete, compiling LaTeX project for the dissertation, ready to upload to Overleaf.</p></div></header><div class="wrap"><article class="content"><section class="s" id="download"><header><span class="eyebrow">Template</span><h2>A ready-to-use dissertation template</h2></header><div class="prose"><p>A complete LaTeX project for the dissertation: title page, abstract, contents, chapters with an example equation, figure, table, subfigures and the TikZ flowchart, and a bibliography from ADS-style BibTeX. It compiles as it is.</p></div><figure class="fig"><img src="assets/research/thesis_pages.png" alt="Four pages of the compiled dissertation template" loading="lazy"><figcaption>Pages 1, 8, 10 and 15 of the compiled template: title page, a theory chapter with an equation and figure, the method flowchart, and the bibliography.</figcaption></figure><div class="chips" style="margin-top:6px"><a class="chip sec" href="assets/research/thesis-template.zip" download>Download the project (.zip)</a><a class="chip sec" href="assets/research/thesis-template.pdf">View the compiled PDF</a></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Open it in Overleaf</span><div>Overleaf → <b>New Project</b> → <b>Upload Project</b> → choose the .zip. It compiles straight away. Then change the title page and start replacing text.</div></div></section><section class="s" id="files"><header><span class="eyebrow">Files</span><h2>What's inside</h2></header><div class="tbl"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>main.tex</code></td><td>The whole document: preamble, front matter, chapters, bibliography, appendix</td></tr><tr><td><code>references.bib</code></td><td>BibTeX entries (in the format ADS exports)</td></tr><tr><td><code>figures/flowchart.tex</code></td><td>The TikZ processing flowchart, included with <code>\input</code></td></tr><tr><td><code>figures/*.png</code></td><td>Example figures: matplotlib's default style, which prints better than the dark site style</td></tr></tbody></table></div><div class="callout mine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="t">Making figures for print</span><div>The figures on this website use a dark style. For the dissertation, use matplotlib's default style (or call <code>plt.rcdefaults()</code> at the top of the notebook) and save as PDF for sharp vector graphics: <code>fig.savefig('lightcurve.pdf')</code>.</div></div></section><section class="s" id="main"><header><span class="eyebrow">Source</span><h2>main.tex</h2></header><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">main.tex</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210</pre><pre class="src"><code class="language-latex">% ============================================================
+%  Dissertation template  ·  Physics with Astronomy &amp; Space Science, UCD
+%  Compile order: pdflatex -&gt; bibtex -&gt; pdflatex -&gt; pdflatex
+%  (Overleaf does this for you. Locally: latexmk -pdf main.tex)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ---------- fonts and layout
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------- maths, units, figures, tables
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+
+% ---------- flowcharts (styles used by figures/flowchart.tex)
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\tikzset{
+  base/.style   = {draw, thick, align=center, minimum height=9mm, text width=44mm, font=\small},
+  data/.style   = {base, trapezium, trapezium left angle=72, trapezium right angle=108,
+                   trapezium stretches body, fill=blue!8},
+  proc/.style   = {base, rectangle, rounded corners=2mm, fill=orange!12},
+  check/.style  = {base, diamond, aspect=2.2, text width=26mm, inner sep=1pt, fill=green!10},
+  result/.style = {base, rectangle, fill=violet!10},
+  arrow/.style  = {-{Stealth[length=2.5mm]}, thick}
+}
+
+% ---------- references: numbered, sorted and compressed, e.g. [2-4]
+\usepackage[numbers,sort&amp;compress]{natbib}
+% journal macros used in BibTeX exported from NASA ADS
+\newcommand{\apj}{ApJ}      \newcommand{\apjl}{ApJL}   \newcommand{\apjs}{ApJS}
+\newcommand{\aj}{AJ}        \newcommand{\aap}{A\&amp;A}    \newcommand{\mnras}{MNRAS}
+\newcommand{\pasp}{PASP}    \newcommand{\nat}{Nature}  \newcommand{\araa}{ARA\&amp;A}
+
+% ---------- running headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- links: load hyperref near the end, cleveref after it
+\usepackage[colorlinks=true, linkcolor=blue!50!black, citecolor=teal!60!black, urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------- my shortcuts
+\newcommand{\Rp}{R_{\mathrm{p}}}
+\newcommand{\Rs}{R_\star}
+\newcommand{\Tday}{T_{\mathrm{day}}}
+\newcommand{\Tnight}{T_{\mathrm{night}}}
+
+\begin{document}
+
+% ============================================================ title page
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\Large University College Dublin\par}
+  \vspace{2mm}
+  {\large School of Physics\par}
+  \vspace{3cm}
+  {\huge\bfseries Tidally Locked Exoplanets\\[3mm] from Photometry\par}
+  \vspace{1.2cm}
+  {\Large Joana Adão\par}
+  \vfill
+  {\large A dissertation submitted in partial fulfilment of the requirements for the degree of\\[1mm]
+   BSc (Hons) Physics with Astronomy and Space Science\par}
+  \vspace{1cm}
+  {\large Supervisor: \textit{Name Surname}\par}
+  \vspace{4mm}
+  {\large \textit{Month Year}\par}
+\end{titlepage}
+
+% ============================================================ front matter
+\pagenumbering{roman}
+
+\begin{abstract}
+\noindent\textit{About 200--300 words, written last.}
+One or two sentences of context: why tidally locked planets matter.
+What I did: the targets, the data (TESS/Kepler) and the method.
+The key results, with numbers and uncertainties.
+What they mean, and one sentence on what comes next.
+\end{abstract}
+
+\chapter*{Acknowledgements}
+Thank your supervisor, anyone who helped, and data sources. This work includes data collected by the TESS mission,
+which are publicly available from the Mikulski Archive for Space Telescopes (MAST).
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ============================================================ main text
+\cleardoublepage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\label{ch:intro}
+Close-in planets are expected to become tidally locked, so that one hemisphere permanently faces the star.
+Their light curves contain transits, secondary eclipses and phase variations
+\citep{winn2010, shporer2017}. The Transiting Exoplanet Survey Satellite \citep[TESS;][]{ricker2015}
+now provides precise photometry for most nearby hot Jupiters.
+
+State the question, why photometry alone, and outline the chapters: \cref{ch:theory} covers the theory,
+\cref{ch:data} the data, \cref{ch:method} the method, and \cref{ch:results} the results.
+
+\chapter{Theory}
+\label{ch:theory}
+Following \citet{cowan2011}, the day-side and night-side temperatures of a planet with Bond albedo $A_B$ and
+heat redistribution efficiency $\varepsilon$ are
+\begin{equation}
+  \Tday = T_0 (1-A_B)^{1/4}\left(\frac{2}{3} - \frac{5}{12}\varepsilon\right)^{1/4},
+  \qquad
+  \Tnight = T_0 (1-A_B)^{1/4}\left(\frac{\varepsilon}{4}\right)^{1/4},
+  \label{eq:temps}
+\end{equation}
+where $T_0 = T_\star\sqrt{\Rs/a}$. The transit depth is approximately $(\Rp/\Rs)^2$; limb darkening is modelled
+with the quadratic law \citep{mandel2002}. \Cref{eq:temps} links the measured eclipse depth and night-side flux to
+$A_B$ and $\varepsilon$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{lightcurve}
+  \caption{Components of a hot-Jupiter light curve over one orbit (illustrative values).}
+  \label{fig:lightcurve}
+\end{figure}
+
+\chapter{Data}
+\label{ch:data}
+\Cref{tab:data} lists the observations used. Describe the data products, cadence and quality cuts here.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Example data inventory. Replace with your own targets and values.}
+  \label{tab:data}
+  \begin{tabular}{l l l S[table-format=4.0] S[table-format=3.0]}
+    \toprule
+    Target &amp; Mission &amp; Sectors &amp; {Cadence (\si{\second})} &amp; {Noise (ppm\,h$^{1/2}$)} \\
+    \midrule
+    Planet A &amp; TESS   &amp; 2, 3      &amp; 120  &amp; 210 \\
+    Planet B &amp; TESS   &amp; 14--26    &amp; 120  &amp; 340 \\
+    Planet C &amp; Kepler &amp; Q1--Q17   &amp; 1765 &amp; 95  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{Method}
+\label{ch:method}
+\Cref{fig:flowchart} summarises the processing. Periods were found with box least squares \citep{kovacs2002};
+transit and eclipse models were computed with \texttt{batman} \citep{kreidberg2015} and parameters were
+sampled with \texttt{emcee} \citep{foreman-mackey2013}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/flowchart}
+  \caption{Data processing and fitting pipeline.}
+  \label{fig:flowchart}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\linewidth]{bls}
+    \caption{Period search.}
+    \label{fig:bls}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\linewidth]{mcmc}
+    \caption{Phase-curve fit.}
+    \label{fig:mcmc}
+  \end{subfigure}
+  \caption{Two panels side by side with \texttt{subcaption}: \cref{fig:bls,fig:mcmc}.}
+  \label{fig:pair}
+\end{figure}
+
+\chapter{Results}
+\label{ch:results}
+Quote medians with 16th/84th percentiles, e.g.\ a phase amplitude of $158^{+5}_{-6}$\,ppm and an offset of
+$11.0^{+1.7}_{-1.6}$\,degrees, or symmetric errors with \texttt{siunitx}: \num{203.6 +- 3.4}\,ppm.
+
+\chapter{Discussion}
+\label{ch:discussion}
+Compare with published values, discuss systematics and limitations.
+
+\chapter{Conclusions}
+\label{ch:conclusions}
+Answer the question from \cref{ch:intro} in a few paragraphs.
+
+% ============================================================ references and appendices
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\chapter{Code}
+\label{app:code}
+Link to the analysis code, e.g.\ \url{https://github.com/your-username/dissertation}.
+
+\end{document}</code></pre></div></figure></section><section class="s" id="bib"><header><span class="eyebrow">Source</span><h2>references.bib and the flowchart</h2></header><figure class="code" data-lang="bibtex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">references.bib</span><span class="lang">BibTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81</pre><pre class="src"><code class="language-bibtex">% Exported from NASA ADS (Export -&gt; BibTeX). Check every entry against ADS before submitting.
+@ARTICLE{cowan2011,
+       author = {{Cowan}, Nicolas B. and {Agol}, Eric},
+        title = "{The Statistical Mechanics of Hot Jupiters}",
+      journal = {\apj},
+         year = 2011,
+       volume = {729},
+        pages = {54},
+          doi = {10.1088/0004-637X/729/1/54}
+}
+
+@INCOLLECTION{winn2010,
+       author = {{Winn}, Joshua N.},
+        title = "{Transits and Occultations}",
+    booktitle = {Exoplanets},
+       editor = {{Seager}, S.},
+    publisher = {University of Arizona Press},
+         year = 2010,
+        pages = {55-77}
+}
+
+@ARTICLE{shporer2017,
+       author = {{Shporer}, Avi},
+        title = "{The Astrophysics of Visible-light Orbital Phase Curves in the Space Age}",
+      journal = {\pasp},
+         year = 2017,
+       volume = {129},
+       number = {977},
+        pages = {072001},
+          doi = {10.1088/1538-3873/aa7112}
+}
+
+@ARTICLE{ricker2015,
+       author = {{Ricker}, George R. and others},
+        title = "{Transiting Exoplanet Survey Satellite (TESS)}",
+      journal = {Journal of Astronomical Telescopes, Instruments, and Systems},
+         year = 2015,
+       volume = {1},
+        pages = {014003},
+          doi = {10.1117/1.JATIS.1.1.014003}
+}
+
+@ARTICLE{mandel2002,
+       author = {{Mandel}, Kaisey and {Agol}, Eric},
+        title = "{Analytic Light Curves for Planetary Transit Searches}",
+      journal = {\apjl},
+         year = 2002,
+       volume = {580},
+        pages = {L171-L175},
+          doi = {10.1086/345520}
+}
+
+@ARTICLE{kovacs2002,
+       author = {{Kov{\'a}cs}, G. and {Zucker}, S. and {Mazeh}, T.},
+        title = "{A box-fitting algorithm in the search for periodic transits}",
+      journal = {\aap},
+         year = 2002,
+       volume = {391},
+        pages = {369-377},
+          doi = {10.1051/0004-6361:20020802}
+}
+
+@ARTICLE{kreidberg2015,
+       author = {{Kreidberg}, Laura},
+        title = "{batman: BAsic Transit Model cAlculatioN in Python}",
+      journal = {\pasp},
+         year = 2015,
+       volume = {127},
+        pages = {1161},
+          doi = {10.1086/683602}
+}
+
+@ARTICLE{foreman-mackey2013,
+       author = {{Foreman-Mackey}, Daniel and {Hogg}, David W. and {Lang}, Dustin and {Goodman}, Jonathan},
+        title = "{emcee: The MCMC Hammer}",
+      journal = {\pasp},
+         year = 2013,
+       volume = {125},
+        pages = {306},
+          doi = {10.1086/670067}
+}</code></pre></div></figure><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">figures/flowchart.tex</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre class="src"><code class="language-latex">% Only the picture: the styles are defined in the preamble of main.tex.
+\begin{tikzpicture}[node distance=7mm and 12mm]
+  \node[data]   (get)    {TESS / Kepler\\light curves\\(lightkurve, SPOC)};
+  \node[proc]   (clean)  [below=of get]    {Remove bad quality flags,\\NaNs and outliers};
+  \node[proc]   (detr)   [below=of clean]  {Detrend systematics\\(transits \&amp; eclipses masked)};
+  \node[check]  (ok)     [below=of detr]   {Residuals\\flat?};
+  \node[proc]   (bls)    [below=of ok]     {Period search (BLS)\\fold and bin};
+  \node[proc]   (fit)    [below=of bls]    {Fit transit + eclipse\\+ phase curve (MCMC)};
+  \node[result] (out)    [below=of fit]    {$R_p/R_\star$, $a/R_\star$, $i$, eclipse depth,\\amplitude, offset, $T_{\mathrm{day}}$};
+  \node[proc]   (redo)   [right=of ok]     {Change detrending\\window / method};
+  \draw[arrow] (get) -- (clean);
+  \draw[arrow] (clean) -- (detr);
+  \draw[arrow] (detr) -- (ok);
+  \draw[arrow] (ok) -- node[right, font=\footnotesize] {yes} (bls);
+  \draw[arrow] (ok) -- node[above, font=\footnotesize] {no} (redo);
+  \draw[arrow] (redo) |- (detr);
+  \draw[arrow] (bls) -- (fit);
+  \draw[arrow] (fit) -- (out);
+\end{tikzpicture}</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Check every reference</span><div>These entries are there to show the format. Before submitting, export each one fresh from ADS so the details (pages, DOI, author list) are exactly right.</div></div></section><section class="s" id="tips"><header><span class="eyebrow">Habits</span><h2>Habits that save time</h2></header><div class="tbl"><table><thead><tr><th>Habit</th><th>Why</th></tr></thead><tbody><tr><td>One sentence per line in the .tex</td><td>Easier to find things, and Overleaf's history shows exactly what changed</td></tr><tr><td>Labels with prefixes: <code>fig:</code>, <code>tab:</code>, <code>eq:</code>, <code>ch:</code></td><td>You always know what a label points to</td></tr><tr><td><code>\cref{fig:flowchart}</code> instead of <code>Figure~\ref{…}</code></td><td>cleveref writes "Figure 4.1" (or "Figures 4.2a and 4.2b") for you</td></tr><tr><td>Macros for repeated symbols (<code>\Rp</code>, <code>\Tday</code>)</td><td>Change notation once, everywhere</td></tr><tr><td><code>siunitx</code> for numbers and units</td><td>Consistent spacing: <code>\SI{120}{\second}</code>, <code>\num{203.6 +- 3.4}</code></td></tr><tr><td>Write the abstract and introduction last</td><td>You only know what you're introducing once the results exist</td></tr></tbody></table></div><div class="prose"><p>More LaTeX on the <a href="latex.html">LaTeX page</a>; the flowchart is explained on the <a href="diss-data-review.html#flowchart">data review page</a>.</p></div></section><div class="pager"><a href="research-zotero.html"><span class="k">← Previous</span>Zotero → BibTeX → Overleaf</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

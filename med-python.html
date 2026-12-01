@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for medical physics · Joana's Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="medical">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g" style="--g: var(--c-coding)"><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html">The SciPy toolbox</a></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g current" style="--g: var(--c-medical)" open><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html" aria-current="page">Medical physics in Python</a><ul class="sub"><li><a href="#dicom">DICOM files</a></li><li><a href="#windowing">Windowing</a></li><li><a href="#monte-carlo">Monte Carlo</a></li><li><a href="#next">Going further</a></li></ul></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Medical physics <i>·</i> Medical physics in Python</span></header>
+<header class="banner"><img src="assets/art/medical.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Medical physics · code</span><h1>Medical physics in <em>Python</em></h1><p class="lede">Reading DICOM files, windowing CT images, and a Monte Carlo simulation of photons travelling through water.</p></div></header><div class="wrap"><article class="content"><section class="s" id="dicom"><header><span class="eyebrow">Data</span><h2>Reading medical images (DICOM)</h2></header><div class="prose"><p>Clinical images are stored as <b>DICOM</b> files: one file per slice, each with a header (patient position, pixel spacing, scanner settings) and the pixel data. <code>pydicom</code> reads them:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">read_ct.py · needs pydicom</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+import pydicom
+from glob import glob
+
+files = sorted(glob('ct_series/*.dcm'))
+slices = [pydicom.dcmread(f) for f in files]
+slices.sort(key=lambda ds: float(ds.ImagePositionPatient[2]))     # order along the body
+
+ds = slices[0]
+print(ds.Modality, ds.Rows, ds.Columns, ds.PixelSpacing, ds.SliceThickness)
+
+# stored pixel values -&gt; Hounsfield units
+volume = np.stack([s.pixel_array * float(s.RescaleSlope) + float(s.RescaleIntercept) for s in slices])
+print(volume.shape, volume.min(), volume.max())
+
+plt.imshow(volume[len(slices) // 2], cmap='gray', vmin=-160, vmax=240)    # soft-tissue window
+plt.axis('off')
+plt.show()</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Run this on your Mac</span><div>This block uses <code>pydicom</code>, so it wasn't run to make this page. Install once in Terminal with <code>pip install pydicom</code>. The runnable from-scratch version next to it shows what the library does under the hood.</div></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Stored values aren't HU</span><div>CT pixels are stored as integers. Always apply <code>RescaleSlope</code> and <code>RescaleIntercept</code> to get Hounsfield units, and sort slices by position, not by file name.</div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Practice data</span><div>The Cancer Imaging Archive (TCIA) hosts anonymised public CT and MRI data sets for research and teaching. Never put real patient data on a personal laptop or GitHub.</div></div></section><section class="s" id="windowing"><header><span class="eyebrow">Display</span><h2>Window and level</h2></header><div class="prose"><p>CT values span about −1000 to +3000 HU, but a screen shows ~256 grey levels and the eye distinguishes far fewer. A <b>window</b> maps only the range of interest onto black-to-white: level \(L\) is the centre, width \(W\) the range.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">hu_windowing.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from skimage.data import shepp_logan_phantom
+from skimage.transform import rescale
+
+# turn the phantom's grey levels into rough Hounsfield units
+ph = rescale(shepp_logan_phantom(), 0.64)
+hu = np.full(ph.shape, -1000.0)                 # air
+hu[ph &gt; 0.05] = 40                              # soft tissue / brain
+hu[ph &gt; 0.25] = 20
+hu[ph &gt; 0.35] = 60
+hu[ph &gt; 0.9] = 1000                             # bone (the skull)
+
+def window(img, level, width):
+    """Display window: map [level - width/2, level + width/2] onto black..white."""
+    lo, hi = level - width / 2, level + width / 2
+    return np.clip((img - lo) / (hi - lo), 0, 1)
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+for ax, (L, W, name) in zip(axes, [(40, 400, 'soft tissue window (L40, W400)'),
+                                   (40, 80, 'brain window (L40, W80)'),
+                                   (500, 2000, 'bone window (L500, W2000)')]):
+    ax.imshow(window(hu, L, W), cmap='gray'); ax.set_title(name, fontsize=10); ax.axis('off')
+fig.tight_layout()
+fig.savefig('hu_windowing.png', dpi=100)</code></pre></div></figure><figure class="fig"><img src="assets/med/hu_windowing.png" alt="The same image in three windows. The narrow brain window brings out small differences in soft tissue; the bone window shows the skull." loading="lazy"><figcaption>The same image in three windows. The narrow brain window brings out small differences in soft tissue; the bone window shows the skull.</figcaption></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">In matplotlib</span><div><code>plt.imshow(img, cmap='gray', vmin=L - W/2, vmax=L + W/2)</code> does the same thing in one line.</div></div></section><section class="s" id="monte-carlo"><header><span class="eyebrow">Simulation</span><h2>Monte Carlo photon transport</h2></header><div class="prose"><p>Monte Carlo is how dose is calculated most accurately: follow millions of individual particles, drawing every random step from the right physics. Here is a toy version for 1 MeV photons in water: the distance to the next interaction comes from the exponential law, and each Compton scattering angle from the Klein–Nishina distribution (by rejection sampling).</p></div><div class="math">\[s = -\frac{\ln \xi}{\mu}, \quad \xi \sim U(0, 1)\]</div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">monte_carlo_photons.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(0)
+mu = 0.0707          # total attenuation of 1 MeV photons in water (1/cm), almost all Compton
+thickness = 20.0     # water slab (cm)
+E0, mec2 = 1.0, 0.511
+
+def sample_compton_angle(E):
+    """Draw a scattering angle from the Klein-Nishina distribution by rejection sampling."""
+    while True:
+        c = rng.uniform(-1, 1)
+        ratio = 1 / (1 + E / mec2 * (1 - c))                       # E'/E
+        w = 0.5 * ratio**2 * (ratio + 1 / ratio - (1 - c**2))      # KN shape, max 1 at c = 1
+        if rng.random() &lt; w:
+            return np.arccos(c), E * ratio
+
+def track_photon(max_steps=50):
+    x, y, ang, E = 0.0, 0.0, 0.0, E0      # start at the surface, moving in +x
+    path = [(x, y)]
+    for _ in range(max_steps):
+        s = -np.log(rng.random()) / mu    # distance to the next interaction: exponential
+        x += s * np.cos(ang); y += s * np.sin(ang)
+        path.append((x, y))
+        if x &lt; 0 or x &gt; thickness:
+            return np.array(path), ('primary' if len(path) == 2 else 'scattered') if x &gt; thickness else 'back', E
+        if E &lt; 0.03:                      # low energy: photoelectric absorption takes over
+            return np.array(path), 'absorbed', E
+        dtheta, E = sample_compton_angle(E)
+        ang += dtheta * rng.choice([-1, 1])
+    return np.array(path), 'absorbed', E
+
+N = 4000
+results = [track_photon() for _ in range(N)]
+fates = [r[1] for r in results]
+primary = fates.count('primary') / N
+print(f'primary (unscattered) transmission: {primary:.3f}   Beer-Lambert exp(-mu x) = {np.exp(-mu * thickness):.3f}')
+print(f'scattered but transmitted: {fates.count("scattered") / N:.3f},  backscattered: {fates.count("back") / N:.3f},  absorbed: {fates.count("absorbed") / N:.3f}')
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.4), gridspec_kw={'width_ratios': [1.6, 1]})
+ax1.axvspan(0, thickness, color='#6cb8ff', alpha=0.08)
+cols = {'primary': '#5ee6a8', 'scattered': '#f5c56b', 'back': '#ff6b6b', 'absorbed': '#b18cff'}
+for path, fate, _ in results[:60]:
+    ax1.plot(path[:, 0], path[:, 1], lw=0.8, alpha=0.8, color=cols[fate])
+for f, c in cols.items():
+    ax1.plot([], [], color=c, label=f)
+ax1.set_xlim(-8, 30); ax1.set_ylim(-15, 15); ax1.set_aspect('equal')
+ax1.set_xlabel('x (cm)'); ax1.set_title('60 photon histories in a 20 cm water slab'); ax1.legend(fontsize=8, loc='lower right')
+E_out = [r[2] for r in results if r[1] in ('primary', 'scattered')]
+ax2.hist(E_out, bins=40, color='#ff6b6b', alpha=0.8)
+ax2.set_xlabel('energy leaving the far side (MeV)'); ax2.set_title('Transmitted spectrum: primary peak + scatter')
+for a in (ax1, ax2):
+    a.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('monte_carlo_photons.png', dpi=110)</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2</pre><pre class="src"><code class="language-text">primary (unscattered) transmission: 0.249   Beer-Lambert exp(-mu x) = 0.243
+scattered but transmitted: 0.443,  backscattered: 0.308,  absorbed: 0.000</code></pre></div></figure><figure class="fig"><img src="assets/med/monte_carlo_photons.png" alt="Left: 60 photon histories through a 20 cm water slab. Right: the energies of photons leaving the far side: the unscattered peak at 1 MeV plus a continuum of scattered photons." loading="lazy"><figcaption>Left: 60 photon histories through a 20 cm water slab. Right: the energies of photons leaving the far side: the unscattered peak at 1 MeV plus a continuum of scattered photons.</figcaption></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">What the numbers show</span><div>The unscattered fraction matches Beer–Lambert (0.249 vs 0.243), but almost twice as many again get through after scattering (0.443). That's the broad-beam build-up from the <a href="med-interactions.html#attenuation">attenuation page</a>. The energy each photon loses at a Compton scatter goes to an electron, which deposits it nearby: tallying those losses gives a dose map.</div></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">A deliberately simple model</span><div>This is a 2D toy: scattering stays in one plane, there's no electron transport, and photons are only absorbed below 30 keV (which hardly ever happens in 20 cm, hence "absorbed: 0"). Real codes (EGSnrc, Geant4, TOPAS) are 3D, include every interaction, and follow the electrons too.</div></div></section><section class="s" id="next"><header><span class="eyebrow">Next steps</span><h2>Tools to know about</h2></header><div class="tbl"><table><thead><tr><th>Tool</th><th>What it is</th></tr></thead><tbody><tr><td><code>pydicom</code></td><td>Read and write DICOM files</td></tr><tr><td><code>SimpleITK</code></td><td>Image registration, filtering and segmentation in 3D</td></tr><tr><td><code>scikit-image</code></td><td>Image processing (used for the CT example above)</td></tr><tr><td>3D Slicer</td><td>Free desktop app for viewing and segmenting medical images</td></tr><tr><td>Geant4 / TOPAS, EGSnrc</td><td>Full Monte Carlo radiation transport codes used in research and clinics</td></tr></tbody></table></div><div class="prose"><p>The maths behind several of these is on other pages here: Fourier transforms on the <a href="code-signals.html">signals page</a> and Monte Carlo sampling in the <a href="anim-fields.html">animation course</a>.</p></div></section><div class="pager"><a href="med-imaging.html"><span class="k">← Previous</span>Imaging: CT, MRI & more</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

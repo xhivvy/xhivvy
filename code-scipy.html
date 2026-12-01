@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SciPy toolbox · Joana's Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="coding">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="diss-overview.html">Overview & roadmap</a></li><li><a href="diss-physics.html">The physics</a></li><li><a href="diss-pipeline.html">Python pipeline</a></li><li><a href="diss-data-review.html">Data review report</a></li></ul></details><details class="g" style="--g: var(--c-research)"><summary class="g-head"><span class="dot"></span>Research & writing<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="research-papers.html">Finding & reading papers</a></li><li><a href="research-litreview.html">Literature review</a></li><li><a href="research-zotero.html">Zotero → BibTeX → Overleaf</a></li><li><a href="research-thesis.html">Dissertation template</a></li></ul></details><div class="g" style="--g: var(--c-latex)"><a class="g-head" href="latex.html"><span class="dot"></span>LaTeX</a></div><div class="g" style="--g: var(--c-python)"><a class="g-head" href="python.html"><span class="dot"></span>Python</a></div><details class="g current" style="--g: var(--c-coding)" open><summary class="g-head"><span class="dot"></span>Coding to learn<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="code-better.html">Better Python habits</a></li><li><a href="code-bayes.html">Bayesian fitting & MCMC</a></li><li><a href="code-scipy.html" aria-current="page">The SciPy toolbox</a><ul class="sub"><li><a href="#example">Four tools</a></li><li><a href="#ivp">solve_ivp</a></li><li><a href="#more">More of SciPy</a></li></ul></li><li><a href="code-signals.html">FFTs & filtering</a></li><li><a href="code-astropy.html">astropy</a></li><li><a href="code-git.html">Git & GitHub</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · My labs in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Coding to learn <i>·</i> The SciPy toolbox</span></header>
+<header class="banner"><img src="assets/art/coding.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Coding to learn · SciPy</span><h1>The SciPy <em>toolbox</em></h1><p class="lede">Differential equations with events, robust fitting, integrals and root finding, plus a reference table of other useful functions.</p></div></header><div class="wrap"><article class="content"><section class="s" id="example"><header><span class="eyebrow">Worked example</span><h2>Four tools in one script</h2></header><div class="prose"><b>solve_ivp</b> integrates differential equations (and can stop at an event), <b>least_squares</b> does fits with a robust loss that shrugs off outliers, <b>quad</b> integrates functions (even to infinity), and <b>brentq</b> finds roots.</div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">scipy_tools.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp, quad
+from scipy.optimize import least_squares, brentq
+
+# ---------- 1. solve_ivp: projectile with quadratic drag, stopping when it lands ----------
+def rhs(t, s, k):
+    x, y, vx, vy = s
+    v = np.hypot(vx, vy)
+    return [vx, vy, -k * v * vx, -9.81 - k * v * vy]
+
+def hit_ground(t, s, k):
+    return s[1]                 # the event fires when y crosses zero...
+hit_ground.terminal = True      # ...and stops the integration
+hit_ground.direction = -1       # only when falling
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.2))
+for k in (0.0, 0.01, 0.03, 0.08):
+    sol = solve_ivp(rhs, (0, 10), [0, 0, 25 * np.cos(0.8), 25 * np.sin(0.8)], args=(k,),
+                    events=hit_ground, max_step=0.01)
+    ax1.plot(sol.y[0], sol.y[1], label=f'k = {k}  (lands at {sol.t_events[0][0]:.2f} s)')
+ax1.set_xlabel('x (m)'); ax1.set_ylabel('y (m)'); ax1.set_title('solve_ivp with an event')
+ax1.legend(fontsize=8); ax1.grid(True, linestyle='--')
+
+# ---------- 2. least_squares: a robust fit that ignores outliers ----------
+rng = np.random.default_rng(1)
+t = np.linspace(0, 10, 40)
+y = 5 * np.exp(-t / 3) + 0.5 + rng.normal(0, 0.08, t.size)
+y[[6, 14, 27]] += [2.0, -1.5, 1.8]                        # three bad points
+
+def residuals(p, t, y):
+    A, tau, c = p
+    return A * np.exp(-t / tau) + c - y
+
+plain = least_squares(residuals, [4, 2, 0], args=(t, y))
+robust = least_squares(residuals, [4, 2, 0], args=(t, y), loss='soft_l1', f_scale=0.1)
+tt = np.linspace(0, 10, 300)
+ax2.plot(t, y, 'o', ms=4, label='data (3 outliers)')
+ax2.plot(tt, residuals(plain.x, tt, 0), label=f'ordinary: tau = {plain.x[1]:.2f}')
+ax2.plot(tt, residuals(robust.x, tt, 0), label=f'robust (soft_l1): tau = {robust.x[1]:.2f}')
+ax2.set_xlabel('t'); ax2.set_title('least_squares, true tau = 3'); ax2.legend(fontsize=8)
+ax2.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('scipy_tools.png', dpi=110)
+
+# ---------- 3. quad and brentq ----------
+area, err = quad(lambda x: np.exp(-x**2), -np.inf, np.inf)
+print(f'integral of exp(-x^2) = {area:.6f}  (sqrt(pi) = {np.sqrt(np.pi):.6f})')
+root = brentq(lambda x: np.tan(x) - x, 4.3, 4.6)          # needs a bracket where the sign changes
+print(f'first non-zero solution of tan(x) = x: x = {root:.6f}')</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2</pre><pre class="src"><code class="language-text">integral of exp(-x^2) = 1.772454  (sqrt(pi) = 1.772454)
+first non-zero solution of tan(x) = x: x = 4.493409</code></pre></div></figure><figure class="fig"><img src="assets/code/scipy_tools.png" alt="Left: projectile with quadratic drag for four drag constants; each run stops exactly when it lands. Right: an ordinary fit is dragged by three bad points; the robust fit recovers tau close to 3." loading="lazy"><figcaption>Left: projectile with quadratic drag for four drag constants; each run stops exactly when it lands. Right: an ordinary fit is dragged by three bad points; the robust fit recovers tau close to 3.</figcaption></figure></section><section class="s" id="ivp"><header><span class="eyebrow">ODEs</span><h2>solve_ivp in detail</h2></header><div class="prose"><p>Write any ODE as a first-order system \(\dot{\mathbf s} = f(t, \mathbf s)\). A second-order equation like \(\ddot x = -\omega^2 x\) becomes two first-order ones by using \(\mathbf s = (x, v)\).</p></div><div class="tbl"><table><thead><tr><th>Argument</th><th>Does</th></tr></thead><tbody><tr><td><code>t_eval=np.linspace(...)</code></td><td>Times at which you want the solution returned</td></tr><tr><td><code>rtol=1e-8, atol=1e-10</code></td><td>Tighter accuracy (the default <code>rtol=1e-3</code> is loose for orbits)</td></tr><tr><td><code>method='Radau'</code> or <code>'LSODA'</code></td><td>For stiff problems (very different timescales, e.g. chemistry, circuits)</td></tr><tr><td><code>events=f</code></td><td>Record (and optionally stop at) the times where <code>f</code> crosses zero</td></tr><tr><td><code>args=(k,)</code></td><td>Extra parameters passed to your function</td></tr></tbody></table></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Energy drift</span><div>Over many orbits, an explicit method slowly gains or loses energy. Check a conserved quantity; if it drifts, tighten <code>rtol</code> or use a symplectic integrator (like the leapfrog on the <a href="anim-methods.html">numerical methods page</a> of the animation course).</div></div></section><section class="s" id="more"><header><span class="eyebrow">Reference</span><h2>Other SciPy functions worth knowing</h2></header><div class="tbl"><table><thead><tr><th>Function</th><th>Does</th><th>Example use</th></tr></thead><tbody><tr><td><code>optimize.minimize</code></td><td>Minimise any function of several variables</td><td>Maximum-likelihood fits, design optimisation</td></tr><tr><td><code>optimize.curve_fit</code></td><td>Least-squares fit with parameter covariance</td><td>Every lab</td></tr><tr><td><code>signal.find_peaks</code></td><td>Peaks with height, distance, prominence filters</td><td>Spectra, diffraction patterns</td></tr><tr><td><code>interpolate.CubicSpline</code></td><td>Smooth interpolation through points</td><td>Calibration curves</td></tr><tr><td><code>integrate.cumulative_trapezoid</code></td><td>Running integral of sampled data</td><td>Velocity from acceleration data</td></tr><tr><td><code>stats.norm</code>, <code>stats.poisson</code></td><td>Distributions: pdf, cdf, random samples</td><td>Counting statistics, p-values</td></tr><tr><td><code>constants</code></td><td>Physical constants (CODATA)</td><td><code>from scipy.constants import h, c, k</code></td></tr><tr><td><code>special</code></td><td>Bessel, Legendre, gamma, erf …</td><td>Diffraction, quantum mechanics</td></tr></tbody></table></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">brentq needs a sign change</span><div>The function must have opposite signs at the two ends of the bracket. Plot the function first to choose a bracket around exactly one root.</div></div></section><div class="pager"><a href="code-bayes.html"><span class="k">← Previous</span>Bayesian fitting & MCMC</a><a class="next" href="code-signals.html"><span class="k">Next →</span>FFTs & filtering</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork generated with NumPy &amp; Matplotlib · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
