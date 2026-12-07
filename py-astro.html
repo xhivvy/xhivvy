@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astronomy images · Python · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="python">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g current" style="--g: var(--c-python)" open><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html" aria-current="page">Astronomy images</a><ul class="sub"><li><a href="#astro">Astronomy pipeline</a></li></ul></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Python <i>·</i> Astronomy images</span></header>
+<header class="banner"><img src="assets/art/python.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Python · astronomy</span><h1>Astronomy <em>images</em></h1><p class="lede">CCD reduction, stacking, aperture photometry and colour images.</p></div></header><div class="wrap"><article class="content"><section class="s" id="astro"><header><span class="eyebrow">Astronomy</span><h2>CCD reduction and photometry</h2></header><div class="prose"><p>The same pipeline served the CCD characterisation, M91 and NN Ser. Biases remove the electronic offset, flats remove pixel-to-pixel sensitivity differences.</p></div><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">what the pipeline does</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-latex">\text{reduced} = \frac{\text{raw} - \overline{\text{bias}}}{\overline{\text{flat} - \text{bias}}\,/\,\langle\cdot\rangle}</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span>\[\text{reduced} = \frac{\text{raw} - \overline{\text{bias}}}{\overline{\text{flat} - \text{bias}}\,/\,\text{mean}}\]</div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">master bias, master flat, reduce</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="src"><code class="language-python">from astropy.io import fits
+from glob import glob
+
+bias_files = sorted(glob('bias/*.fits'))
+master_bias = np.mean(np.stack([fits.getdata(f).astype(float) for f in bias_files]), axis=0)
+
+flat_files = sorted(glob('flats/B/*.fits'))
+flats = np.stack([fits.getdata(f).astype(float) - master_bias for f in flat_files])
+master_flat = np.mean(flats, axis=0)
+flat_norm = np.clip(master_flat / np.mean(master_flat), 1e-6, None)   # mean 1, no zeros
+
+def reduce(file):
+    raw = fits.getdata(file).astype(float)
+    return ((raw - master_bias) / flat_norm)[:, 50:]    # crop the overscan strip</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">gain and read noise (Janesick method)</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4</pre><pre class="src"><code class="language-python"># CCD gain and read noise from a PAIR of biases and a pair of flats
+b1, b2, f1, f2 = (fits.getdata(x).astype(float) for x in (bias1, bias2, flat1, flat2))
+gain = ((f1.mean() + f2.mean()) - (b1.mean() + b2.mean())) / (np.std(f1 - f2)**2 - np.std(b1 - b2)**2)
+readnoise = gain * np.std(b1 - b2) / np.sqrt(2)          # in electrons</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">NN Ser: finding stars and aperture photometry</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre class="src"><code class="language-python">from astropy.stats import mad_std
+from photutils.detection import DAOStarFinder
+from photutils.aperture import aperture_photometry, CircularAperture, CircularAnnulus
+
+bkg = mad_std(img)                                       # robust noise estimate
+sources = DAOStarFinder(fwhm=6.0, threshold=3.5 * bkg)(img)
+pos = np.transpose((sources['xcentroid'], sources['ycentroid']))
+
+aper = CircularAperture(pos, r=6.0)
+ann = CircularAnnulus(pos, r_in=10.0, r_out=15.0)        # sky background ring
+phot = aperture_photometry(img, [aper, ann])
+sky = phot['aperture_sum_1'] / ann.area * aper.area
+flux = phot['aperture_sum_0'] - sky
+flux[flux &lt;= 0] = np.nan
+mag_inst = -2.5 * np.log10(flux)
+
+# zero point from comparison stars of known magnitude
+ZP = np.mean([15.8 - mag_inst[iA], 15.1 - mag_inst[iB], 13.7 - mag_inst[iC]])
+mag_target = mag_inst[iNN] + ZP</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">M91: colour composite</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre class="src"><code class="language-python">from astropy.visualization import make_lupton_rgb
+
+def scaledimg(img):
+    clean = np.nan_to_num(img, nan=0.0, posinf=1e6)
+    clean[clean &lt; 0] = 0
+    top = np.percentile(clean, 98.5)
+    return clean / top if top &gt; 0 else clean
+
+rgb = make_lupton_rgb(scaledimg(Ha), scaledimg(V), scaledimg(B), stretch=1.75, Q=0.5)
+plt.imshow(rgb, origin='lower'); plt.axis('off')</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Tuning by eye</span><div>To choose <code>stretch</code> and <code>Q</code> for a colour image, plot a 3 × 3 grid of combinations side by side and pick by eye. Plotting a grid of parameter choices is a quick way to tune anything visual.</div></div></section><div class="pager"><a href="py-numerics.html"><span class="k">← Previous</span>Simulation & numerics</a><a class="next" href="py-git.html"><span class="k">Next →</span>Git & GitHub</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

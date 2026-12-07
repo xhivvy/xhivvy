@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plotting · Python · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="python">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g current" style="--g: var(--c-python)" open><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html" aria-current="page">Plotting</a><ul class="sub"><li><a href="#plotting">Plotting</a></li></ul></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Python <i>·</i> Plotting</span></header>
+<header class="banner"><img src="assets/art/python.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Python · figures</span><h1><em>Plotting</em> for reports</h1><p class="lede">A consistent style, error bars and residuals, colour, log axes, 3D and multi-panel figures.</p></div></header><div class="wrap"><article class="content"><section class="s" id="plotting"><header><span class="eyebrow">Plotting</span><h2>A consistent plot style</h2></header><div class="prose"><p>A consistent look across a report: error bars with caps, dashed light grid, a fit drawn on a fine grid of x values, LaTeX-style labels with units, and one colour per sample that stays the same across every figure in a report.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">a typical figure</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre class="src"><code class="language-python">fig, ax = plt.subplots(figsize=(10, 6))
+
+ax.errorbar(x, y, xerr=x_err, yerr=y_err, fmt='o', markersize=5, capsize=5,
+            color='tab:green', label='Data')
+x_fine = np.linspace(x.min(), x.max(), 300)          # smooth curve, not joined dots
+ax.plot(x_fine, model(x_fine, *popt), '-', color='tab:red', label='Fit')
+
+ax.set_xlabel(r'$\tau$ (ms)')                         # raw string for LaTeX
+ax.set_ylabel(r'$\ln\left(\dfrac{M_{eq}-M(\tau)}{2M_{eq}}\right)$')
+ax.legend(framealpha=0.6)
+ax.grid(True, linestyle='--', alpha=0.4)
+plt.tight_layout()
+plt.show()</code></pre></div></figure><h3>Data, fit and residuals</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">two panels sharing the x axis</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre class="src"><code class="language-python">fig, (ax, axr) = plt.subplots(2, 1, figsize=(8, 5.6), sharex=True,
+                              gridspec_kw={'height_ratios': [3, 1]})
+ax.errorbar(t, y, yerr=y_err, fmt='o', markersize=4, capsize=3, color='tab:green', label='Data')
+ax.plot(t_fine, decay(t_fine, *popt), '-', color='tab:red',
+        label=fr'Fit: $T_2$ = {popt[1]:.1f} ± {perr[1]:.1f} ms')
+ax.set_ylabel('Echo amplitude (V)')
+
+axr.errorbar(t, y - decay(t, *popt), yerr=y_err, fmt='o', markersize=4, capsize=3, color='tab:green')
+axr.axhline(0, color='grey', lw=0.8)
+axr.set_xlabel('2τ (ms)')
+axr.set_ylabel('Residual (V)')
+for a in (ax, axr):
+    a.grid(True, linestyle='--', alpha=0.4)
+ax.legend()
+fig.tight_layout()</code></pre></div></figure><figure class="fig"><img src="assets/fig/fit_residuals.png" alt="Data, fit and residuals plot" loading="lazy"><figcaption>Illustrative data. Residuals scattered evenly around zero mean the model fits; a curve in the residuals (like the mineral-oil T₂ decays) means it doesn't.</figcaption></figure><h3>One panel per sample, same colours everywhere</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">NMR: subplots in a loop</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre class="src"><code class="language-python">colours = {'Light Mineral Oil': 'tab:blue', 'Heavy Mineral Oil': 'tab:orange', 'Glycerin': 'tab:green'}
+
+fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+for ax, (name, res) in zip(axes, results.items()):
+    tau_ms = res['tau_mask'] * 1000
+    ax.errorbar(tau_ms, res['y_mask'], yerr=res['y_err_mask'], fmt='o', markersize=3,
+                capsize=2, color=colours[name], label='Data')
+    tau_line = np.linspace(tau_ms.min(), tau_ms.max(), 200)
+    ax.plot(tau_line, linear(tau_line / 1000, *res['popt']), '-', color='tab:red', label='Fit')
+    ax.set_xlabel(r'$\tau$ (ms)')
+    ax.set_title(f"{name}\nT1 = {res['T1']*1000:.1f} ± {res['T1_err']*1000:.1f} ms")
+    ax.grid(True, linestyle='--', alpha=0.4)
+    ax.legend()
+axes[0].set_ylabel(r'$\ln\left(\dfrac{M_{eq}-M(\tau)}{2M_{eq}}\right)$')
+plt.tight_layout()</code></pre></div></figure><h3>Many datasets on one plot</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">colours and markers for many series</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre class="src"><code class="language-python"># 7 liquids: distinct colours AND markers, so it works in black and white too
+colours = [c for j, c in enumerate(plt.cm.tab10.colors) if j not in (5, 7, 8)][:len(rows)]
+markers = 'osd^v&lt;&gt;'
+for i, row in enumerate(rows):
+    ax.errorbar(x, y, fmt=markers[i % len(markers)], color=colours[i], label=row['Sample'])
+
+# 16 thermocouples: a colour map, sampled evenly
+colors = plt.cm.viridis(np.linspace(0, 1, 16))
+for i in range(16):
+    ax.plot(t, T[:, i], color=colors[i], label=f'TCouple {i+1}')
+ax.legend(ncol=2, fontsize=8)</code></pre></div></figure><figure class="fig"><img src="assets/fig/colormaps.png" alt="jet vs viridis comparison" loading="lazy"><figcaption>Same 16 curves. <code>jet</code> creates false bands (bright yellow/cyan) and isn't readable in greyscale or by colour-blind readers; <code>viridis</code> changes smoothly in brightness. Prefer viridis (or magma, cividis) to jet.</figcaption></figure><h3>Log axes and frequency responses</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Bode plot (Electronics)</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="src"><code class="language-python">gain_dB = 20 * np.log10(v_out / v_in)
+fig, ax = plt.subplots(2, 1, sharex=True)
+ax[0].semilogx(freq, gain_dB, label='Gain')
+ax[0].scatter(cutoff, -3, color='red', s=80, marker='x', zorder=4, label='-3 dB')
+ax[1].semilogx(freq, phase_deg)
+ax[0].grid(True, which='both', linestyle='--', alpha=0.4)   # which='both' adds minor log lines</code></pre></div></figure><figure class="fig"><img src="assets/fig/bode.png" alt="Bode plot" loading="lazy"><figcaption>An RC high-pass filter: the −3 dB point found by interpolation (see Signals below) lands on \(1/2\pi RC\).</figcaption></figure><h3>Images: CCD frames and FITS</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">imshow habits</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre class="src"><code class="language-python"># stretch by percentiles so a few hot pixels don't wash out the image
+vmin, vmax = np.percentile(img, [1, 99])
+plt.imshow(img, cmap='viridis', vmin=vmin, vmax=vmax, origin='lower')
+plt.colorbar(shrink=0.8)
+plt.axis('off')
+
+# a grid of frames to pick the best exposure
+fig, axes = plt.subplots(2, 5, figsize=(20, 8))
+for ax, file in zip(axes.flatten(), files[:10]):
+    d = fits.getdata(file)
+    ax.imshow(d, vmin=np.percentile(d, 1), vmax=np.percentile(d, 99))
+    ax.set_title(file, fontsize=8)
+    ax.axis('off')</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Gotcha</span><div>Astronomical images need <code>origin='lower'</code> so pixel (0, 0) is at the bottom left, matching the coordinates that source finders return.</div></div><h3>3D waterfall plots</h3><div class="prose"><p>To show many heating curves (e.g. thermocouples along a rod) side by side in depth, Each curve becomes a filled polygon placed at its position along the rod:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Newton's cooling: waterfall plot</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre><pre class="src"><code class="language-python">from matplotlib.collections import PolyCollection
+import matplotlib.colors as mcolors
+
+def waterfall(t, z, T, ax, cmap='viridis'):
+    baseline = T.min() - 0.05 * (T.max() - T.min())      # floor just below the data
+    norm = mcolors.Normalize(vmin=z.min(), vmax=z.max())
+    for j in np.argsort(-z):                             # far curves first
+        verts = [(t[0], baseline)] + list(zip(t, T[:, j])) + [(t[-1], baseline)]
+        poly = PolyCollection([verts], facecolor=plt.get_cmap(cmap)(norm(z[j])),
+                              edgecolor='black', alpha=0.8)
+        ax.add_collection3d(poly, zs=z[j], zdir='y')
+    ax.set_xlim(t.min(), t.max()); ax.set_ylim(z.min(), z.max())
+    ax.set_zlim(baseline, T.max() * 1.02)
+    ax.view_init(elev=25, azim=-65)
+    ax.invert_yaxis()                                    # oven end at the back
+    return ax
+
+fig = plt.figure(figsize=(8, 6))
+ax = fig.add_subplot(projection='3d')
+waterfall(df.index.values, z_pos, df['°C'].values, ax)</code></pre></div></figure><h3>Themes and saving</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">styles and export</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre class="src"><code class="language-python"># journal look (pip install SciencePlots), used in Modulus of Rigidity
+import scienceplots
+plt.style.use('science')
+plt.rcParams['text.usetex'] = False        # no LaTeX install needed
+
+# minor gridlines, lighter than the major ones
+plt.minorticks_on()
+plt.grid(True, which='major', linewidth=0.8, color='#DDDDDD')
+plt.grid(True, which='minor', linewidth=0.5, color='#EEEEEE', linestyle='--')
+
+# save for the report: PDF stays sharp at any zoom
+fig.savefig('figures/T1_fit.pdf', bbox_inches='tight')
+fig.savefig('figures/T1_fit.png', dpi=300, bbox_inches='tight')   # for slides</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Sizing for a two-column report</span><div>A figure made at <code>figsize=(10, 6)</code> and shrunk to one column ends up with tiny text. For a column-width figure use about <code>figsize=(3.4, 2.6)</code> with font size 9–10, or keep (10, 6) and bump <code>plt.rcParams['font.size'] = 18</code>.</div></div></section><div class="pager"><a href="py-code.html"><span class="k">← Previous</span>Writing better code</a><a class="next" href="py-fitting.html"><span class="k">Next →</span>Fitting & uncertainties</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumPy · Python libraries · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="libraries">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g" style="--g: var(--c-python)"><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g current" style="--g: var(--c-libraries)" open><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html" aria-current="page">NumPy</a><ul class="sub"><li><a href="#about">What it is</a></li><li><a href="#arrays">Arrays</a></li><li><a href="#vectorise">Vectorising & masks</a></li><li><a href="#views">Views & copies</a></li><li><a href="#random">Random numbers</a></li><li><a href="#functions">Key functions</a></li></ul></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Python libraries <i>·</i> NumPy</span></header>
+<header class="banner"><img src="assets/art/coding.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Python libraries · arrays</span><h1><em>NumPy</em></h1><p class="lede">Arrays and fast numerical operations: the foundation every other scientific library builds on.</p></div></header><div class="wrap"><article class="content"><section class="s" id="about"><header><span class="eyebrow">Overview</span><h2>What NumPy is</h2></header><div class="prose"><p>NumPy provides the <b>ndarray</b>: a block of numbers of one type laid out contiguously in memory, plus fast functions that operate on whole arrays at once. Operations such as <code>a * b</code> or <code>np.sin(a)</code> run as compiled loops in C, which is why array code is typically tens of times faster than Python loops.</p></div><figure class="code" data-lang="bash"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Terminal</span><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-bash">pip install numpy</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">import</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-python">import numpy as np</code></pre></div></figure></section><section class="s" id="arrays"><header><span class="eyebrow">Core idea</span><h2>Arrays: shape, dtype, axis</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">arrays.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre class="src"><code class="language-python">a = np.array([[1.0, 2.0, 3.0],
+              [4.0, 5.0, 6.0]])
+a.shape          # (2, 3): 2 rows, 3 columns
+a.dtype          # float64
+a.sum()          # 21.0   all elements
+a.sum(axis=0)    # [5. 7. 9.]   down the rows (one value per column)
+a.sum(axis=1)    # [ 6. 15.]    across the columns (one value per row)
+
+x = np.linspace(0, 1, 101)     # 101 points including both ends
+k = np.arange(0, 10, 2)         # [0 2 4 6 8]  (end excluded)
+z = np.zeros((3, 4)); o = np.ones(5); e = np.full(4, np.nan)</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Reading axis</span><div><code>axis=0</code> collapses the first index (rows), leaving one value per column. For a stack of images with shape <code>(n, ny, nx)</code>, <code>np.median(stack, axis=0)</code> gives the median image.</div></div></section><section class="s" id="vectorise"><header><span class="eyebrow">Speed</span><h2>Vectorising, masks and broadcasting</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">vectorise.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre class="src"><code class="language-python">t = np.linspace(0, 10, 1000)
+y = np.exp(-t / 2) * np.cos(5 * t)        # whole array at once, no loop
+
+good = (y &gt; 0) &amp; np.isfinite(y)            # boolean mask: &amp; | ~ with brackets
+y_pos = y[good]                            # select
+y_clip = np.where(y &gt; 0, y, 0)             # choose element by element
+
+# broadcasting: shapes (3, 1) and (1, 4) combine to (3, 4)
+r = np.array([1, 2, 3])[:, None]
+theta = np.linspace(0, np.pi, 4)[None, :]
+x = r * np.cos(theta)                      # every r with every theta</code></pre></div></figure><div class="prose"><p>More, with timings, on <a href="py-code.html#vectorise">writing better code</a>.</p></div></section><section class="s" id="views"><header><span class="eyebrow">Gotcha</span><h2>Views versus copies</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">views.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre class="src"><code class="language-python">a = np.arange(5)
+b = a[1:4]        # a VIEW: shares memory with a
+b[0] = 99
+print(a)          # [ 0 99  2  3  4]  a changed too
+
+c = a[1:4].copy() # an independent copy
+d = a[a &gt; 2]      # boolean/fancy indexing always returns a copy</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Integer arrays</span><div><code>np.array([1, 2, 3])</code> is an integer array; assigning 0.5 into it silently stores 0. Create float arrays with <code>dtype=float</code> or use decimals in the data.</div></div></section><section class="s" id="random"><header><span class="eyebrow">Simulation</span><h2>Random numbers</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">random.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5</pre><pre class="src"><code class="language-python">rng = np.random.default_rng(42)            # seeded generator: reproducible
+noise = rng.normal(0, 0.1, size=1000)      # Gaussian
+counts = rng.poisson(lam=20, size=1000)    # counting statistics
+u = rng.uniform(0, 1, size=10)
+idx = rng.choice(100, size=100, replace=True)   # bootstrap resampling</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Prefer the Generator</span><div><code>np.random.default_rng()</code> is the modern interface; the older <code>np.random.seed</code>/<code>np.random.normal</code> functions still work but share global state.</div></div></section><section class="s" id="functions"><header><span class="eyebrow">Reference</span><h2>Functions used most in physics</h2></header><div class="tbl"><table><thead><tr><th>Task</th><th>Function</th></tr></thead><tbody><tr><td>Load a text/CSV file of numbers</td><td><code>np.loadtxt(f, delimiter=',', skiprows=1)</code>, <code>np.genfromtxt</code> (handles gaps)</td></tr><tr><td>Statistics that ignore NaN</td><td><code>np.nanmean</code>, <code>np.nanmedian</code>, <code>np.nanstd</code></td></tr><tr><td>Standard deviation of a sample</td><td><code>np.std(x, ddof=1)</code> (ddof=1 for the sample estimate)</td></tr><tr><td>Polynomial fit</td><td><code>np.polyfit(x, y, deg, w=1/sigma, cov=True)</code></td></tr><tr><td>Histogram</td><td><code>counts, edges = np.histogram(x, bins=30)</code></td></tr><tr><td>Numerical derivative / integral</td><td><code>np.gradient(y, x)</code>, <code>np.trapezoid(y, x)</code></td></tr><tr><td>Sorting and searching</td><td><code>np.argsort</code>, <code>np.argmax</code>, <code>np.searchsorted</code></td></tr><tr><td>Linear algebra</td><td><code>np.linalg.solve</code>, <code>np.linalg.eig</code>, <code>A @ B</code></td></tr><tr><td>FFT</td><td><code>np.fft.rfft</code>, <code>np.fft.rfftfreq</code> (see <a href="py-signals.html">signals</a>)</td></tr><tr><td>Save / load arrays</td><td><code>np.save</code>, <code>np.load</code>, <code>np.savetxt</code></td></tr></tbody></table></div><p class="muted small">Documentation: <a href="https://numpy.org/doc/stable/" target="_blank" rel="noopener">numpy.org/doc</a></p></section><div class="pager"><a class="next" href="lib-scipy.html"><span class="k">Next →</span>SciPy</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

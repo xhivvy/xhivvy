@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git &amp; GitHub · Python · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="python">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g current" style="--g: var(--c-python)" open><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html" aria-current="page">Git & GitHub</a><ul class="sub"><li><a href="#what">What Git is</a></li><li><a href="#desktop">GitHub Desktop</a></li><li><a href="#cli">Command line</a></li><li><a href="#ignore">.gitignore</a></li><li><a href="#pages">Hosting this site</a></li></ul></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Python <i>·</i> Git & GitHub</span></header>
+<header class="banner"><img src="assets/art/python.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Python · tools</span><h1>Git &amp; <em>GitHub</em></h1><p class="lede">Version control for analysis code, and hosting a website with GitHub Pages.</p></div></header><div class="wrap"><article class="content"><section class="s" id="what"><header><span class="eyebrow">Concepts</span><h2>What Git and GitHub are</h2></header><div class="prose"><b>Git</b> is a program that keeps snapshots ("commits") of a folder, so you can see what changed and go back to any earlier version. <b>GitHub</b> is a website that stores a copy of that folder online, so it's backed up, shareable, and can even be hosted as a website (that's how this site works).</div><div class="tbl"><table><thead><tr><th>Word</th><th>Means</th></tr></thead><tbody><tr><td>Repository (repo)</td><td>A folder tracked by Git, with its whole history</td></tr><tr><td>Commit</td><td>A saved snapshot, with a message saying what changed</td></tr><tr><td>Push / pull</td><td>Upload your commits to GitHub / download changes from GitHub</td></tr><tr><td>Clone</td><td>Download a whole repository to your computer</td></tr><tr><td>Branch</td><td>A parallel line of work (you can ignore these at first: just use <code>main</code>)</td></tr><tr><td>.gitignore</td><td>A list of files Git should never track</td></tr></tbody></table></div></section><section class="s" id="desktop"><header><span class="eyebrow">Easiest</span><h2>The easy way: GitHub Desktop</h2></header><div class="prose"><p>GitHub Desktop is a free Mac app that does everything with buttons:</p></div><div class="steps"><div class="step"><h4>Install &amp; sign in</h4><p>Download from desktop.github.com and sign in with your GitHub account.</p></div><div class="step"><h4>Add a folder</h4><p>File → Add Local Repository (or New Repository) and pick your dissertation folder.</p></div><div class="step"><h4>Commit</h4><p>Changed files appear on the left. Write a short summary at the bottom-left and click <b>Commit to main</b>.</p></div><div class="step"><h4>Publish / Push</h4><p>The first time, click <b>Publish repository</b> (tick <i>Keep this code private</i> if you like). After that, <b>Push origin</b>.</p></div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Commit little and often</span><div>A commit every time something works ("BLS finds the right period") gives you safe points to return to when a later change breaks things.</div></div></section><section class="s" id="cli"><header><span class="eyebrow">Terminal</span><h2>The command-line way</h2></header><figure class="code" data-lang="bash"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Terminal</span><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre class="src"><code class="language-bash"># once per computer
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+# start tracking a folder
+cd ~/Documents/dissertation
+git init
+git add .
+git commit -m "First version of the analysis notebooks"
+
+# connect to an empty repository made on github.com, then upload
+git remote add origin https://github.com/your-username/dissertation.git
+git branch -M main
+git push -u origin main
+
+# the everyday loop
+git status                     # what changed?
+git add analysis.ipynb         # choose what goes in the next snapshot
+git commit -m "Fit phase curve with polynomial detrending"
+git push                       # upload
+git log --oneline              # history</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Passwords don't work for push</span><div>GitHub no longer accepts your account password on the command line. Signing in through GitHub Desktop (or the <code>gh auth login</code> command from GitHub's CLI) sets up the credentials for you.</div></div></section><section class="s" id="ignore"><header><span class="eyebrow">Keep it clean</span><h2>What not to track</h2></header><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">.gitignore</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre class="src"><code class="language-text"># Python
+__pycache__/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Big downloaded data (download again with lightkurve instead)
+*.fits
+data/
+
+# Mac
+.DS_Store</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Big files</span><div>GitHub warns about files over 50 MB and rejects files over 100 MB, and the website's upload page takes 25 MB per file. Keep raw data out of the repository and save the code that downloads it instead.</div></div></section><section class="s" id="pages"><header><span class="eyebrow">GitHub Pages</span><h2>How this website is hosted</h2></header><div class="prose"><p>GitHub Pages turns a repository of HTML files into a website for free:</p></div><div class="steps"><div class="step"><h4>Make the repository</h4><p>On github.com: <b>New repository</b>, named <code>your-username.github.io</code>, Public.</p></div><div class="step"><h4>Upload the site</h4><p><b>Add file → Upload files</b>: first the <code>assets</code> folder, commit; then the <code>.html</code> files, commit (the upload page takes 100 files at a time). <code>index.html</code> must end up at the top level.</p></div><div class="step"><h4>Turn on Pages</h4><p><b>Settings → Pages</b> → Source: <i>Deploy from a branch</i> → Branch: <code>main</code>, folder <code>/ (root)</code> → Save.</p></div><div class="step"><h4>Visit</h4><p>After a minute or two the site is live at <code>https://your-username.github.io</code>.</p></div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Updating the site</span><div>Upload changed files the same way (same names replace the old ones), or keep the repository in GitHub Desktop and push. The site updates within a minute or two.</div></div><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Student benefits</span><div>With a university email, the GitHub Student Developer Pack gives free extras (including GitHub Pro). Not needed for any of this, but worth claiming.</div></div></section><div class="pager"><a href="py-astro.html"><span class="k">← Previous</span>Astronomy images</a><a class="next" href="py-snippets.html"><span class="k">Next →</span>Snippet library</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+
+</body>
+</html>

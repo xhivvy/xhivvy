@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory &amp; equations · Background · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="dissertation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g current" style="--g: var(--c-dissertation)" open><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html" aria-current="page">Theory & equations</a><ul class="sub"><li><a href="#locking">Tidal locking</a></li><li><a href="#energy">Energy balance</a></li><li><a href="#radiative">Timescales</a></li><li><a href="#transits">Transits</a></li><li><a href="#phase">Phase curves</a></li><li><a href="#stellar">Stellar signals</a></li><li><a href="#refs">References</a></li></ul></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g" style="--g: var(--c-python)"><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Dissertation <i>·</i> Theory & equations</span></header>
+<header class="banner"><img src="assets/art/dissertation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Background · theory</span><h1>Theory &amp; <em>equations</em></h1><p class="lede">Tidal locking, energy balance, circulation timescales, transits, reflected and thermal light, and the stellar signals in a phase curve.</p></div></header><div class="wrap"><article class="content"><div class="trylabs"><span>Try it</span><a class="chip try" href="diss-explorer.html"><i></i>Phase-curve explorer: the equations on this page, live</a></div><section class="s" id="locking"><header><span class="eyebrow">Rotation</span><h2>Tidal locking</h2></header><div class="prose"><p>Tides raised on the planet are dragged slightly out of line with the star when the spin and orbit differ; the resulting torque drives the spin towards synchronous rotation. A standard order-of-magnitude estimate is</p></div><div class="math">\[t_{\rm lock} \approx \frac{\omega\, a^6\, I\, Q}{3\, G\, M_\star^2\, k_2\, R_p^5}\]</div><div class="prose"><p>with \(\omega\) the initial spin rate, \(I\) the moment of inertia, \(Q\) the tidal dissipation factor and \(k_2\) the Love number. The \(a^6\) dependence dominates: halving the orbit shortens the timescale 64-fold, so planets at a few hundredths of an AU are expected to be locked.</p></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Uncertain inputs</span><div>\(Q\) and \(k_2\) are poorly known (orders of magnitude for giant planets), so the formula gives a scale rather than a precise time.</div></div></section><section class="s" id="energy"><header><span class="eyebrow">Temperatures</span><h2>Energy balance: dayside and nightside temperatures</h2></header><div class="prose"><p>With irradiation temperature \(T_0 = T_\star\sqrt{R_\star/a}\), Bond albedo \(A_B\) and heat redistribution efficiency \(\varepsilon\), the hemisphere-averaged temperatures are (<a href="https://ui.adsabs.harvard.edu/abs/2011ApJ...729...54C" target="_blank" rel="noopener">Cowan & Agol 2011b</a>):</p></div><div class="math">\[T_{\rm day} = T_0\,(1-A_B)^{1/4}\left(\tfrac{2}{3} - \tfrac{5}{12}\varepsilon\right)^{1/4}, \qquad T_{\rm night} = T_0\,(1-A_B)^{1/4}\left(\tfrac{\varepsilon}{4}\right)^{1/4}\]</div><div class="prose"><p>Limits: \(\varepsilon = 0\) gives the hottest possible dayside, \(T_0(1-A_B)^{1/4}(2/3)^{1/4}\), and a 0 K nightside; \(\varepsilon = 1\) gives a uniform \(T_{\rm eq} = T_0(1-A_B)^{1/4}/\sqrt 2\). Measuring both \(T_{\rm day}\) and \(T_{\rm night}\) constrains \(A_B\) and \(\varepsilon\) jointly (<a href="https://arxiv.org/abs/1502.06970" target="_blank" rel="noopener">Schwartz & Cowan 2015</a>).</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">signal_sizes.py · expected temperatures and eclipse depths</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25</pre><pre class="src"><code class="language-python">import numpy as np
+
+h, c, kB = 6.626e-34, 2.998e8, 1.381e-23
+
+def planck(lam, T):
+    """Spectral radiance B_lambda (W m^-3 sr^-1)."""
+    return 2 * h * c**2 / lam**5 / np.expm1(h * c / (lam * kB * T))
+
+def temperatures(T_star, R_star_over_a, A_B=0.1, eps=0.0):
+    """Day- and night-side temperatures (Cowan &amp; Agol 2011); eps = 0 no heat redistribution, 1 full."""
+    T0 = T_star * np.sqrt(R_star_over_a)
+    T_day = T0 * (1 - A_B)**0.25 * (2 / 3 - 5 * eps / 12)**0.25
+    T_night = T0 * (1 - A_B)**0.25 * (eps / 4)**0.25
+    return T_day, T_night
+
+def eclipse_depth(T_planet, T_star, k, band=(600e-9, 1000e-9)):
+    """Thermal eclipse depth in a box-shaped band (TESS is roughly 600-1000 nm)."""
+    lam = np.linspace(*band, 400)
+    return k**2 * np.trapezoid(planck(lam, T_planet), lam) / np.trapezoid(planck(lam, T_star), lam)
+
+T_star, a_R, k = 6400, 3.5, 0.097
+for eps in (0.0, 0.5, 1.0):
+    Td, Tn = temperatures(T_star, 1 / a_R, eps=eps)
+    print(f'eps = {eps:.1f}: T_day = {Td:5.0f} K, T_night = {Tn:5.0f} K, '
+          f'thermal eclipse depth ~ {eclipse_depth(Td, T_star, k) * 1e6:4.0f} ppm')</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3</pre><pre class="src"><code class="language-text">eps = 0.0: T_day =  3011 K, T_night =     0 K, thermal eclipse depth ~  341 ppm
+eps = 0.5: T_day =  2742 K, T_night =  1981 K, thermal eclipse depth ~  191 ppm
+eps = 1.0: T_day =  2356 K, T_night =  2356 K, thermal eclipse depth ~   67 ppm</code></pre></div></figure></section><section class="s" id="radiative"><header><span class="eyebrow">Circulation</span><h2>Radiative vs advective timescales</h2></header><div class="prose"><p>The day–night temperature difference can be understood as a competition between how fast a gas parcel radiates away its heat, \(\tau_{\rm rad}\), and how fast winds carry it around the planet, \(\tau_{\rm adv}\) (<a href="https://ui.adsabs.harvard.edu/abs/2002A%26A...385..166S" target="_blank" rel="noopener">Showman & Guillot 2002</a>; <a href="https://ui.adsabs.harvard.edu/abs/2018AJ....155...83Z" target="_blank" rel="noopener">Zhang et al. 2018</a>):</p></div><div class="math">\[\tau_{\rm rad} \sim \frac{P}{g}\frac{c_p}{4\sigma T^3}, \qquad \tau_{\rm adv} \sim \frac{R_p}{U}\]</div><div class="tbl"><table><thead><tr><th>Regime</th><th>Consequence</th></tr></thead><tbody><tr><td>\(\tau_{\rm rad} \ll \tau_{\rm adv}\)</td><td>Heat is re-radiated where it is absorbed: large day–night contrast, small hotspot offset</td></tr><tr><td>\(\tau_{\rm rad} \sim \tau_{\rm adv}\)</td><td>Winds displace the hotspot: large eastward offset</td></tr><tr><td>\(\tau_{\rm rad} \gg \tau_{\rm adv}\)</td><td>Efficient redistribution: small contrast</td></tr></tbody></table></div><div class="prose"><p>Because \(\tau_{\rm rad}\) falls steeply with temperature, hotter planets are expected to have larger day–night contrasts; analytic theory attributes this to waves becoming less able to propagate from day to night as irradiation increases (<a href="https://arxiv.org/abs/1601.00069" target="_blank" rel="noopener">Komacek & Showman 2016</a>; <a href="https://arxiv.org/abs/1610.03893" target="_blank" rel="noopener">Komacek, Showman & Tan 2017</a>). Three-dimensional circulation models of tidally locked planets typically develop a fast eastward equatorial jet (superrotation) that shifts the hottest region east of the substellar point (<a href="https://ui.adsabs.harvard.edu/abs/2002A%26A...385..166S" target="_blank" rel="noopener">Showman & Guillot 2002</a>; <a href="https://arxiv.org/abs/1103.3101" target="_blank" rel="noopener">Showman & Polvani 2011</a>).</p></div></section><section class="s" id="transits"><header><span class="eyebrow">Geometry</span><h2>Transits</h2></header><div class="prose"><p>The transit depth, duration and shape fix the geometry (<a href="https://arxiv.org/abs/1001.2010" target="_blank" rel="noopener">Winn 2010</a>):</p></div><div class="math">\[\delta \approx k^2 = \left(\frac{R_p}{R_\star}\right)^2, \qquad b = \frac{a\cos i}{R_\star}, \qquad T_{14} = \frac{P}{\pi}\arcsin\!\left[\frac{R_\star}{a}\frac{\sqrt{(1+k)^2 - b^2}}{\sin i}\right]\]</div><div class="prose"><p>Limb darkening is commonly described with the quadratic law, with \(\mu = \cos\theta\), where \(\theta\) is the angle from the disc centre; the full transit shape is computed analytically (<a href="https://ui.adsabs.harvard.edu/abs/2002ApJ...580L.171M" target="_blank" rel="noopener">Mandel & Agol 2002</a>):</p></div><div class="math">\[\frac{I(\mu)}{I(1)} = 1 - u_1(1-\mu) - u_2(1-\mu)^2\]</div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Depth is not exactly k²</span><div>Limb darkening makes a central transit deeper than \(k^2\) and a grazing one shallower, so fit the shape with a model rather than converting the depth directly.</div></div></section><section class="s" id="phase"><header><span class="eyebrow">Planet light</span><h2>Reflected light, thermal emission and eclipses</h2></header><div class="prose"><p>Two components contribute to the planet's light. With phase angle \(\alpha\) and bandpass \(S(\lambda)\):</p></div><div class="math">\[\frac{F_{\rm refl}}{F_\star} = A_g\left(\frac{R_p}{a}\right)^2 \Phi(\alpha), \qquad \frac{F_{\rm th}}{F_\star} = k^2\,\frac{\int B_\lambda(T_p)\,S(\lambda)\,\lambda\,d\lambda}{\int B_\lambda(T_\star)\,S(\lambda)\,\lambda\,d\lambda}\]</div><div class="prose"><p>A Lambertian sphere has \(\Phi_L(\alpha) = [\sin\alpha + (\pi - \alpha)\cos\alpha]/\pi\), and for it \(A_B = \tfrac32 A_g\) (phase integral \(q = 3/2\)). At secondary eclipse the planet's light disappears, so the eclipse depth equals the dayside flux:</p></div><div class="math">\[D_{\rm ecl} = A_g\left(\frac{R_p}{a}\right)^2 + \frac{F_{\rm th,day}}{F_\star}\]</div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Reflection and emission are degenerate</span><div>A single optical eclipse depth cannot separate reflected light from thermal emission. Combining it with infrared eclipses (e.g. Spitzer 3.6 and 4.5 µm) constrains the dayside temperature and hence the reflected part (<a href="https://arxiv.org/abs/2003.06407" target="_blank" rel="noopener">Wong et al. 2020a</a>).</div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">lightcurve_model.py · one orbit from its components</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------- illustrative hot-Jupiter parameters (roughly WASP-18b-like, not fitted) ----------
+k = 0.097            # Rp/R*
+a_R = 3.5            # a/R*
+inc = np.radians(84) # inclination
+u1, u2 = 0.35, 0.25  # quadratic limb darkening (TESS band, rough)
+F_day, F_night = 380e-6, 40e-6    # planet flux relative to the star (day side, night side)
+offset = np.radians(10)           # hot spot shifted east -&gt; peak BEFORE the eclipse
+A_ellip, A_beam = 180e-6, 20e-6   # ellipsoidal variation and Doppler beaming
+
+phi = np.linspace(-0.05, 1.05, 6000)          # orbital phase, 0 = transit
+x = 2 * np.pi * phi
+
+def overlap_area(z, k):
+    """Area where a disc of radius k (planet) overlaps a unit disc (star), centres z apart."""
+    z = np.asarray(z, float)
+    A = np.zeros_like(z)
+    full = z &lt;= 1 - k
+    A[full] = np.pi * k**2
+    part = (z &gt; 1 - k) &amp; (z &lt; 1 + k)
+    zp = z[part]
+    A[part] = (k**2 * np.arccos((zp**2 + k**2 - 1) / (2 * zp * k))
+               + np.arccos((zp**2 + 1 - k**2) / (2 * zp))
+               - 0.5 * np.sqrt((-zp + k + 1) * (zp + k - 1) * (zp - k + 1) * (zp + k + 1)))
+    return A
+
+def limb_darkening(r):
+    mu = np.sqrt(np.clip(1 - r**2, 0, 1))
+    return 1 - u1 * (1 - mu) - u2 * (1 - mu)**2
+
+# sky-projected separation (in stellar radii) and which body is in front
+z = a_R * np.sqrt(np.sin(x)**2 + (np.cos(inc) * np.cos(x))**2)
+in_front = np.cos(x) &gt; 0
+
+# transit: blocked starlight (small-planet approximation)
+I_mean = 1 - u1 / 3 - u2 / 6
+blocked = overlap_area(z, k) / np.pi * limb_darkening(np.minimum(z, 1)) / I_mean
+transit = np.where(in_front, blocked, 0)
+
+# planet's own light: day side brightest near phase 0.5, minus what the star hides at eclipse
+planet = F_night + (F_day - F_night) * (1 - np.cos(x + offset)) / 2
+visible = 1 - np.where(~in_front, overlap_area(z, k) / (np.pi * k**2), 0)
+planet_seen = planet * visible
+
+ellip = -A_ellip * np.cos(2 * x)    # tidally stretched star: two maxima per orbit
+beam = A_beam * np.sin(x)           # brighter when the star moves towards us
+
+total = 1 - transit + planet_seen + ellip + beam
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 7), sharex=True, gridspec_kw={'height_ratios': [1, 1.4]})
+ax1.plot(phi, total, lw=1.5)
+ax1.set_ylabel('relative flux')
+ax1.set_title('A hot Jupiter over one orbit (illustrative values)')
+ppm = 1e6
+ax2.plot(phi, (total - 1) * ppm, color='white', lw=2, label='total')
+ax2.plot(phi, planet_seen * ppm, label='planet (phase curve + eclipse)')
+ax2.plot(phi, ellip * ppm, label='ellipsoidal (star)')
+ax2.plot(phi, beam * ppm, label='Doppler beaming (star)')
+ax2.set_ylim(-260, 520)
+ax2.axvline(0.5, color='grey', ls=':', lw=1)
+ax2.text(0.505, -240, 'secondary eclipse', fontsize=9, color='grey')
+ax2.set_xlabel('orbital phase')
+ax2.set_ylabel('flux - 1  (ppm)')
+ax2.legend(fontsize=8, ncol=2, loc='upper left')
+for a in (ax1, ax2):
+    a.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('lightcurve_components.png', dpi=110)</code></pre></div></figure><figure class="fig"><img src="assets/diss/lightcurve_components.png" alt="Top: full light curve. Bottom: everything except the transit, in ppm. The peak precedes phase 0.5 because the model's hotspot is shifted east." loading="lazy"><figcaption>Top: full light curve. Bottom: everything except the transit, in ppm. The peak precedes phase 0.5 because the model's hotspot is shifted east.</figcaption></figure></section><section class="s" id="stellar"><header><span class="eyebrow">From the star</span><h2>Ellipsoidal variation and Doppler beaming</h2></header><div class="prose"><p>Massive close-in planets also produce signals from the star itself (<a href="https://arxiv.org/abs/1106.2713" target="_blank" rel="noopener">Faigler & Mazeh 2011</a>; <a href="https://doi.org/10.1088/1538-3873/aa7112" target="_blank" rel="noopener">Shporer 2017</a>):</p></div><div class="tbl"><table><thead><tr><th>Effect</th><th>Shape (phase \(\phi\))</th><th>Approximate amplitude</th></tr></thead><tbody><tr><td>Ellipsoidal variation</td><td>\(-A_{\rm ellip}\cos(4\pi\phi)\): minima at 0 and 0.5</td><td>\(A_{\rm ellip} \approx \alpha_{\rm ellip}\,\frac{M_p}{M_\star}\left(\frac{R_\star}{a}\right)^3\sin^2 i\)</td></tr><tr><td>Doppler beaming</td><td>\(A_{\rm beam}\sin(2\pi\phi)\): peak at 0.25</td><td>\(A_{\rm beam} \approx \alpha_{\rm beam}\,4K_\star/c\)</td></tr></tbody></table></div><div class="prose"><p>\(\alpha_{\rm ellip}\) and \(\alpha_{\rm beam}\) are order-unity coefficients set by limb and gravity darkening and the bandpass. Both were detected in the TESS phase curve of WASP-18b, with amplitudes matching theory (<a href="https://ui.adsabs.harvard.edu/abs/2019AJ....157..178S" target="_blank" rel="noopener">Shporer et al. 2019</a>).</p></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Offset vs beaming</span><div>A phase offset and a beaming term both shift the curve sideways; fit them together, with a prior on the beaming amplitude from the known planet mass.</div></div></section><section class="s" id="refs"><header><span class="eyebrow">Sources</span><h2>References on this page</h2></header><ol class="refs"><li><a href="https://ui.adsabs.harvard.edu/abs/2011ApJ...729...54C" target="_blank" rel="noopener">Cowan & Agol 2011b</a>: The statistics of albedo and heat recirculation on hot exoplanets. <span class="muted">ApJ 729, 54</span></li><li><a href="https://arxiv.org/abs/1502.06970" target="_blank" rel="noopener">Schwartz & Cowan 2015</a>: Balancing the energy budget of short-period giant planets. <span class="muted">MNRAS 449, 4192</span></li><li><a href="https://ui.adsabs.harvard.edu/abs/2002A%26A...385..166S" target="_blank" rel="noopener">Showman & Guillot 2002</a>: Atmospheric circulation and tides of "51 Pegasus b-like" planets. <span class="muted">A&A 385, 166</span></li><li><a href="https://arxiv.org/abs/1103.3101" target="_blank" rel="noopener">Showman & Polvani 2011</a>: Equatorial superrotation on tidally locked exoplanets. <span class="muted">ApJ 738, 71</span></li><li><a href="https://ui.adsabs.harvard.edu/abs/2018AJ....155...83Z" target="_blank" rel="noopener">Zhang et al. 2018</a>: Phase curves of WASP-33b and HD 149026b and a correlation between offset and irradiation. <span class="muted">AJ 155, 83</span></li><li><a href="https://arxiv.org/abs/1601.00069" target="_blank" rel="noopener">Komacek & Showman 2016</a>: Atmospheric circulation of hot Jupiters: dayside–nightside temperature differences. <span class="muted">ApJ 821, 16</span></li><li><a href="https://arxiv.org/abs/1610.03893" target="_blank" rel="noopener">Komacek, Showman & Tan 2017</a>: Dayside–nightside temperature differences. II. Comparison with observations. <span class="muted">ApJ (2017)</span></li><li><a href="https://arxiv.org/abs/1001.2010" target="_blank" rel="noopener">Winn 2010</a>: Transits and occultations. <span class="muted">in Exoplanets, ed. Seager (Univ. Arizona Press)</span></li><li><a href="https://ui.adsabs.harvard.edu/abs/2002ApJ...580L.171M" target="_blank" rel="noopener">Mandel & Agol 2002</a>: Analytic light curves for planetary transit searches. <span class="muted">ApJL 580, L171</span></li><li><a href="https://arxiv.org/abs/2003.06407" target="_blank" rel="noopener">Wong et al. 2020a</a>: Systematic phase curve study of known transiting systems from year one of TESS. <span class="muted">AJ 160, 155</span></li><li><a href="https://arxiv.org/abs/1106.2713" target="_blank" rel="noopener">Faigler & Mazeh 2011</a>: Photometric detection of non-transiting short-period low-mass companions (BEER). <span class="muted">MNRAS 415, 3921</span></li><li><a href="https://doi.org/10.1088/1538-3873/aa7112" target="_blank" rel="noopener">Shporer 2017</a>: The astrophysics of visible-light orbital phase curves in the space age. <span class="muted">PASP 129, 072001</span></li><li><a href="https://ui.adsabs.harvard.edu/abs/2019AJ....157..178S" target="_blank" rel="noopener">Shporer et al. 2019</a>: TESS full orbital phase curve of the WASP-18b system. <span class="muted">AJ 157, 178</span></li></ol></section><div class="pager"><a href="diss-overview.html"><span class="k">← Previous</span>Background overview</a><a class="next" href="diss-models.html"><span class="k">Next →</span>Models & methods</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

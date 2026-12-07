@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signals &amp; time series · Python · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="python">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g current" style="--g: var(--c-python)" open><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html" aria-current="page">Signals & time series</a><ul class="sub"><li><a href="#signals">Signals & peaks</a></li><li><a href="#fft">The FFT</a></li><li><a href="#aliasing">Aliasing</a></li><li><a href="#uneven">Uneven sampling</a></li><li><a href="#bls">BLS from scratch</a></li></ul></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Python <i>·</i> Signals & time series</span></header>
+<header class="banner"><img src="assets/art/python.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Python · time series</span><h1>Signals &amp; <em>time series</em></h1><p class="lede">Peaks and periods, Fourier transforms, filtering, aliasing, and periodograms for light curves.</p></div></header><div class="wrap"><article class="content"><div class="trylabs"><span>Try it</span><a class="chip try" href="py-fourier.html"><i></i>Fourier & aliasing lab</a></div><section class="s" id="signals"><header><span class="eyebrow">Signals</span><h2>Peaks, crossings and periods</h2></header><h3>Where does a curve cross a value?</h3><div class="prose"><p>Used for the −3 dB cut-off in Electronics, and the same trick finds zero crossings or half maxima: find where the sign of (curve − target) flips, then interpolate between the two neighbouring points.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">crossing points by interpolation</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre class="src"><code class="language-python">def find_cutoff(f, mag, target):
+    f, mag = np.asarray(f), np.asarray(mag)
+    idx = np.where(np.diff(np.sign(mag - target)))[0]   # sign flips
+    if len(idx) == 0:
+        return None                                     # never crosses
+    i = idx[0]
+    f1, f2, m1, m2 = f[i], f[i + 1], mag[i], mag[i + 1]
+    return f1 + (target - m1) * (f2 - f1) / (m2 - m1)   # linear interpolation
+
+cutoff = find_cutoff(freq, gain_dB, -3)</code></pre></div></figure><h3>Finding spectral lines</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">CCD: peak finding → Gaussian → resolving power</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre class="src"><code class="language-python">from scipy.signal import find_peaks
+peaks, props = find_peaks(spectrum, height=0.2 * spectrum.max(), distance=10)
+print('Peak pixels:', peaks)
+
+# then fit a Gaussian around each to get the centre and width properly
+window = 15
+xs, ys = wavelengths[p - window:p + window], spectrum[p - window:p + window]
+popt, pcov = curve_fit(gaussian, xs, ys, p0=[ys.max(), wavelengths[p], 1, ys.min()])
+fwhm = 2 * np.sqrt(2 * np.log(2)) * abs(popt[2])        # = 2.355 sigma
+R = popt[1] / fwhm                                       # resolving power</code></pre></div></figure><h3>Periods from uneven time series</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">NN Ser: Lomb–Scargle periodogram (TESS)</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="src"><code class="language-python">from astropy.timeseries import LombScargle
+freq, power = LombScargle(time, flux).autopower(minimum_frequency=1 / 1.0,
+                                                maximum_frequency=1 / 0.02)
+best_period = 1 / freq[np.argmax(power)]
+plt.plot(1 / freq, power)
+plt.xlabel('Period (days)')</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Eclipsing binaries</span><div>For an eclipsing binary the strongest periodogram peak is often at <b>half</b> the true orbital period (primary and secondary eclipses look alike). Phase-fold on both candidates and look.</div></div></section><section class="s" id="fft"><header><span class="eyebrow">Frequencies</span><h2>What the FFT tells you</h2></header><div class="prose"><p>The Fourier transform rewrites a signal as a sum of sine waves. For \(N\) samples taken every \(\Delta t\):</p></div><div class="math">\[X_k = \sum_{n=0}^{N-1} x_n\, e^{-2\pi i k n/N}, \qquad f_k = \frac{k}{N\Delta t}, \qquad f_{\rm Nyquist} = \frac{1}{2\Delta t}\]</div><div class="prose"><p>The power \(|X_k|^2\) shows how much of each frequency is present. Frequency resolution is \(1/(N\Delta t)\): longer observations separate closer frequencies.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">fft_filtering.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.signal import butter, filtfilt, savgol_filter
+
+fs = 500                                  # sampling rate (Hz)
+t = np.arange(0, 2, 1 / fs)
+rng = np.random.default_rng(2)
+signal = np.sin(2 * np.pi * 12 * t) + 0.5 * np.sin(2 * np.pi * 40 * t)
+noisy = signal + 0.8 * rng.normal(size=t.size)
+
+# ---------- power spectrum ----------
+freqs = np.fft.rfftfreq(t.size, d=1 / fs)              # 0 ... Nyquist (fs/2)
+spectrum = np.abs(np.fft.rfft(noisy * np.hanning(t.size)))**2   # a window reduces leakage
+
+# ---------- two ways to smooth ----------
+b, a = butter(4, 20, btype='low', fs=fs)                # 4th-order low-pass at 20 Hz
+low = filtfilt(b, a, noisy)                             # forwards + backwards: no time shift
+smooth = savgol_filter(noisy, window_length=31, polyorder=3)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.2))
+ax1.semilogy(freqs, spectrum, lw=1)
+ax1.set_xlim(0, 100); ax1.set_xlabel('frequency (Hz)'); ax1.set_ylabel('power')
+ax1.set_title('Peaks at 12 Hz and 40 Hz stand out of the noise')
+ax2.plot(t, noisy, lw=0.6, alpha=0.4, label='noisy')
+ax2.plot(t, low, lw=2, label='Butterworth low-pass 20 Hz')
+ax2.plot(t, smooth, lw=1.2, label='Savitzky-Golay')
+ax2.plot(t, np.sin(2 * np.pi * 12 * t), '--', lw=1, color='white', label='12 Hz component')
+ax2.set_xlim(0, 0.5); ax2.set_xlabel('t (s)'); ax2.legend(fontsize=8, loc='upper right')
+for a_ in (ax1, ax2):
+    a_.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('fft_filtering.png', dpi=110)</code></pre></div></figure><figure class="fig"><img src="assets/code/fft_filtering.png" alt="Left: the power spectrum reveals the 12 Hz and 40 Hz components hidden in the noise. Right: a zero-phase Butterworth low-pass and a Savitzky–Golay filter recover the 12 Hz wave." loading="lazy"><figcaption>Left: the power spectrum reveals the 12 Hz and 40 Hz components hidden in the noise. Right: a zero-phase Butterworth low-pass and a Savitzky–Golay filter recover the 12 Hz wave.</figcaption></figure><div class="tbl"><table><thead><tr><th>Function</th><th>Use</th></tr></thead><tbody><tr><td><code>np.fft.rfft</code>, <code>rfftfreq</code></td><td>Real signals: returns only the positive frequencies</td></tr><tr><td><code>np.hanning(N)</code></td><td>Window: tapers the ends so a non-periodic chunk doesn't smear power across frequencies (leakage)</td></tr><tr><td><code>butter</code> + <code>filtfilt</code></td><td>Clean low/high/band-pass; <code>filtfilt</code> runs forwards and backwards so peaks don't shift in time</td></tr><tr><td><code>savgol_filter</code></td><td>Smoothing that keeps peak heights and shapes better than a moving average</td></tr></tbody></table></div></section><section class="s" id="aliasing"><header><span class="eyebrow">Sampling</span><h2>Aliasing: when sampling lies</h2></header><div class="prose"><p>If a signal contains frequencies above the Nyquist frequency, they don't disappear: they fold back and appear as false lower frequencies. Sampling a 9 Hz wave at 10 Hz produces a convincing 1 Hz wave:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">aliasing.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+f_true = 9.0                           # Hz
+t_fine = np.linspace(0, 1, 2000)
+fig, ax = plt.subplots(figsize=(10, 3.6))
+ax.plot(t_fine, np.sin(2 * np.pi * f_true * t_fine), lw=1, alpha=0.6, label='9 Hz signal')
+for fs, mk in ((40, 'o'), (10, 's')):
+    ts = np.arange(0, 1, 1 / fs)
+    ax.plot(ts, np.sin(2 * np.pi * f_true * ts), mk + '--', ms=5, label=f'sampled at {fs} Hz')
+ax.set_xlabel('t (s)'); ax.legend(fontsize=8, loc='upper right'); ax.grid(True, linestyle='--')
+ax.set_title('Sampling below 2 x 9 Hz makes a fake 1 Hz wave (aliasing)')
+fig.tight_layout()
+fig.savefig('aliasing.png', dpi=110)</code></pre></div></figure><figure class="fig"><img src="assets/code/aliasing.png" alt="A 9 Hz sine sampled at 40 Hz (fine) and at 10 Hz (aliased: the samples trace out a 1 Hz wave)." loading="lazy"><figcaption>A 9 Hz sine sampled at 40 Hz (fine) and at 10 Hz (aliased: the samples trace out a 1 Hz wave).</figcaption></figure><div class="callout mine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="t">Why this matters for TESS</span><div>With 30-minute full-frame images, anything varying faster than once an hour (e.g. some stellar pulsations) can alias into the frequencies where you're looking for planet signals. This is one reason to prefer 2-minute data when it exists.</div></div></section><section class="s" id="uneven"><header><span class="eyebrow">Real data</span><h2>Uneven sampling: Lomb–Scargle</h2></header><div class="prose"><p>The FFT assumes equally spaced samples with no gaps. Real light curves have gaps (data downlinks, flagged points), so astronomers use the <b>Lomb–Scargle periodogram</b>, which fits sinusoids at each trial frequency directly to the data points.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">lomb_scargle.py · needs astropy</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre class="src"><code class="language-python">import numpy as np
+from astropy.timeseries import LombScargle
+
+# t, flux, flux_err: unevenly sampled data (gaps, missing points), e.g. a light curve
+frequency, power = LombScargle(t, flux, flux_err).autopower(minimum_frequency=1 / 20, maximum_frequency=10)
+best_period = 1 / frequency[np.argmax(power)]
+print(f'strongest period: {best_period:.4f} d')</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Run this on your Mac</span><div>This block uses <code>astropy</code>, so it wasn't run to make this page. Install once in Terminal with <code>pip install astropy</code>. The runnable from-scratch version next to it shows what the library does under the hood.</div></div><div class="tbl"><table><thead><tr><th>Periodogram</th><th>Looks for</th><th>Use for</th></tr></thead><tbody><tr><td>Lomb–Scargle</td><td>Sinusoids</td><td>Stellar rotation, pulsations, phase curves</td></tr><tr><td>Box Least Squares</td><td>Short box-shaped dips</td><td>Transits (see the <a href="py-signals.html#bls">pipeline</a>)</td></tr></tbody></table></div></section><section class="s" id="bls"><header><span class="eyebrow">Transits</span><h2>Box least squares from scratch</h2></header><div class="prose"><p>BLS slides a box-shaped dip across the folded light curve for many trial periods and durations and scores the improvement in fit; the highest peak is the best period. Library version: <a href="lib-lightkurve.html#period">lightkurve</a>.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">bls_from_scratch.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------- a fake TESS sector: 27 days, 2-minute cadence, two transits per ~3 days ----------
+rng = np.random.default_rng(4)
+t = np.arange(0, 27, 2 / 1440)
+t = t[(t &lt; 13.0) | (t &gt; 14.2)]                   # mid-sector data gap, like the real thing
+P_true, t0_true, dur, depth = 3.141, 1.20, 0.11, 0.004
+phase_true = ((t - t0_true) / P_true + 0.5) % 1 - 0.5
+flux = 1 - depth * (np.abs(phase_true * P_true) &lt; dur / 2) + rng.normal(0, 0.0015, t.size)
+
+def bls(t, y, periods, durations, nbins=300):
+    """Box Least Squares from scratch: fold, bin, slide a box, keep the best 'signal residue'."""
+    y = y - np.mean(y)
+    power = np.zeros(len(periods))
+    best = []
+    for i, P in enumerate(periods):
+        ph = (t % P) / P
+        idx = (ph * nbins).astype(int)
+        s = np.bincount(idx, weights=y, minlength=nbins)       # sum of flux per phase bin
+        n = np.bincount(idx, minlength=nbins).astype(float)    # points per bin
+        s2, n2 = np.concatenate([s, s]), np.concatenate([n, n])  # wrap around phase 1 -&gt; 0
+        cs, cn = np.concatenate([[0], np.cumsum(s2)]), np.concatenate([[0], np.cumsum(n2)])
+        best_here = (0, 0, 0)
+        for d in durations:
+            w = max(1, int(round(d / P * nbins)))
+            S = cs[w:w + nbins] - cs[:nbins]                    # flux sum inside each box position
+            N = cn[w:w + nbins] - cn[:nbins]
+            ok = N &gt; 0
+            r = np.zeros(nbins)
+            r[ok] = S[ok]**2 / (N[ok] * (len(y) - N[ok]))       # signal residue (Kovacs et al. 2002)
+            j = np.argmax(r)
+            if r[j] &gt; best_here[0]:
+                best_here = (r[j], j / nbins * P, d)
+        power[i] = best_here[0]
+        best.append(best_here)
+    k = np.argmax(power)
+    return power, periods[k], best[k][1], best[k][2]
+
+periods = np.linspace(0.8, 10, 4000)
+power, P, start, d = bls(t, flux, periods, durations=[0.06, 0.09, 0.12, 0.16])
+t_mid = start + d / 2
+
+fig = plt.figure(figsize=(11, 7))
+gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.1])
+ax0 = fig.add_subplot(gs[0, :])
+ax0.plot(t, flux, '.', ms=1, alpha=0.5)
+ax0.set_xlabel('time (days)'); ax0.set_ylabel('flux'); ax0.set_title('Simulated light curve')
+ax1 = fig.add_subplot(gs[1, 0])
+ax1.plot(periods, power / power.max(), lw=1)
+ax1.axvline(P, color='#ff9e5e', ls='--', lw=1)
+ax1.set_xlabel('trial period (days)'); ax1.set_ylabel('BLS power (normalised)')
+ax1.set_title(f'Best period: {P:.3f} d  (true {P_true})')
+ax2 = fig.add_subplot(gs[1, 1])
+ph = ((t - t_mid) / P + 0.5) % 1 - 0.5
+ax2.plot(ph * P * 24, flux, '.', ms=1, alpha=0.25)
+bins = np.linspace(-6, 6, 61)
+centres = 0.5 * (bins[1:] + bins[:-1])
+binned = [flux[(ph * P * 24 &gt;= lo) &amp; (ph * P * 24 &lt; hi)].mean() for lo, hi in zip(bins[:-1], bins[1:])]
+ax2.plot(centres, binned, 'o', ms=4, color='#ff9e5e')
+ax2.set_xlim(-6, 6)
+ax2.set_xlabel('hours from mid-transit'); ax2.set_title('Folded on the best period')
+for a in (ax0, ax1, ax2):
+    a.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('bls_from_scratch.png', dpi=110)</code></pre></div></figure><figure class="fig"><img src="assets/diss/bls_from_scratch.png" alt="BLS periodogram" loading="lazy"><figcaption>Top: a simulated TESS sector. Bottom left: the BLS periodogram recovers the injected period; smaller peaks are aliases. Bottom right: folded and binned.</figcaption></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Aliases</span><div>Peaks at \(2P\), \(P/2\) and simple ratios always appear; check the folded light curve at each candidate.</div></div></section><div class="pager"><a href="py-fitting.html"><span class="k">← Previous</span>Fitting & uncertainties</a><a class="next" href="py-numerics.html"><span class="k">Next →</span>Simulation & numerics</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

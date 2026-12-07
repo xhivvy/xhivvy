@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python skeletons · Project · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="dissertation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g current" style="--g: var(--c-dissertation)" open><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html" aria-current="page">Python skeletons</a><ul class="sub"><li><a href="#about">About</a></li><li><a href="#reduce">Calibration</a></li><li><a href="#phot">Photometry</a></li><li><a href="#ensemble">Ensemble</a></li><li><a href="#time">Time</a></li><li><a href="#fit">Transit fit</a></li><li><a href="#table">Timing table</a></li><li><a href="#models">Ephemerides</a></li><li><a href="#q">Tides</a></li><li><a href="#spin">Spin-up</a></li></ul></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g" style="--g: var(--c-python)"><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Dissertation <i>·</i> Python skeletons</span></header>
+<header class="banner"><img src="assets/art/dissertation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Dissertation · project</span><h1>Python <em>skeletons</em></h1><p class="lede">Starting code for every stage, from calibration frames to \(Q'_\star\): structure and library calls, with the analysis left for you.</p></div></header><div class="wrap"><article class="content"><section class="s" id="about"><header><span class="eyebrow">Python</span><h2>Skeletons for each stage</h2></header><div class="prose"><p>One file per pipeline stage, matching the <a href="dr-pipeline.html">flowcharts</a>. These are skeletons, not solutions: the library calls and structure are there, and each <code>TODO</code> marks a part to write and test yourself. The site coordinates are the assumed Calar Alto values <span class="st assumed">assumed</span>.</p></div><figure class="code" data-lang="bash"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">install</span><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-bash">pip install astropy ccdproc photutils batman-package emcee pandas scipy</code></pre></div></figure></section><section class="s" id="reduce"><header><span class="eyebrow">1 · Calibration</span><h2>Bias, dark and flat masters</h2></header><div class="prose"><p class="small muted">Uses ccdproc, astropy.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">reduce.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31</pre><pre class="src"><code class="language-python">"""Stage 1: calibration masters and reduced science frames (ccdproc)."""
+from pathlib import Path
+import astropy.units as u
+import ccdproc
+from ccdproc import ImageFileCollection
+
+RAW = Path("raw/2027-03-09")        # one folder per night (assumed layout)
+OUT = Path("reduced/2027-03-09")
+OUT.mkdir(parents=True, exist_ok=True)
+
+ifc = ImageFileCollection(RAW, keywords=["imagetyp", "exptime", "filter", "date-obs"])
+
+def master_bias(ifc):
+    biases = list(ifc.ccds(imagetyp="BIAS", ccd_kwargs={"unit": "adu"}))
+    # TODO: sigma-clip outliers when combining (look at sigma_clip=True and its limits)
+    return ccdproc.combine(biases, method="median")
+
+def master_dark(ifc, bias):
+    # TODO: subtract the bias from each dark, then combine; keep EXPTIME so darks can be scaled
+    ...
+
+def master_flat(ifc, bias, dark, band):
+    # TODO: bias- and dark-correct each flat, normalise each by its median, then median-combine
+    ...
+
+def reduce_frame(ccd, bias, dark, flat):
+    ccd = ccdproc.subtract_bias(ccd, bias)
+    ccd = ccdproc.subtract_dark(ccd, dark, exposure_time="exptime", exposure_unit=u.s, scale=True)
+    return ccdproc.flat_correct(ccd, flat)
+
+# TODO: loop over the science frames, reduce each and write it to OUT with the original header</code></pre></div></figure></section><section class="s" id="phot"><header><span class="eyebrow">2 · Photometry</span><h2>Centroids and apertures</h2></header><div class="prose"><p class="small muted">Uses photutils.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">photometry.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre class="src"><code class="language-python">"""Stage 2: centroids and aperture photometry (photutils)."""
+import numpy as np
+from astropy.io import fits
+from photutils.centroids import centroid_sources, centroid_com
+from photutils.aperture import CircularAperture, CircularAnnulus, ApertureStats, aperture_photometry
+
+def measure(path, xy_guess, r_ap, r_in, r_out, gain):
+    """Return a background-subtracted flux and its error for every star in xy_guess."""
+    data, hdr = fits.getdata(path, header=True)
+    x, y = centroid_sources(data, xy_guess[:, 0], xy_guess[:, 1], box_size=15, centroid_func=centroid_com)
+    pos = np.column_stack([x, y])
+    ap = CircularAperture(pos, r=r_ap)
+    ann = CircularAnnulus(pos, r_in=r_in, r_out=r_out)
+    bkg = ApertureStats(data, ann).median          # sky per pixel, robust to stars in the annulus
+    raw = aperture_photometry(data, ap)["aperture_sum"]
+    flux = raw - bkg * ap.area
+    # TODO: the error: Poisson noise of the star and the sky (in electrons, via the gain) plus read noise
+    err = ...
+    return pos, flux, err, hdr
+
+# TODO: try several aperture radii (e.g. 1.5-3 x FWHM) and keep the one with the smallest out-of-transit scatter</code></pre></div></figure></section><section class="s" id="ensemble"><header><span class="eyebrow">3 · Ensemble</span><h2>Differential light curve</h2></header><div class="prose"><p class="small muted">Uses numpy.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">ensemble.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17</pre><pre class="src"><code class="language-python">"""Stage 3: ensemble differential photometry."""
+import numpy as np
+
+def differential(F_target, F_comps, E_target, E_comps, weights=None):
+    """F_target: (n_frames,), F_comps: (n_frames, n_comps). Returns relative flux and error."""
+    if weights is None:
+        weights = np.ones(F_comps.shape[1])
+    ref = (F_comps * weights).sum(axis=1)
+    rel = F_target / ref
+    # TODO: propagate E_target and E_comps into the error on rel
+    err = ...
+    return rel / np.median(rel), err / np.median(rel)
+
+def choose_comparisons(F_comps, max_rms):
+    # TODO: drop comparisons that are variable or much fainter/brighter than the target,
+    #       e.g. by the scatter of each comp divided by the sum of the others
+    ...</code></pre></div></figure></section><section class="s" id="time"><header><span class="eyebrow">4 · Time</span><h2>UTC to BJD<sub>TDB</sub></h2></header><div class="prose"><p class="small muted">Uses astropy.time.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">times.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre class="src"><code class="language-python">"""Stage 4: frame mid-times on BJD_TDB (astropy.time)."""
+import astropy.units as u
+from astropy.time import Time
+from astropy.coordinates import SkyCoord, EarthLocation
+
+SITE = EarthLocation.from_geodetic(lon=-2.5461 * u.deg, lat=37.2236 * u.deg, height=0 * u.m)   # TODO: real site and height (assumed)
+TARGET = SkyCoord("06h30m32.79s", "+29d40m20.4s", frame="icrs")                                # WASP-12
+
+def bjd_tdb(date_obs, exptime_s):
+    """DATE-OBS is usually the start of the exposure, in UTC: check the header convention!"""
+    t = Time(date_obs, format="isot", scale="utc", location=SITE)
+    t_mid = t + 0.5 * exptime_s * u.s
+    ltt = t_mid.light_travel_time(TARGET, kind="barycentric")
+    return (t_mid.tdb + ltt).jd
+
+# TODO: check the result against an online converter for one frame (Eastman et al. 2010 describe one)</code></pre></div></figure></section><section class="s" id="fit"><header><span class="eyebrow">5 · Transit fit</span><h2>Model, MCMC and red noise</h2></header><div class="prose"><p class="small muted">Uses batman, emcee.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">transit_fit.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39</pre><pre class="src"><code class="language-python">"""Stage 5: transit model x airmass baseline, MCMC, and red noise (batman + emcee)."""
+import numpy as np
+import batman
+import emcee
+
+def transit(theta, t, fixed):
+    tc, rp, a, inc, c0, c1 = theta
+    p = batman.TransitParams()
+    p.t0, p.per, p.rp, p.a, p.inc = tc, fixed["P"], rp, a, inc
+    p.ecc, p.w, p.limb_dark, p.u = 0.0, 90.0, "quadratic", fixed["u"]
+    model = batman.TransitModel(p, t).light_curve(p)
+    baseline = c0 + c1 * fixed["airmass"]          # TODO: try other detrending terms and compare with BIC
+    return model * baseline
+
+def log_prob(theta, t, f, e, fixed):
+    # TODO: priors (uniform bounds on each parameter; Gaussian on a and inc from the literature if fitting one night)
+    lp = 0.0
+    if not np.isfinite(lp):
+        return -np.inf
+    return lp - 0.5 * np.sum(((f - transit(theta, t, fixed)) / e) ** 2)
+
+def run(t, f, e, fixed, p_init, nwalkers=32, nsteps=5000):
+    ndim = len(p_init)
+    p0 = p_init + 1e-5 * np.random.randn(nwalkers, ndim)
+    sampler = emcee.EnsembleSampler(nwalkers, ndim, log_prob, args=(t, f, e, fixed))
+    sampler.run_mcmc(p0, nsteps, progress=True)
+    # TODO: check the autocorrelation time before choosing burn-in and thinning
+    return sampler.get_chain(discard=1000, thin=10, flat=True)
+
+def beta_factor(resid, dt_min, bins=range(5, 21)):
+    """Time-averaging red-noise factor: compare binned scatter with the white-noise expectation."""
+    s1 = np.std(resid)
+    betas = []
+    for M in bins:                                    # bin sizes in points
+        # TODO: bin resid into groups of M, take the std, and compare with s1/sqrt(M)*sqrt(Nbins/(Nbins-1))
+        ...
+    return np.median(betas)
+
+# then: inflate the errors by beta and rerun, so sigma(T_c) includes correlated noise</code></pre></div></figure></section><section class="s" id="table"><header><span class="eyebrow">6 · Timing table</span><h2>New and archival mid-times</h2></header><div class="prose"><p class="small muted">Uses pandas, astropy.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">timing_table.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre class="src"><code class="language-python">"""Stage 6: one timing table for new and archival mid-times (pandas)."""
+import pandas as pd
+import astropy.units as u
+from astropy.time import Time
+
+COLS = ["epoch", "tc_bjd_tdb", "err_min", "source", "reference", "kind"]   # kind: "new" or "archive"
+
+def hjd_utc_to_bjd_tdb(hjd, target, site):
+    """Archive times are sometimes HJD_UTC: undo the heliocentric correction, then apply the barycentric one."""
+    t = Time(hjd, format="jd", scale="utc", location=site)
+    t_geo = t - t.light_travel_time(target, kind="heliocentric")      # TODO: iterate once more for accuracy
+    return (t_geo.tdb + t_geo.light_travel_time(target, kind="barycentric")).jd
+
+def epoch(tc, T0, P):
+    return round((tc - T0) / P)
+
+# TODO: read ExoClock / ETD / literature tables, convert all to BJD_TDB, drop duplicates of the same transit,
+#       flag points with err_min &gt; some cut, and save timing.csv. Record the time system of each source.</code></pre></div></figure></section><section class="s" id="models"><header><span class="eyebrow">7 · Ephemerides</span><h2>Linear, decay, precession, BIC</h2></header><div class="prose"><p class="small muted">Uses scipy.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">ephemeris.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24</pre><pre class="src"><code class="language-python">"""Stage 7: linear, quadratic (decay) and apsidal-precession ephemerides, compared with BIC."""
+import numpy as np
+from scipy.optimize import least_squares
+
+def linear(E, t0, P):
+    return t0 + P * E
+
+def decay(E, t0, P, dPdE):
+    return t0 + P * E + 0.5 * dPdE * E**2
+
+def apsidal(E, t0, Ps, e, w0, dwdE):
+    Pa = Ps / (1 - dwdE / (2 * np.pi))
+    return t0 + Ps * E - (e * Pa / np.pi) * np.cos(w0 + dwdE * E)
+
+def fit(model, E, t, sig, p0):
+    res = least_squares(lambda p: (t - model(E, *p)) / sig, p0)
+    chi2 = np.sum(res.fun**2)
+    return res.x, chi2
+
+def bic(chi2, k, n):
+    return chi2 + k * np.log(n)
+
+# TODO: fit all three, print chi2, BIC and delta-BIC; for apsidal try several starting dwdE (it has local minima)
+# TODO: uncertainties from the Jacobian (res.jac) or an MCMC run, not from least_squares alone</code></pre></div></figure></section><section class="s" id="q"><header><span class="eyebrow">8 · Tides</span><h2>dP/dt and Q′★</h2></header><div class="prose"><p class="small muted">Uses numpy.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">tides.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre class="src"><code class="language-python">"""Stage 8: dP/dt and the modified tidal quality factor Q'_*."""
+import numpy as np
+
+def dPdt(dPdE, P_days):
+    return dPdE / P_days                               # dimensionless (days per day)
+
+def q_star(dpdt, mp_over_ms, a_over_rs):
+    """Patra et al. (2017), eq. 14."""
+    return -(27 * np.pi / 2) * mp_over_ms * a_over_rs**-5 / dpdt
+
+ms_per_yr = lambda dpdt: dpdt * 365.25 * 86400 * 1e3
+# TODO: propagate the uncertainty on dPdE (and on Mp/M*, a/R*) into Q'_*, e.g. by sampling</code></pre></div></figure></section><section class="s" id="spin"><header><span class="eyebrow">9 · Spin-up</span><h2>Rotation period</h2></header><div class="prose"><p class="small muted">Uses astropy.timeseries.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">rotation.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre class="src"><code class="language-python">"""Stage 9: the spin-up cross-check, rotation period from a light curve (Lomb-Scargle)."""
+import numpy as np
+from astropy.timeseries import LombScargle
+
+def rotation_period(t, f, pmin=0.5, pmax=30):
+    freq = np.linspace(1 / pmax, 1 / pmin, 20000)
+    power = LombScargle(t, f).power(freq)
+    best = 1 / freq[np.argmax(power)]
+    # TODO: mask transits first; check harmonics (P/2, 2P) and the false-alarm probability
+    return best, freq, power
+
+# TODO: compare the measured or literature P_rot with the gyrochronology expectation for the star's age and Teff,
+#       as in the population studies cited on the timing page</code></pre></div></figure></section><div class="pager"><a href="dr-animations.html"><span class="k">← Previous</span>Animations</a><a class="next" href="dr-references.html"><span class="k">Next →</span>References</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

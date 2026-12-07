@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitting &amp; uncertainties · Python · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="python">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g current" style="--g: var(--c-python)" open><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html" aria-current="page">Fitting & uncertainties</a><ul class="sub"><li><a href="#fitting">Fitting</a></li><li><a href="#errors">Uncertainties</a></li><li><a href="#idea">The idea</a></li><li><a href="#mcmc">MCMC</a></li><li><a href="#bootstrap">Bootstrapping</a></li><li><a href="#mcmc-scratch">MCMC from scratch</a></li></ul></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Python <i>·</i> Fitting & uncertainties</span></header>
+<header class="banner"><img src="assets/art/python.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Python · analysis</span><h1>Fitting &amp; <em>uncertainties</em></h1><p class="lede">Least-squares fits, error propagation, Bayesian inference with MCMC, and bootstrapping.</p></div></header><div class="wrap"><article class="content"><div class="trylabs"><span>Try it</span><a class="chip try" href="diss-fit.html"><i></i>Fit it yourself: χ² and least squares, by hand</a><a class="chip try" href="py-mcmc.html"><i></i>MCMC in action</a></div><section class="s" id="fitting"><header><span class="eyebrow">Fitting</span><h2>Fitting models to data</h2></header><h3>curve_fit, piece by piece</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">the anatomy of a fit</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre class="src"><code class="language-python">def model(x, a, b):              # x FIRST, then the parameters to fit
+    return a * np.exp(-x / b)
+
+popt, pcov = curve_fit(model, x, y,
+                       p0=[y[0], 20],          # starting guesses
+                       sigma=y_err,            # error bar on each point
+                       absolute_sigma=True)    # treat sigma as real units
+
+perr = np.sqrt(np.diag(pcov))    # 1-sigma uncertainties on each parameter
+a, b = popt
+a_err, b_err = perr
+print(f'b = {b:.2f} ± {b_err:.2f}')</code></pre></div></figure><div class="tbl"><table><thead><tr><th>Piece</th><th>What it is</th></tr></thead><tbody><tr><td><code>popt</code></td><td>Best-fit parameters, in the order they appear in the model's signature</td></tr><tr><td><code>pcov</code></td><td>Covariance matrix: diagonal = variances, off-diagonal = how parameters move together</td></tr><tr><td><code>np.sqrt(np.diag(pcov))</code></td><td>Standard errors of the parameters</td></tr><tr><td><code>sigma</code></td><td>Uncertainty on each y value. Without it every point counts equally</td></tr><tr><td><code>absolute_sigma=True</code></td><td>Use your error bars as they are. With <code>False</code> (default), errors are rescaled by the scatter of the data (\(\chi^2_\nu\)), which is what you want only if you don't trust your error bars</td></tr><tr><td><code>p0</code></td><td>Starting guesses. Essential for exponentials, Gaussians and Lorentzians</td></tr></tbody></table></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">The x-first rule</span><div><code>curve_fit</code> always passes x as the <b>first</b> argument. In older notebooks the model was written <code>def fit(m, x, c): return m*x + c</code>. It only worked because multiplication doesn't care about order: the variable called <code>m</code> was secretly x, and <code>popt[0]</code> was really the slope stored in <code>x</code>. Any non-linear model written this way would silently give nonsense. Always write <code>def linear(x, m, c)</code>.</div></div><h3>Good starting guesses (p0)</h3><div class="prose"><p>Read guesses straight off the data rather than typing numbers in. From the Modulus of Rigidity resonance fits and the RC circuit decay:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">data-driven p0</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre class="src"><code class="language-python"># Lorentzian resonance: peak position, rough width, area, baseline
+p0 = [f[np.argmax(amp)], 0.5, (amp.max() - amp.min()) * 0.5, amp.min()]
+
+# exponential approach to a final value: V(t) = V_inf - A exp(-t/tau)
+V_inf_guess = np.mean(v[-50:])          # average of the last 50 points
+p0 = (V_inf_guess, v[0] - V_inf_guess, 0.01)
+
+# Gaussian line: height, centre, width, offset
+p0 = [y.max(), x[np.argmax(y)], 1, y.min()]</code></pre></div></figure><h3>Common lab models</h3><div class="tbl"><table><thead><tr><th>Model</th><th>Formula</th><th>Lab</th></tr></thead><tbody><tr><td>Straight line</td><td>\(y = mx + c\)</td><td>Compton, calibrations, linearised NMR</td></tr><tr><td>Exponential to an asymptote</td><td>\(V(t) = V_\infty - A e^{-t/\tau}\)</td><td>Electronics (RC)</td></tr><tr><td>Exponential decay</td><td>\(M(t) = M_0 e^{-t/T_2}\)</td><td>NMR, Muon</td></tr><tr><td>Gaussian</td><td>\(a\,e^{-(x-x_0)^2/2\sigma^2} + c\)</td><td>CCD spectral lines</td></tr><tr><td>Lorentzian</td><td>\(y_0 + \dfrac{2A}{\pi}\dfrac{w}{4(x-x_0)^2 + w^2}\)</td><td>Modulus of Rigidity</td></tr><tr><td>Log-linear</td><td>\(\ln[T(z)-T_R] = \ln A - \beta z\)</td><td>Newton's cooling</td></tr><tr><td>Power law (log-log)</td><td>\(\ln\omega = \tfrac32\ln k + \tfrac12\ln(\sigma/\rho)\)</td><td>Surface tension</td></tr></tbody></table></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">models.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre class="src"><code class="language-python">def linear(x, m, c):
+    return m * x + c
+
+def exp_model(t, Vinf, A, tau):
+    return Vinf - A * np.exp(-t / tau)
+
+def gaussian(x, a, x0, sigma, offset):
+    return a * np.exp(-(x - x0)**2 / (2 * sigma**2)) + offset
+
+def lorentz_fit(x, x0, w, A, y0):
+    # x0 = peak, w = full width at half max, A = area, y0 = baseline
+    return y0 + (2 * A / np.pi) * w / (4 * (x - x0)**2 + w**2)</code></pre></div></figure><h3>Linearise or fit directly?</h3><div class="prose"><p>For NMR, \(T_1\) can be found by linearising the inversion-recovery curve and fitting a line, and \(T_2\) by taking logs of the echo heights. Both work, but each changes the error bars:</p></div><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">what linearising does</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3</pre><pre class="src"><code class="language-latex">\ln\!\left(\frac{M_{eq} - M(\tau)}{2M_{eq}}\right) = -\frac{\tau}{T_1}
+\qquad
+\sigma_{\ln y} = \frac{\sigma_y}{y}</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span>\[\ln\!\left(\frac{M_{eq} - M(\tau)}{2M_{eq}}\right) = -\frac{\tau}{T_1}\]\[\sigma_{\ln y} = \frac{\sigma_y}{y}\]</div></div><div class="tbl"><table><thead><tr><th>Approach</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Linearise + straight line</td><td>Always converges; slope is easy to interpret; shows deviations from the model as curvature</td><td>Points near zero blow up (log of small or negative numbers); need to propagate errors into log space</td></tr><tr><td>Fit the curve directly</td><td>Uses the error bars as measured; no bias from transforming</td><td>Needs good starting guesses</td></tr></tbody></table></div><div class="callout mine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="t">Two methods, one answer?</span><div>In an NMR measurement, \(T_1\) found two ways (linearised fit and the zero-crossing, \(\tau_{null} = T_1\ln 2\)). disagreed by up to 4 ms while each had ~0.1 ms uncertainty, which showed that systematic effects dominate. Using two methods is one of the best checks you can do.</div></div><h3>Quick straight lines: polyfit and linregress</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">two shortcuts</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre class="src"><code class="language-python"># numpy: slope and intercept (add cov=True to get uncertainties)
+(m, c), cov = np.polyfit(x, y, 1, cov=True)
+m_err, c_err = np.sqrt(np.diag(cov))
+
+# scipy: slope, intercept, r value and the slope's standard error in one go
+from scipy.stats import linregress
+fit = linregress(k**3, omega**2 * rho)
+sigma, sigma_err = fit.slope, fit.stderr</code></pre></div></figure><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Gotcha</span><div>Neither <code>polyfit</code> nor <code>linregress</code> uses your error bars (<code>polyfit</code> takes weights <code>w = 1/sigma</code>, not sigma). If points have different uncertainties, use <code>curve_fit</code> with <code>sigma=</code>.</div></div><h3>Fitting only part of the data</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">restricting the fit range</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre class="src"><code class="language-python"># only the mid-frequency range where the skin-depth model holds
+sel = slice(5, 12)
+m, c = np.polyfit(x[sel], y[sel], 1)
+
+# or select by value, e.g. points near the zero crossing
+near0 = np.abs(amp) &lt; 5
+popt, pcov = curve_fit(linear, tau[near0], amp[near0], sigma=err[near0], absolute_sigma=True)</code></pre></div></figure><h3>Errors on x as well as y</h3><div class="prose"><code>curve_fit</code> ignores x errors completely, even when they are plotted (Compton angles, Ramsauer voltages). When x errors matter, orthogonal distance regression handles both:</div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">scipy.odr for x and y errors</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre class="src"><code class="language-python">from scipy.odr import ODR, Model, RealData
+
+def line_odr(B, x):              # careful: ODR wants parameters FIRST, then x
+    return B[0] * x + B[1]
+
+out = ODR(RealData(x, y, sx=x_err, sy=y_err), Model(line_odr), beta0=[1.0, 0.0]).run()
+m, c = out.beta
+m_err, c_err = np.sqrt(np.diag(out.cov_beta))   # unscaled, like absolute_sigma=True</code></pre></div></figure><h3>Is it a good fit? Reduced chi-squared</h3><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">LaTeX</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1</pre><pre class="src"><code class="language-latex">\chi^2_\nu = \frac{1}{N - p}\sum_i \left(\frac{y_i - f(x_i)}{\sigma_i}\right)^2</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span>\[\chi^2_\nu = \frac{1}{N - p}\sum_i \left(\frac{y_i - f(x_i)}{\sigma_i}\right)^2\]</div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Python</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3</pre><pre class="src"><code class="language-python">def reduced_chi2(y, y_fit, sigma, n_params):
+    chi2 = np.sum(((y - y_fit) / sigma)**2)
+    return chi2 / (len(y) - n_params)</code></pre></div></figure><div class="tbl"><table><thead><tr><th>\(\chi^2_\nu\)</th><th>Meaning</th></tr></thead><tbody><tr><td>≈ 1</td><td>Model and error bars are consistent</td></tr><tr><td>≫ 1</td><td>Model is wrong, or error bars are too small (e.g. systematic effects not included)</td></tr><tr><td>≪ 1</td><td>Error bars are too large (over-estimated)</td></tr></tbody></table></div></section><section class="s" id="errors"><header><span class="eyebrow">Uncertainties</span><h2>Propagating uncertainties</h2></header><h3>The rules</h3><div class="tbl"><table><thead><tr><th>Result</th><th>Uncertainty</th></tr></thead><tbody><tr><td>\(z = x \pm y\)</td><td>\(\sigma_z = \sqrt{\sigma_x^2 + \sigma_y^2}\)</td></tr><tr><td>\(z = xy\) or \(x/y\)</td><td>\(\dfrac{\sigma_z}{|z|} = \sqrt{\left(\dfrac{\sigma_x}{x}\right)^2 + \left(\dfrac{\sigma_y}{y}\right)^2}\)</td></tr><tr><td>\(z = x^n\)</td><td>\(\dfrac{\sigma_z}{|z|} = |n|\dfrac{\sigma_x}{|x|}\)</td></tr><tr><td>\(z = \ln x\)</td><td>\(\sigma_z = \dfrac{\sigma_x}{x}\)</td></tr><tr><td>\(z = e^{x}\)</td><td>\(\sigma_z = z\,\sigma_x\)</td></tr><tr><td>\(z = 1/m\) (e.g. \(T = -1/\text{slope}\))</td><td>\(\sigma_z = \dfrac{\sigma_m}{m^2}\)</td></tr><tr><td>General \(f(x_1, x_2, \dots)\)</td><td>\(\sigma_f^2 = \sum_i \left(\dfrac{\partial f}{\partial x_i}\right)^2\sigma_i^2 + 2\sum_{i&lt;j}\dfrac{\partial f}{\partial x_i}\dfrac{\partial f}{\partial x_j}\,\mathrm{cov}(x_i, x_j)\)</td></tr></tbody></table></div><h3>By hand, term by term</h3><div class="prose"><p>Surface tension: \(k = \pi h d / \lambda(h^2 + l^2)\) depends on three measured lengths, so take the partial derivative with respect to each and add in quadrature.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">surface tension: partial derivatives</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre class="src"><code class="language-python">k = np.pi * h * d / (lam * (h**2 + l**2))
+
+dk_dd = np.pi * h / (lam * (h**2 + l**2))
+dk_dh = np.pi * d * (l**2 - h**2) / (lam * (h**2 + l**2)**2)
+dk_dl = -2 * np.pi * d * h * l / (lam * (h**2 + l**2)**2)
+
+dk = np.sqrt((dk_dd * dd)**2 + (dk_dh * dh)**2 + (dk_dl * dl)**2)
+x_err = 3 * k**2 * dk            # error on k^3, for the x axis</code></pre></div></figure><h3>When parameters are correlated: use the covariance</h3><div class="prose"><p>The slope and intercept of a fit are almost always correlated. If a result uses both, ignoring <code>pcov[0, 1]</code> gives the wrong error. Two ways to handle it:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">calibration with covariance</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="src"><code class="language-python"># Newton's cooling: thermocouple calibration T = mV + c
+# sigma_T^2 = V^2 sigma_m^2 + sigma_c^2 + 2 V cov(m, c) + m^2 sigma_V^2
+def volt_to_C_err(v, v_err=0.0):
+    T = v * slopes + intercs
+    var = (v**2) * slopes_err**2 + intercs_err**2 + 2 * v * mccov_TC + slopes**2 * v_err**2
+    return T, np.sqrt(var)</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">the Jacobian way (works for any function)</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="src"><code class="language-python"># NMR zero crossing: tau_null = -c/m depends on BOTH m and c
+m, c = popt
+tau_null = -c / m
+J = np.array([c / m**2, -1 / m])          # [d tau/dm, d tau/dc]
+tau_null_err = np.sqrt(J @ pcov @ J)      # J · Cov · J^T
+T1, T1_err = tau_null / np.log(2), tau_null_err / np.log(2)</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Why J · Cov · Jᵀ?</span><div>It's the general formula in the table above written as matrices. The diagonal of <code>pcov</code> gives the squared-derivative terms and the off-diagonal gives the covariance terms, all at once. Works for any number of parameters.</div></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">intersection of two fitted lines</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="src"><code class="language-python"># Ramsauer-Townsend: where two fitted lines cross, x = (c2 - c1)/(m1 - m2)
+Vc = (c2 - c1) / (m1 - m2)
+M = m1 - m2
+Vc_var = (1 / M**2) * (var_c1 + var_c2 + Vc**2 * var_m1 + Vc**2 * var_m2
+                       + 2 * Vc * cov_m1c1 + 2 * Vc * cov_m2c2)
+Vc_err = np.sqrt(Vc_var)</code></pre></div></figure><h3>Monte Carlo: when the algebra gets ugly</h3><div class="prose"><p>For the entropy production in Newton's cooling, the analytical propagation through sums of differences of inverse temperatures was hopeless. Monte Carlo propagation is simpler: jiggle every input by its uncertainty, recompute, repeat a few hundred times, and take the spread.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Monte Carlo error propagation</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre class="src"><code class="language-python">def entropy_mcunc(df, TL, unc_TL, Troom, Terr, l, beta, unc_beta, n_trials=500, seed=0):
+    rng = np.random.default_rng(seed)               # seeded = reproducible
+    T_meas, unc_T = df['°C'].values, df['σ(°C)'].values
+    nt, m = T_meas.shape
+    diS_trials = np.empty((n_trials, nt))
+    deS_trials = np.empty((n_trials, nt))
+
+    for k in range(n_trials):
+        T_sample = T_meas + rng.normal(0, unc_T) + 273.15   # noisy copy of the data, in K
+        T0 = rng.normal(TL, unc_TL) + 273.15
+        Tn = rng.normal(Troom, Terr) + 273.15
+        b = rng.normal(beta, unc_beta)
+        diS_trials[k], deS_trials[k] = entropies(T_sample, T0, Tn, l, b)
+
+    return (diS_trials.mean(axis=0), diS_trials.std(axis=0),
+            deS_trials.mean(axis=0), deS_trials.std(axis=0))</code></pre></div></figure><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">minimal Monte Carlo</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre class="src"><code class="language-python"># the same idea in five lines, for any formula
+rng = np.random.default_rng(0)
+N = 10_000
+k_s   = rng.normal(k, dk, N)
+rho_s = rng.normal(rho, 0.005 * rho, N)
+gamma_s = rho_s * omega**2 / k_s**3
+print(f'gamma = {gamma_s.mean():.4f} ± {gamma_s.std():.4f}')</code></pre></div></figure><h3>Statistical vs systematic</h3><div class="prose"><p>In the surface tension lab, \(h\) and \(l\) shift <i>every</i> point the same way, so their effect doesn't show up in the scatter or the fit error. Keep them separate and combine at the end:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">keeping the two kinds apart</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5</pre><pre class="src"><code class="language-python">fit = linregress(k**3, omega**2 * rho)
+sigma, fit_err = fit.slope, fit.stderr                          # statistical
+sys_h = 3 * abs(1 - 2 * h**2 / (h**2 + l**2)) * dh / h * sigma  # systematic, from h
+sys_l = 3 * (2 * l**2 / (h**2 + l**2)) * dl / l * sigma         # systematic, from l
+total = np.sqrt(fit_err**2 + sys_h**2 + sys_l**2 + (relunc_rho * sigma)**2)</code></pre></div></figure><h3>Comparing with a literature value</h3><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">percentage difference and agreement</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4</pre><pre class="src"><code class="language-python">pct_diff = abs(value - lit) / lit * 100
+z = abs(value - lit) / np.sqrt(err**2 + lit_err**2)   # how many combined sigmas apart
+print(f'{pct_diff:.1f}% from literature, {z:.1f} sigma')
+# z &lt; 2: consistent;  z &gt; 3: a real discrepancy worth discussing</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Tip</span><div>Saying a result is "within uncertainty" needs the z-score, not just the percentage. Water's 70.9 ± 5.4 mN/m vs 72.7 mN/m is 2.5% off and only 0.3σ away, so it agrees. A 2.5% difference with a 0.5% error bar would be a 5σ disagreement.</div></div></section><section class="s" id="idea"><header><span class="eyebrow">Concepts</span><h2>From "best fit" to "what's plausible"</h2></header><div class="prose"><code>curve_fit</code> finds the single best set of parameters and estimates errors from the curvature of \(\chi^2\) at that point. The Bayesian approach asks a broader question: <b>given the data, how probable is each set of parameters?</b></div><div class="math">\[\underbrace{p(\theta\,|\,D)}_{\text{posterior}} \;=\; \frac{\overbrace{p(D\,|\,\theta)}^{\text{likelihood}}\;\overbrace{p(\theta)}^{\text{prior}}}{p(D)}\]</div><div class="tbl"><table><thead><tr><th>Piece</th><th>Meaning</th><th>In code</th></tr></thead><tbody><tr><td>Likelihood</td><td>How probable the data are if the parameters were \(\theta\)</td><td>Gaussian errors: \(\ln L = -\tfrac12\chi^2\)</td></tr><tr><td>Prior</td><td>What you knew before (physical limits, earlier measurements)</td><td><code>log_prior</code>: 0 inside allowed range, \(-\infty\) outside</td></tr><tr><td>Posterior</td><td>What you know after: the answer</td><td>The MCMC samples</td></tr><tr><td>Evidence \(p(D)\)</td><td>Normalisation; only needed to compare different models</td><td>Ignored by MCMC</td></tr></tbody></table></div><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Why work in logs</span><div>Likelihoods are products of many small probabilities, which underflow to zero. Logs turn products into sums, and \(\ln L = -\chi^2/2\) is just your familiar chi-squared.</div></div></section><section class="s" id="mcmc"><header><span class="eyebrow">Sampling</span><h2>Markov chain Monte Carlo</h2></header><div class="prose"><p>You can't evaluate the posterior on a fine grid when there are many parameters. MCMC instead takes a random walk through parameter space that spends time in each region in proportion to its posterior probability. The simplest version (Metropolis–Hastings):</p></div><div class="steps"><div class="step"><h4>Propose</h4><p>Jump from \(\theta\) to a nearby random \(\theta'\).</p></div><div class="step"><h4>Compare</h4><p>If \(\theta'\) is more probable, always move there.</p></div><div class="step"><h4>Sometimes go downhill</h4><p>If less probable, move with probability \(p(\theta')/p(\theta)\); otherwise stay.</p></div><div class="step"><h4>Repeat</h4><p>After a burn-in, the visited points are samples of the posterior.</p></div></div><div class="prose"><p>A full from-scratch version, fitting a phase curve, is on the <a href="py-fitting.html#mcmc-scratch">dissertation pipeline page</a>. In practice, use <code>emcee</code>, which runs many "walkers" that learn the shape of the posterior from each other:</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">line_mcmc.py · needs emcee, corner</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30</pre><pre class="src"><code class="language-python">import numpy as np
+import emcee
+import corner
+
+def log_prior(theta):
+    m, c = theta
+    if -10 &lt; m &lt; 10 and -10 &lt; c &lt; 10:          # uniform ("flat") priors in a box
+        return 0.0
+    return -np.inf                              # impossible outside it
+
+def log_likelihood(theta, x, y, sigma):
+    m, c = theta
+    return -0.5 * np.sum(((y - (m * x + c)) / sigma)**2)
+
+def log_posterior(theta, x, y, sigma):
+    lp = log_prior(theta)
+    if not np.isfinite(lp):
+        return -np.inf
+    return lp + log_likelihood(theta, x, y, sigma)
+
+nwalkers, ndim = 32, 2
+p0 = np.array([1.7, 2.0]) + 1e-3 * np.random.randn(nwalkers, ndim)
+sampler = emcee.EnsembleSampler(nwalkers, ndim, log_posterior, args=(x, y, y_err))
+sampler.run_mcmc(p0, 4000, progress=True)
+
+samples = sampler.get_chain(discard=500, thin=10, flat=True)
+for name, s in zip(['m', 'c'], samples.T):
+    lo, mid, hi = np.percentile(s, [16, 50, 84])
+    print(f'{name} = {mid:.3f} +{hi - mid:.3f} -{mid - lo:.3f}')
+corner.corner(samples, labels=['m', 'c'], show_titles=True)</code></pre></div></figure><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Run this on your Mac</span><div>This block uses <code>emcee corner</code>, so it wasn't run to make this page. Install once in Terminal with <code>pip install emcee corner</code>. The runnable from-scratch version next to it shows what the library does under the hood.</div></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Burn-in and convergence</span><div>Walkers start in a tiny ball and need time to spread out. Plot the chains (<code>sampler.get_chain()</code>) to check they look like stationary noise, and discard several autocorrelation times (<code>sampler.get_autocorr_time()</code>) as burn-in.</div></div></section><section class="s" id="bootstrap"><header><span class="eyebrow">No assumptions</span><h2>Bootstrapping: errors by resampling</h2></header><div class="prose"><p>When you don't trust the error bars, or the model is awkward, <b>bootstrap</b>: make many fake data sets by picking points from your data at random (with replacement), fit each one, and look at the spread of the results.</p></div><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">bootstrap.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import curve_fit
+
+rng = np.random.default_rng(3)
+x = np.linspace(0, 10, 25)
+y_err = np.full_like(x, 0.8)
+y = 1.7 * x + 2.0 + rng.normal(0, 0.8, x.size)
+
+def line(x, m, c):
+    return m * x + c
+
+popt, pcov = curve_fit(line, x, y, sigma=y_err, absolute_sigma=True)
+m_fit, m_err = popt[0], np.sqrt(pcov[0, 0])
+
+# bootstrap: resample the data points WITH replacement, refit, repeat
+slopes = []
+for _ in range(3000):
+    i = rng.integers(0, x.size, x.size)
+    p, _ = curve_fit(line, x[i], y[i], sigma=y_err[i])
+    slopes.append(p[0])
+slopes = np.array(slopes)
+print(f'curve_fit:  m = {m_fit:.3f} ± {m_err:.3f}')
+print(f'bootstrap:  m = {np.median(slopes):.3f} ± {np.std(slopes):.3f}')
+
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(slopes, bins=60, density=True, alpha=0.75, label='bootstrap slopes')
+g = np.linspace(slopes.min(), slopes.max(), 300)
+ax.plot(g, np.exp(-0.5 * ((g - m_fit) / m_err)**2) / (m_err * np.sqrt(2 * np.pi)), lw=2, label='curve_fit Gaussian')
+ax.set_xlabel('slope m'); ax.set_ylabel('probability density'); ax.legend()
+ax.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('bootstrap.png', dpi=110)</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2</pre><pre class="src"><code class="language-text">curve_fit:  m = 1.743 ± 0.053
+bootstrap:  m = 1.743 ± 0.068</code></pre></div></figure><figure class="fig"><img src="assets/code/bootstrap.png" alt="The bootstrap distribution of the slope compared with curve_fit's Gaussian estimate. The bootstrap is wider here: it sees the actual scatter in the data rather than trusting the quoted error bars." loading="lazy"><figcaption>The bootstrap distribution of the slope compared with curve_fit's Gaussian estimate. The bootstrap is wider here: it sees the actual scatter in the data rather than trusting the quoted error bars.</figcaption></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Which to use</span><div><b>curve_fit</b>: quick, fine when errors are Gaussian and the fit is well behaved. <b>Bootstrap</b>: few assumptions, good sanity check. <b>MCMC</b>: when parameters are correlated, priors matter, or the posterior is lopsided (e.g. a quantity that must be positive).</div></div></section><section class="s" id="mcmc-scratch"><header><span class="eyebrow">Bayesian fitting</span><h2>Metropolis–Hastings from scratch</h2></header><figure class="code" data-lang="python"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">mcmc_from_scratch.py</span><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77</pre><pre class="src"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------- simulated, binned phase-curve data (transit and eclipse already masked) ----------
+rng = np.random.default_rng(7)
+phi = np.linspace(0.06, 0.94, 60)
+phi = phi[np.abs(phi - 0.5) &gt; 0.05]
+truth = dict(F0=210e-6, A=170e-6, delta=np.radians(12))
+
+def model(theta, phi):
+    F0, A, delta = theta
+    return F0 - A * np.cos(2 * np.pi * phi + delta)     # planet flux vs phase
+
+sigma = 25e-6
+y = model([truth['F0'], truth['A'], truth['delta']], phi) + rng.normal(0, sigma, phi.size)
+
+def log_prior(theta):
+    F0, A, delta = theta
+    if 0 &lt; A &lt; F0 and -np.pi / 2 &lt; delta &lt; np.pi / 2:  # night side can't be negative; |offset| &lt; 90 deg
+        return 0.0
+    return -np.inf
+
+def log_likelihood(theta):
+    return -0.5 * np.sum(((y - model(theta, phi)) / sigma)**2)    # Gaussian errors -&gt; chi^2
+
+def log_posterior(theta):
+    lp = log_prior(theta)
+    return lp + log_likelihood(theta) if np.isfinite(lp) else -np.inf
+
+# ---------- Metropolis-Hastings: propose a step, accept it with probability min(1, ratio) ----------
+step = np.array([8e-6, 8e-6, 0.04])        # proposal sizes (tune for ~25-50% acceptance)
+theta = np.array([150e-6, 100e-6, 0.0])    # starting guess
+lp = log_posterior(theta)
+chain, accepted = [], 0
+for i in range(40000):
+    trial = theta + step * rng.normal(size=3)
+    lp_trial = log_posterior(trial)
+    if np.log(rng.random()) &lt; lp_trial - lp:
+        theta, lp = trial, lp_trial
+        accepted += 1
+    chain.append(theta.copy())
+chain = np.array(chain)[5000:]             # drop the burn-in
+print(f'acceptance rate: {accepted / 40000:.2f}')
+
+labels = [r'$F_0$ (ppm)', r'$A$ (ppm)', r'offset $\delta$ (deg)']
+names = ['F0 (ppm)', 'A (ppm)', 'offset (deg)']
+samples = np.column_stack([chain[:, 0] * 1e6, chain[:, 1] * 1e6, np.degrees(chain[:, 2])])
+for name, s in zip(names, samples.T):
+    lo, med, hi = np.percentile(s, [16, 50, 84])          # median and 1-sigma interval
+    print(f'{name:&gt;13}: {med:.1f} +{hi - med:.1f} -{med - lo:.1f}')
+
+# ---------- a hand-made corner plot + the data with posterior draws ----------
+fig = plt.figure(figsize=(12, 6))
+gs = fig.add_gridspec(3, 6)
+for i in range(3):
+    for j in range(i + 1):
+        ax = fig.add_subplot(gs[i, j])
+        if i == j:
+            ax.hist(samples[:, i], bins=40, color='#ff9e5e', histtype='stepfilled', alpha=0.8)
+            ax.set_yticks([])
+        else:
+            ax.hist2d(samples[:, j], samples[:, i], bins=50, cmap='magma')
+        if i == 2: ax.set_xlabel(labels[j], fontsize=9)
+        else: ax.set_xticklabels([])
+        if j == 0 and i &gt; 0: ax.set_ylabel(labels[i], fontsize=9)
+        ax.tick_params(labelsize=7)
+axd = fig.add_subplot(gs[:, 3:])
+grid = np.linspace(0, 1, 300)
+for s in chain[rng.integers(0, len(chain), 60)]:
+    axd.plot(grid, model(s, grid) * 1e6, color='#ff9e5e', alpha=0.08)
+axd.errorbar(phi, y * 1e6, yerr=sigma * 1e6, fmt='o', ms=4, capsize=2, color='#6cb8ff', label='data')
+axd.axvline(0.5, color='grey', ls=':', lw=1)
+axd.set_xlabel('orbital phase'); axd.set_ylabel('planet flux (ppm)')
+axd.set_title('Data with 60 posterior draws'); axd.legend(fontsize=8)
+axd.grid(True, linestyle='--')
+fig.tight_layout()
+fig.savefig('mcmc_phase_curve.png', dpi=110)</code></pre></div></figure><figure class="code" data-lang="text"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">Output</span><span class="lang">Output</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4</pre><pre class="src"><code class="language-text">acceptance rate: 0.22
+     F0 (ppm): 203.6 +3.4 -3.3
+      A (ppm): 157.9 +5.3 -5.6
+ offset (deg): 11.0 +1.7 -1.6</code></pre></div></figure><figure class="fig"><img src="assets/diss/mcmc_phase_curve.png" alt="MCMC corner plot" loading="lazy"><figcaption>Left: corner plot of the posterior. Right: posterior draws over the simulated phase curve.</figcaption></figure><div class="prose"><p>Library version: <a href="lib-emcee.html">emcee &amp; corner</a>.</p></div></section><div class="pager"><a href="py-plotting.html"><span class="k">← Previous</span>Plotting</a><a class="next" href="py-signals.html"><span class="k">Next →</span>Signals & time series</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

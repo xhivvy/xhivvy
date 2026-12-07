@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References · Project · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="dissertation">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g current" style="--g: var(--c-dissertation)" open><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html" aria-current="page">References</a><ul class="sub"><li><a href="#about">About</a></li><li><a href="#wasp12">WASP-12b timing</a></li><li><a href="#decay">Orbital decay</a></li><li><a href="#spin">Tides</a></li><li><a href="#methods">Methods</a></li><li><a href="#archives">Archives</a></li><li><a href="#bibtex">BibTeX</a></li></ul></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g" style="--g: var(--c-python)"><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g" style="--g: var(--c-latex)"><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html">Maths, figures & tables</a></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">Dissertation <i>·</i> References</span></header>
+<header class="banner"><img src="assets/art/dissertation.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">Dissertation · project</span><h1>Project <em>references</em></h1><p class="lede">Every source used on the project pages, checked against ADS or arXiv, with links and BibTeX.</p></div></header><div class="wrap"><article class="content"><section class="s" id="about"><header><span class="eyebrow">References</span><h2>Sources for the project pages</h2></header><div class="prose"><p>Each entry was checked on 6 December 2026 against an ADS, arXiv or publisher record: authors, year, title and journal details. Entries marked <span class="st open">to check</span> could not be confirmed and should not be cited until they are. The <code>key</code> next to each entry is a suggestion; rename it to match your <code>references.bib</code>.</p></div></section><section class="s" id="wasp12"><header><span class="eyebrow">References</span><h2>WASP-12b timing</h2></header><ol class="refs"><li id="ref-yee2020">Yee, S. W., Winn, J. N., Knutson, H. A., et al. 2020, <i>The orbit of WASP-12b is decaying</i>, ApJL 888, L5. <a href="https://doi.org/10.3847/2041-8213/ab5c16">DOI</a> · <a href="https://arxiv.org/abs/1911.09131">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Yee2020</code></span></li><li id="ref-biswas2026">Biswas, S., Jiang, I.-G., Yeh, L.-C., et al. 2026, <i>Revisiting the orbital dynamics of the hot Jupiter WASP-12 b with new transit times</i>, arXiv:2510.06589 (v2, Mar 2026); journal version to check. <a href="https://arxiv.org/abs/2510.06589">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Biswas2026</code></span></li><li id="ref-winn2025">Winn, J. N., &amp; Stefánsson, G. 2025, <i>Orbital decay candidates reconsidered: WASP-4 b is not decaying and Kepler-1658 b is not a planet</i>, PSJ 6, 300. <a href="https://doi.org/10.3847/PSJ/ae21db">DOI</a> · <a href="https://arxiv.org/abs/2510.05229">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>WinnStefansson2025</code></span></li><li id="ref-patra2017">Patra, K. C., Winn, J. N., Holman, M. J., et al. 2017, <i>The apparently decaying orbit of WASP-12b</i>, AJ 154, 4. <a href="https://ui.adsabs.harvard.edu/abs/2017AJ....154....4P">ADS</a> · <a href="https://doi.org/10.3847/1538-3881/aa6d75">DOI</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Patra2017</code></span></li><li id="ref-nediyedath2023">Nediyedath, A. S., Fowler, M. J., Norris, A., et al. 2023, <i>An orbital solution for WASP-12 b: updated ephemeris and evidence for decay leveraging citizen science data</i>, JAAVSO 51(2). <a href="https://arxiv.org/abs/2306.17473">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Nediyedath2023</code></span></li><li id="ref-wong2022">Wong, I., et al. 2022, <i>TESS revisits WASP-12: updated orbital decay rate and constraints on atmospheric variability</i>, AJ 163, 175. <a href="https://ui.adsabs.harvard.edu/abs/2022AJ....163..175W">ADS</a> · <a href="https://arxiv.org/abs/2201.08370">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Wong2022</code></span></li></ol></section><section class="s" id="decay"><header><span class="eyebrow">References</span><h2>Orbital decay and tidal dissipation</h2></header><ol class="refs"><li id="ref-kutluay2026">Kutluay, A. C., Baştürk, Ö., Barker, A. J., et al. 2026, <i>Chasing the tides: searching for orbital decay signatures in transit timing data and tidal models for 20 hot Jupiters</i>, PASP 138, 024405. <a href="https://arxiv.org/abs/2602.01446">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Kutluay2026</code></span></li><li id="ref-basturk2025">Baştürk, Ö., Kutluay, A. C., Barker, A., et al. 2025, <i>The orbit of WASP-4 b is in decay</i>, MNRAS 541, 714. <a href="https://arxiv.org/abs/2506.15022">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Basturk2025</code></span></li><li id="ref-sodickson2025">Sodickson, N., &amp; Grunblatt, S. 2025, <i>In search of decay: an analysis of transit times of hot Jupiters in main-sequence and post-main-sequence systems</i>, ApJ 993, 78. <a href="https://doi.org/10.3847/1538-4357/adfd60">DOI</a> · <a href="https://arxiv.org/abs/2508.18355">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>SodicksonGrunblatt2025</code></span></li><li id="ref-weinberg2017">Weinberg, N. N., Sun, M., Arras, P., &amp; Essick, R. 2017, <i>Tidal dissipation in WASP-12</i>, ApJL 849, L11. <a href="https://doi.org/10.3847/2041-8213/aa9113">DOI</a> · <a href="https://arxiv.org/abs/1710.00858">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Weinberg2017</code></span></li></ol></section><section class="s" id="spin"><header><span class="eyebrow">References</span><h2>Tides and stellar spin</h2></header><ol class="refs"><li id="ref-tejada2021">Tejada Arevalo, R. A., Winn, J. N., &amp; Anderson, K. R. 2021, <i>Further evidence for tidal spin-up of hot Jupiter host stars</i>, ApJ (2021); volume and page to check. <a href="https://doi.org/10.3847/1538-4357/ac1429">DOI</a> · <a href="https://arxiv.org/abs/2107.05759">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>TejadaArevalo2021</code></span></li><li id="ref-lopes2026">Lopes, …, &amp; do Nascimento, J.-D. 2026, <i>(title from your references.bib)</i>, not found in an ADS/arXiv search on 6 Dec 2026.  <span class="st open">to check</span> <span class="muted small">key: <code>Lopes2026</code></span></li><li id="ref-damiani2015">Damiani, C., &amp; Lanza, A. F. 2015, <i>Evolution of angular-momentum-losing exoplanetary systems. Revisiting Darwin stability</i>, A&amp;A 574, A39. <a href="https://doi.org/10.1051/0004-6361/201424318">DOI</a> <span class="st ok">checked</span> <span class="muted small">key: <code>DamianiLanza2015</code></span></li><li id="ref-albrecht2012">Albrecht, S., Winn, J. N., Johnson, J. A., et al. 2012, <i>Obliquities of hot Jupiter host stars: evidence for tidal interactions and primordial misalignments</i>, ApJ 757, 18. <a href="https://ui.adsabs.harvard.edu/abs/2012ApJ...757...18A">ADS</a> · <a href="https://arxiv.org/abs/1206.6105">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Albrecht2012</code></span></li><li id="ref-barnes2017">Barnes, R. 2017, <i>Tidal locking of habitable exoplanets</i>, CeMDA 129, 509. <a href="https://ui.adsabs.harvard.edu/abs/2017CeMDA.129..509B">ADS</a> · <a href="https://arxiv.org/abs/1708.02981">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Barnes2017</code></span></li><li id="ref-hut1981">Hut, P. 1981, <i>Tidal evolution in close binary systems</i>, A&amp;A 99, 126. <a href="https://ui.adsabs.harvard.edu/abs/1981A&A....99..126H">ADS</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Hut1981</code></span></li></ol></section><section class="s" id="methods"><header><span class="eyebrow">References</span><h2>Methods and software</h2></header><ol class="refs"><li id="ref-carter2008">Carter, J. A., Yee, J. C., Eastman, J., Gaudi, B. S., &amp; Winn, J. N. 2008, <i>Analytic approximations for transit light-curve observables, uncertainties, and covariances</i>, ApJ 689, 499. <a href="https://arxiv.org/abs/0805.0238">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Carter2008</code></span></li><li id="ref-gimenez1995">Giménez, A., &amp; Bastero, M. 1995, <i>A revision of the ephemeris-curve equations for eclipsing binaries with apsidal motion</i>, Ap&amp;SS 226, 99. <a href="https://doi.org/10.1007/BF00626903">DOI</a> <span class="st ok">checked</span> <span class="muted small">key: <code>GimenezBastero1995</code></span></li><li id="ref-eastman2010">Eastman, J., Siverd, R., &amp; Gaudi, B. S. 2010, <i>Achieving better than 1 minute accuracy in the heliocentric and barycentric Julian dates</i>, PASP 122, 935. <a href="https://ui.adsabs.harvard.edu/abs/2010PASP..122..935E">ADS</a> · <a href="https://doi.org/10.1086/655938">DOI</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Eastman2010</code></span></li><li id="ref-mandel2002">Mandel, K., &amp; Agol, E. 2002, <i>Analytic light curves for planetary transit searches</i>, ApJL 580, L171. <a href="https://ui.adsabs.harvard.edu/abs/2002ApJ...580L.171M">ADS</a> <span class="st ok">checked</span> <span class="muted small">key: <code>MandelAgol2002</code></span></li><li id="ref-kreidberg2015">Kreidberg, L. 2015, <i>batman: BAsic Transit Model cAlculatioN in Python</i>, PASP 127, 1161. <a href="https://ui.adsabs.harvard.edu/abs/2015PASP..127.1161K">ADS</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Kreidberg2015</code></span></li><li id="ref-fm2013">Foreman-Mackey, D., Hogg, D. W., Lang, D., &amp; Goodman, J. 2013, <i>emcee: the MCMC hammer</i>, PASP 125, 306. <a href="https://ui.adsabs.harvard.edu/abs/2013PASP..125..306F">ADS</a> · <a href="https://arxiv.org/abs/1202.3665">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>ForemanMackey2013</code></span></li><li id="ref-collins2017">Collins, K. A., Kielkopf, J. F., Stassun, K. G., &amp; Hessman, F. V. 2017, <i>AstroImageJ: image processing and photometric extraction for ultra-precise astronomical light curves</i>, AJ 153, 77. <a href="https://doi.org/10.3847/1538-3881/153/2/77">DOI</a> · <a href="https://arxiv.org/abs/1601.02622">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Collins2017</code></span></li></ol></section><section class="s" id="archives"><header><span class="eyebrow">References</span><h2>Archives and project documents</h2></header><ol class="refs"><li id="ref-kokori2023">Kokori, A., Tsiaras, A., Edwards, B., et al. 2023, <i>ExoClock Project. III. 450 new exoplanet ephemerides from ground and space observations</i>, ApJS 265, 4. <a href="https://arxiv.org/abs/2209.09673">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Kokori2023</code></span></li><li id="ref-poddany2010">Poddaný, S., Brát, L., &amp; Pejcha, O. 2010, <i>Exoplanet Transit Database. Reduction and processing of the photometric data of exoplanet transits</i>, New Astron. 15, 297. <a href="https://ui.adsabs.harvard.edu/abs/2010NewA...15..297P">ADS</a> · <a href="https://arxiv.org/abs/0909.2548">arXiv</a> <span class="st ok">checked</span> <span class="muted small">key: <code>Poddany2010</code></span></li><li id="ref-adao2026">Adão, J. 2026, <i>Literature review</i>, PHYC40890, University College Dublin (unpublished).  <span class="st assumed">own work</span> <span class="muted small">key: <code>Adao2026</code></span></li></ol></section><section class="s" id="bibtex"><header><span class="eyebrow">Export</span><h2>BibTeX for the checked entries</h2></header><div class="prose"><p>A starting point only: author lists are shortened and the journal goes in <code>note</code>. For exact entries, open each record on ADS and use <b>Export → BibTeX</b>.</p></div><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">project-references.bib</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194</pre><pre class="src"><code class="language-latex">@article{Yee2020,
+  author = {Yee, S. W., Winn, J. N., Knutson, H. A. and others},
+  title = {The orbit of WASP-12b is decaying},
+  year = {2020},
+  note = {ApJL 888, L5},
+  doi = {10.3847/2041-8213/ab5c16},
+  eprint = {1911.09131}, archivePrefix = {arXiv},
+}
+
+@article{Biswas2026,
+  author = {Biswas, S., Jiang, I.-G., Yeh, L.-C. and others},
+  title = {Revisiting the orbital dynamics of the hot Jupiter WASP-12 b with new transit times},
+  year = {2026},
+  note = {arXiv:2510.06589 (v2, Mar 2026); journal version to check},
+  eprint = {2510.06589}, archivePrefix = {arXiv},
+}
+
+@article{WinnStefansson2025,
+  author = {Winn, J. N., and Stefánsson, G.},
+  title = {Orbital decay candidates reconsidered: WASP-4 b is not decaying and Kepler-1658 b is not a planet},
+  year = {2025},
+  note = {PSJ 6, 300},
+  doi = {10.3847/PSJ/ae21db},
+  eprint = {2510.05229}, archivePrefix = {arXiv},
+}
+
+@article{Patra2017,
+  author = {Patra, K. C., Winn, J. N., Holman, M. J. and others},
+  title = {The apparently decaying orbit of WASP-12b},
+  year = {2017},
+  note = {AJ 154, 4},
+  doi = {10.3847/1538-3881/aa6d75},
+}
+
+@article{Nediyedath2023,
+  author = {Nediyedath, A. S., Fowler, M. J., Norris, A. and others},
+  title = {An orbital solution for WASP-12 b: updated ephemeris and evidence for decay leveraging citizen science data},
+  year = {2023},
+  note = {JAAVSO 51(2)},
+  eprint = {2306.17473}, archivePrefix = {arXiv},
+}
+
+@article{Wong2022,
+  author = {Wong, I. and others},
+  title = {TESS revisits WASP-12: updated orbital decay rate and constraints on atmospheric variability},
+  year = {2022},
+  note = {AJ 163, 175},
+  eprint = {2201.08370}, archivePrefix = {arXiv},
+}
+
+@article{Kutluay2026,
+  author = {Kutluay, A. C., Baştürk, Ö., Barker, A. J. and others},
+  title = {Chasing the tides: searching for orbital decay signatures in transit timing data and tidal models for 20 hot Jupiters},
+  year = {2026},
+  note = {PASP 138, 024405},
+  eprint = {2602.01446}, archivePrefix = {arXiv},
+}
+
+@article{Basturk2025,
+  author = {Baştürk, Ö., Kutluay, A. C., Barker, A. and others},
+  title = {The orbit of WASP-4 b is in decay},
+  year = {2025},
+  note = {MNRAS 541, 714},
+  eprint = {2506.15022}, archivePrefix = {arXiv},
+}
+
+@article{SodicksonGrunblatt2025,
+  author = {Sodickson, N., and Grunblatt, S.},
+  title = {In search of decay: an analysis of transit times of hot Jupiters in main-sequence and post-main-sequence systems},
+  year = {2025},
+  note = {ApJ 993, 78},
+  doi = {10.3847/1538-4357/adfd60},
+  eprint = {2508.18355}, archivePrefix = {arXiv},
+}
+
+@article{Weinberg2017,
+  author = {Weinberg, N. N., Sun, M., Arras, P., and Essick, R.},
+  title = {Tidal dissipation in WASP-12},
+  year = {2017},
+  note = {ApJL 849, L11},
+  doi = {10.3847/2041-8213/aa9113},
+  eprint = {1710.00858}, archivePrefix = {arXiv},
+}
+
+@article{TejadaArevalo2021,
+  author = {Tejada Arevalo, R. A., Winn, J. N., and Anderson, K. R.},
+  title = {Further evidence for tidal spin-up of hot Jupiter host stars},
+  year = {2021},
+  note = {ApJ (2021); volume and page to check},
+  doi = {10.3847/1538-4357/ac1429},
+  eprint = {2107.05759}, archivePrefix = {arXiv},
+}
+
+@article{DamianiLanza2015,
+  author = {Damiani, C., and Lanza, A. F.},
+  title = {Evolution of angular-momentum-losing exoplanetary systems. Revisiting Darwin stability},
+  year = {2015},
+  note = {A\&amp;A 574, A39},
+  doi = {10.1051/0004-6361/201424318},
+}
+
+@article{Albrecht2012,
+  author = {Albrecht, S., Winn, J. N., Johnson, J. A. and others},
+  title = {Obliquities of hot Jupiter host stars: evidence for tidal interactions and primordial misalignments},
+  year = {2012},
+  note = {ApJ 757, 18},
+  eprint = {1206.6105}, archivePrefix = {arXiv},
+}
+
+@article{Barnes2017,
+  author = {Barnes, R.},
+  title = {Tidal locking of habitable exoplanets},
+  year = {2017},
+  note = {CeMDA 129, 509},
+  eprint = {1708.02981}, archivePrefix = {arXiv},
+}
+
+@article{Hut1981,
+  author = {Hut, P.},
+  title = {Tidal evolution in close binary systems},
+  year = {1981},
+  note = {A\&amp;A 99, 126},
+}
+
+@article{Carter2008,
+  author = {Carter, J. A., Yee, J. C., Eastman, J., Gaudi, B. S., and Winn, J. N.},
+  title = {Analytic approximations for transit light-curve observables, uncertainties, and covariances},
+  year = {2008},
+  note = {ApJ 689, 499},
+  eprint = {0805.0238}, archivePrefix = {arXiv},
+}
+
+@article{GimenezBastero1995,
+  author = {Giménez, A., and Bastero, M.},
+  title = {A revision of the ephemeris-curve equations for eclipsing binaries with apsidal motion},
+  year = {1995},
+  note = {Ap\&amp;SS 226, 99},
+  doi = {10.1007/BF00626903},
+}
+
+@article{Eastman2010,
+  author = {Eastman, J., Siverd, R., and Gaudi, B. S.},
+  title = {Achieving better than 1 minute accuracy in the heliocentric and barycentric Julian dates},
+  year = {2010},
+  note = {PASP 122, 935},
+  doi = {10.1086/655938},
+}
+
+@article{MandelAgol2002,
+  author = {Mandel, K., and Agol, E.},
+  title = {Analytic light curves for planetary transit searches},
+  year = {2002},
+  note = {ApJL 580, L171},
+}
+
+@article{Kreidberg2015,
+  author = {Kreidberg, L.},
+  title = {batman: BAsic Transit Model cAlculatioN in Python},
+  year = {2015},
+  note = {PASP 127, 1161},
+}
+
+@article{ForemanMackey2013,
+  author = {Foreman-Mackey, D., Hogg, D. W., Lang, D., and Goodman, J.},
+  title = {emcee: the MCMC hammer},
+  year = {2013},
+  note = {PASP 125, 306},
+  eprint = {1202.3665}, archivePrefix = {arXiv},
+}
+
+@article{Collins2017,
+  author = {Collins, K. A., Kielkopf, J. F., Stassun, K. G., and Hessman, F. V.},
+  title = {AstroImageJ: image processing and photometric extraction for ultra-precise astronomical light curves},
+  year = {2017},
+  note = {AJ 153, 77},
+  doi = {10.3847/1538-3881/153/2/77},
+  eprint = {1601.02622}, archivePrefix = {arXiv},
+}
+
+@article{Kokori2023,
+  author = {Kokori, A., Tsiaras, A., Edwards, B. and others},
+  title = {ExoClock Project. III. 450 new exoplanet ephemerides from ground and space observations},
+  year = {2023},
+  note = {ApJS 265, 4},
+  eprint = {2209.09673}, archivePrefix = {arXiv},
+}
+
+@article{Poddany2010,
+  author = {Poddaný, S., Brát, L., and Pejcha, O.},
+  title = {Exoplanet Transit Database. Reduction and processing of the photometric data of exoplanet transits},
+  year = {2010},
+  note = {New Astron. 15, 297},
+  eprint = {0909.2548}, archivePrefix = {arXiv},
+}</code></pre></div></figure></section><div class="pager"><a href="dr-python.html"><span class="k">← Previous</span>Python skeletons</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

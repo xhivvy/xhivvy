@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths, figures &amp; tables · LaTeX · Physics Notebook</title>
+<meta name="theme-color" content="#060a19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sec="latex">
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#f5c56b"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs><ellipse cx="20" cy="21" rx="18" ry="5.2" fill="none" stroke="#b18cff" stroke-width="1.6" opacity=".55" transform="rotate(-16 20 21)"/><circle cx="20" cy="20" r="10" fill="url(#pl)"/><path d="M3.2 25.6 A18 5.2 -16 0 0 36.8 15.4" fill="none" stroke="#b18cff" stroke-width="1.6" transform="rotate(0)"/><circle cx="33" cy="8" r="1.3" fill="#e8ecf8"/><circle cx="6" cy="9" r=".9" fill="#e8ecf8" opacity=".7"/></svg><span><b>Joana Adão</b><small>Physics notebook</small></span></a><label class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Jump to…  ( / )" aria-label="Jump to a page or section" autocomplete="off"></label><nav class="side-nav"><div class="g" style="--g: var(--c-home)"><a class="g-head" href="index.html"><span class="dot"></span>Home</a></div><details class="g" style="--g: var(--c-dissertation)"><summary class="g-head"><span class="dot"></span>Dissertation<span class="count">20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li class="subhead">Project: transit timing</li><li><a href="dr-overview.html">Project overview</a></li><li><a href="dr-pipeline.html">Pipeline & flowcharts</a></li><li><a href="dr-timing.html">Timing analysis</a></li><li><a href="dr-oc.html">O−C explorer</a></li><li><a href="dr-planner.html">Transit-window planner</a></li><li><a href="dr-precision.html">Timing precision</a></li><li><a href="dr-animations.html">Animations</a></li><li><a href="dr-python.html">Python skeletons</a></li><li><a href="dr-references.html">References</a></li><li class="subhead">Background: tidal locking &amp; phase curves</li><li><a href="diss-overview.html">Background overview</a></li><li><a href="diss-theory.html">Theory & equations</a></li><li><a href="diss-models.html">Models & methods</a></li><li><a href="diss-findings.html">Key findings</a></li><li><a href="diss-planets.html">Results by planet</a></li><li><a href="diss-data.html">Data: TESS & Kepler</a></li><li><a href="diss-reading.html">Reading list</a></li><li><a href="diss-explorer.html">Phase-curve explorer</a></li><li><a href="diss-atlas.html">Planet atlas</a></li><li><a href="diss-detect.html">Can I detect it?</a></li><li><a href="diss-fit.html">Fit it yourself</a></li></ul></details><details class="g" style="--g: var(--c-python)"><summary class="g-head"><span class="dot"></span>Python<span class="count">11</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="python.html">Setup & data</a></li><li><a href="py-code.html">Writing better code</a></li><li><a href="py-plotting.html">Plotting</a></li><li><a href="py-fitting.html">Fitting & uncertainties</a></li><li><a href="py-signals.html">Signals & time series</a></li><li><a href="py-numerics.html">Simulation & numerics</a></li><li><a href="py-astro.html">Astronomy images</a></li><li><a href="py-git.html">Git & GitHub</a></li><li><a href="py-snippets.html">Snippet library</a></li><li><a href="py-fourier.html">Fourier & aliasing lab</a></li><li><a href="py-mcmc.html">MCMC lab</a></li></ul></details><details class="g" style="--g: var(--c-libraries)"><summary class="g-head"><span class="dot"></span>Python libraries<span class="count">8</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="lib-numpy.html">NumPy</a></li><li><a href="lib-scipy.html">SciPy</a></li><li><a href="lib-matplotlib.html">Matplotlib</a></li><li><a href="lib-pandas.html">pandas</a></li><li><a href="lib-astropy.html">astropy</a></li><li><a href="lib-lightkurve.html">lightkurve</a></li><li><a href="lib-batman.html">batman</a></li><li><a href="lib-emcee.html">emcee & corner</a></li></ul></details><details class="g current" style="--g: var(--c-latex)" open><summary class="g-head"><span class="dot"></span>LaTeX<span class="count">5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="latex.html">Lab reports</a></li><li><a href="latex-typesetting.html" aria-current="page">Maths, figures & tables</a><ul class="sub"><li><a href="#maths">Maths</a></li><li><a href="#units">Units & numbers</a></li><li><a href="#figures">Figures</a></li><li><a href="#tables">Tables</a></li></ul></li><li><a href="latex-refs.html">References & BibTeX</a></li><li><a href="latex-thesis.html">Dissertation template</a></li><li><a href="latex-errors.html">Errors & snippets</a></li></ul></details><details class="g" style="--g: var(--c-animation)"><summary class="g-head"><span class="dot"></span>Animation<span class="count">9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="animation.html">Course map</a></li><li><a href="anim-foundations.html">1 · Foundations</a></li><li><a href="anim-first.html">2 · First animations</a></li><li><a href="anim-collisions.html">3 · Collisions</a></li><li><a href="anim-vectors.html">4 · Vectors & rotation</a></li><li><a href="anim-mechanics.html">5 · Pendulums & friction</a></li><li><a href="anim-methods.html">6 · Numerical methods</a></li><li><a href="anim-fields.html">7 · Waves, quantum & Monte Carlo</a></li><li><a href="anim-labs.html">8 · Physics in motion</a></li></ul></details><details class="g" style="--g: var(--c-medical)"><summary class="g-head"><span class="dot"></span>Medical physics<span class="count">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><ul><li><a href="med-interactions.html">Radiation & matter</a></li><li><a href="med-dose.html">Dose & radiobiology</a></li><li><a href="med-imaging.html">Imaging: CT, MRI & more</a></li><li><a href="med-python.html">Medical physics in Python</a></li><li><a href="med-mri-lab.html">MRI k-space lab</a></li><li><a href="med-ct-lab.html">CT reconstruction lab</a></li></ul></details></nav><div class="side-foot">Physics with Astronomy &amp; Space Science · UCD</div></aside><div class="scrim"></div>
+<div class="main">
+<header class="mobilebar"><button type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><span class="t">LaTeX <i>·</i> Maths, figures & tables</span></header>
+<header class="banner"><img src="assets/art/latex.jpg" alt="" loading="eager"><div class="wrap"><span class="eyebrow">LaTeX · typesetting</span><h1>Maths, figures &amp; <em>tables</em></h1><p class="lede">Equations, units and uncertainties with siunitx, figures and tables that behave in two columns.</p></div></header><div class="wrap"><article class="content"><section class="s" id="maths"><header><span class="eyebrow">Maths</span><h2>Typesetting maths</h2></header><h3>Inline, display and numbered</h3><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">LaTeX</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre class="src"><code class="language-latex">Surface tension $\sigma$ has units of N\,m$^{-1}$.
+
+\[ \omega^2 = gk + \frac{\sigma k^3}{\rho} \]   % unnumbered
+
+\begin{equation}
+  \omega^2 = \frac{\sigma k^3}{\rho}
+  \label{eq:kelvin}
+\end{equation}</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span><p>Surface tension \(\sigma\) has units of N m\(^{-1}\).</p>\[\omega^2 = gk + \frac{\sigma k^3}{\rho}\]\[\omega^2 = \frac{\sigma k^3}{\rho} \qquad (2)\]</div></div><h3>Multi-line derivations</h3><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">LaTeX</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5</pre><pre class="src"><code class="language-latex">\begin{align}
+  \ln \omega &amp;= \ln\!\left(\frac{\sigma k^3}{\rho}\right)^{1/2} \nonumber\\
+             &amp;= \frac{3}{2}\ln k + \frac{1}{2}\ln\frac{\sigma}{\rho}
+  \label{eq:loglog}
+\end{align}</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span>\[\begin{aligned}\ln \omega &= \ln\!\left(\frac{\sigma k^3}{\rho}\right)^{1/2} \\ &= \frac{3}{2}\ln k + \frac{1}{2}\ln\frac{\sigma}{\rho} \qquad (3)\end{aligned}\]</div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Tip</span><div><code>&amp;</code> marks the alignment point (usually just before =), <code>\\</code> ends a line, <code>\nonumber</code> hides a number on lines you never reference.</div></div><h3>Cases, matrices, vectors</h3><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">LaTeX</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre class="src"><code class="language-latex">\tanh(kD) \to
+\begin{cases}
+  1   &amp; kD \gg 1 \\
+  kD  &amp; kD \ll 1
+\end{cases}
+
+\hat{H} = \begin{pmatrix} E_0 &amp; -A \\ -A &amp; E_0 \end{pmatrix},
+\qquad \vec{\mu} = \gamma \vec{S}</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span>\[\tanh(kD) \to \begin{cases} 1 & kD \gg 1 \\ kD & kD \ll 1 \end{cases}\]\[\hat{H} = \begin{pmatrix} E_0 & -A \\ -A & E_0 \end{pmatrix}, \qquad \vec{\mu} = \gamma \vec{S}\]</div></div><h3>Physics notation</h3><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">LaTeX</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre class="src"><code class="language-latex">% preamble
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+
+% body
+\frac{\dd_i S}{\dd t} \propto \int_0^L \frac{1}{T^2}
+  \left(\frac{\partial T}{\partial z}\right)^2 \dd z
+\quad
+\bra{\psi}\hat{H}\ket{\psi}
+\quad
+R^\rho{}_{\sigma\mu\nu}</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span>\[\frac{\mathrm{d}_i S}{\mathrm{d} t} \propto \int_0^L \frac{1}{T^2}\left(\frac{\partial T}{\partial z}\right)^2 \mathrm{d} z\]\[\langle\psi\rvert\hat{H}\lvert\psi\rangle \qquad R^\rho{}_{\sigma\mu\nu}\]</div></div><h3>Quick reference</h3><div class="tbl"><table><thead><tr><th>You want</th><th>Write</th><th>Notes</th></tr></thead><tbody><tr><td>\(\frac{a}{b}\), \(\dfrac{a}{b}\), \(\tfrac12\)</td><td><code>\frac</code>, <code>\dfrac</code>, <code>\tfrac</code></td><td><code>\dfrac</code> forces full size inline or in matrices</td></tr><tr><td>\(\left( \frac{a}{b} \right)\)</td><td><code>\left( ... \right)</code></td><td>Brackets that grow to fit</td></tr><tr><td>\(x_{i+1}^{2}\)</td><td><code>x_{i+1}^{2}</code></td><td>Braces for anything longer than one character</td></tr><tr><td>\(\mathrm{d}x\), \(\partial_z\)</td><td><code>\mathrm{d}x</code>, <code>\partial_z</code></td><td>Upright d for derivatives</td></tr><tr><td>\(\sum_{i=1}^{n}\), \(\int_0^\infty\)</td><td><code>\sum_{i=1}^{n}</code>, <code>\int_0^\infty</code></td><td></td></tr><tr><td>\(\approx\ \propto\ \sim\ \gg\ \ll\ \pm\ \times\)</td><td><code>\approx \propto \sim \gg \ll \pm \times</code></td><td></td></tr><tr><td>\(\vec{B}\), \(\hat{n}\), \(\mathbf{E}\), \(\bar{V}\)</td><td><code>\vec{B} \hat{n} \mathbf{E} \bar{V}</code></td><td></td></tr><tr><td>\(T_{\text{room}}\)</td><td><code>T_{\text{room}}</code></td><td>Words in subscripts upright, not italic</td></tr><tr><td>\(a\,b\;c\quad d\)</td><td><code>a\,b\;c\quad d</code></td><td>Thin, medium and wide spaces</td></tr><tr><td>\(\theta\ \phi\ \omega\ \Omega\ \lambda\ \mu\ \sigma\ \tau\)</td><td><code>\theta \phi \omega \Omega \lambda \mu \sigma \tau</code></td><td>Capitalise for upper case</td></tr></tbody></table></div></section><section class="s" id="units"><header><span class="eyebrow">siunitx</span><h2>Units, numbers and uncertainties</h2></header><div class="pair"><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">with separate-uncertainty and per-mode=symbol</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre class="src"><code class="language-latex">$\sigma = \qty{70.9(54)}{\milli\newton\per\metre}$
+
+$T_1 = \qty{29.60 \pm 0.11}{\milli\second}$
+
+$\lambda = \qty{632.8}{\nano\metre}$, \qty{20}{\degreeCelsius}
+
+$\qtyrange{100}{280}{\hertz}$,  \num{5.96e7}
+
+\ang{90} pulse</code></pre></div></figure><div class="out"><span class="lbl">Renders as</span><p>\(\sigma = 70.9 \pm 5.4\ \mathrm{mN/m}\)</p><p>\(T_1 = 29.60 \pm 0.11\ \mathrm{ms}\)</p><p>\(\lambda = 632.8\ \mathrm{nm}\), 20 °C</p><p>100 to 280 Hz, \(5.96 \times 10^{7}\)</p><p>90° pulse</p></div></div><div class="tbl"><table><thead><tr><th>Command</th><th>Use</th></tr></thead><tbody><tr><td><code>\qty{value}{unit}</code></td><td>A number with a unit (siunitx v3; older versions use <code>\SI</code>)</td></tr><tr><td><code>\num{1.2e-3}</code></td><td>A number on its own, formatted as \(1.2\times10^{-3}\)</td></tr><tr><td><code>\unit{\kilo\gram\per\metre\cubed}</code></td><td>A unit on its own, e.g. in a table header</td></tr><tr><td><code>\qty{2.8216(264)}{\per\metre}</code></td><td>Uncertainty in brackets applies to the last digits</td></tr><tr><td><code>\qtyrange</code>, <code>\qtylist</code></td><td>Ranges and lists with the unit written once</td></tr></tbody></table></div><div class="callout why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="t">Why it works</span><div>siunitx puts a proper non-breaking thin space between number and unit, keeps units upright, and stops "mN/m" being split across a line, all of which are easy to get wrong by hand.</div></div></section><section class="s" id="figures"><header><span class="eyebrow">Figures</span><h2>Figures</h2></header><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">one column</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="src"><code class="language-latex">\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/omega_k3.pdf}
+  \caption{$\omega^2\rho$ against $k^3$ for each liquid. The gradient gives $\sigma$.}
+  \label{fig:omega_k3}
+\end{figure}</code></pre></div></figure><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">full width with subfigures</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre class="src"><code class="language-latex">\begin{figure*}[t]                     % * = spans both columns
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/setup.jpg}
+    \caption{Apparatus.}
+    \label{fig:setup}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/spots.jpg}
+    \caption{Diffraction spots on the screen.}
+    \label{fig:spots}
+  \end{subfigure}
+  \caption{Laser diffraction from capillary waves. Adapted from [3].}
+  \label{fig:apparatus}
+\end{figure*}</code></pre></div></figure><div class="tbl"><table><thead><tr><th>Width</th><th>Means</th></tr></thead><tbody><tr><td><code>\columnwidth</code></td><td>Width of one column (use inside normal <code>figure</code> in a two-column document)</td></tr><tr><td><code>\textwidth</code></td><td>Full page text width (use in <code>figure*</code>)</td></tr><tr><td><code>\linewidth</code></td><td>Width of whatever box you're in (use inside subfigures)</td></tr></tbody></table></div><div class="callout gotcha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><span class="t">Label after caption</span><div><code>\label</code> must come <b>after</b> <code>\caption</code>, or references point to the section number instead of the figure.</div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Placement</span><div><code>[htbp]</code> lets LaTeX choose: here, top, bottom, page. <code>figure*</code> in two-column mode can only go at the top of a page (<code>[t]</code>), usually the page after it's defined. If a figure keeps drifting to the end, it's probably too tall for a column.</div></div></section><section class="s" id="tables"><header><span class="eyebrow">Tables</span><h2>Tables</h2></header><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">booktabs + siunitx S columns</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="src"><code class="language-latex">\begin{table}[htbp]
+  \centering
+  \caption{Relaxation times from each method.}   % table captions go ABOVE
+  \label{tab:relaxation}
+  \begin{tabular}{l S[table-format=2.2(2)] S[table-format=2.2(2)]}
+    \toprule
+    Sample &amp; {$T_1$ (\unit{\milli\second})} &amp; {$T_2$ (\unit{\milli\second})} \\
+    \midrule
+    Light mineral oil &amp; 29.60(11) &amp; 19.73(13) \\
+    Heavy mineral oil &amp; 29.93(8)  &amp; 19.09(8)  \\
+    Glycerin          &amp; 38.75(13) &amp; 42.01(19) \\
+    \bottomrule
+  \end{tabular}
+\end{table}</code></pre></div></figure><figure class="code" data-lang="latex"><div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">wide tables</span><span class="lang">LaTeX</span><button class="copy" type="button">Copy</button></div><div class="code-body"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="src"><code class="language-latex">% wide table across both columns, shrunk to fit if needed
+\begin{table*}[t]
+  \centering
+  \caption{Surface tension results.}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    \multicolumn{1}{c}{Liquid} &amp; $\rho$ (\unit{\kilo\gram\per\metre\cubed}) &amp;
+      $\sigma$ (\unit{\milli\newton\per\metre}) &amp; Gradient &amp; Expected \\
+    \midrule
+    Deionised water &amp; 997 &amp; \num{70.9(54)} &amp; \num{1.65(2)} &amp; 1.5 \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}</code></pre></div></figure><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">Tip</span><div>Headers in an <code>S</code> column must be wrapped in braces <code>{...}</code> or siunitx tries to read them as numbers.</div></div><div class="callout tip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="t">From pandas</span><div><code>df.to_latex(index=False, float_format='%.2f')</code> writes the tabular for you; see the Python page.</div></div></section><div class="pager"><a href="latex.html"><span class="k">← Previous</span>Lab reports</a><a class="next" href="latex-refs.html"><span class="k">Next →</span>References & BibTeX</a></div></article></div>
+<footer class="site"><div class="wrap"><span>Joana Adão · Physics with Astronomy &amp; Space Science, UCD</span><span>Artwork drawn with Python &amp; SVG · updated December 2026</span></div></footer>
+</div>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], tags: "none" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  chtml: { scale: 0.98 }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
