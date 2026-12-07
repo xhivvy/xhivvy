@@ -1,0 +1,2 @@
+curve_fit:  m = 1.743 ± 0.053
+bootstrap:  m = 1.743 ± 0.068

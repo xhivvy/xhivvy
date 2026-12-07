@@ -1,0 +1,4 @@
+acceptance rate: 0.22
+     F0 (ppm): 203.6 +3.4 -3.3
+      A (ppm): 157.9 +5.3 -5.6
+ offset (deg): 11.0 +1.7 -1.6

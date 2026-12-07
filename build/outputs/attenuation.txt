@@ -1,0 +1,2 @@
+Compton mu/rho of water at 1 MeV: 0.0706 cm^2/g
+Thomson limit: 0.665 barn; KN at 1 MeV: 0.211 barn

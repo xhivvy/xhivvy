@@ -1,0 +1,3 @@
+eps = 0.0: T_day =  3011 K, T_night =     0 K, thermal eclipse depth ~  341 ppm
+eps = 0.5: T_day =  2742 K, T_night =  1981 K, thermal eclipse depth ~  191 ppm
+eps = 1.0: T_day =  2356 K, T_night =  2356 K, thermal eclipse depth ~   67 ppm

@@ -1,0 +1,2 @@
+integral of exp(-x^2) = 1.772454  (sqrt(pi) = 1.772454)
+first non-zero solution of tan(x) = x: x = 4.493409

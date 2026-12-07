@@ -1,0 +1,2 @@
+primary (unscattered) transmission: 0.249   Beer-Lambert exp(-mu x) = 0.243
+scattered but transmitted: 0.443,  backscattered: 0.308,  absorbed: 0.000

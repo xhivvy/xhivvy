@@ -1,0 +1,2 @@
+loop:         215.0 ms
+vectorised:     5.2 ms   (42x faster, same answer: True)
