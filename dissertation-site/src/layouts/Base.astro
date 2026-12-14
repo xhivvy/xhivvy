@@ -35,6 +35,7 @@ const secVar = { home: '--c-home', research: '--c-research', refs: '--c-refs', o
   <a class="skip" href="#content">Skip to content</a>
   <aside class="sidebar" id="sidebar" aria-label="Site navigation">
     <a class="brand" href={base}><b>Tidal interaction in hot-Jupiter hosts</b><small>J. C. C. Adão · UCD Physics</small></a>
+    <div class="jump"><input type="search" id="gsearch" placeholder="Search…  ( / )" aria-label="Search notes and references" autocomplete="off" data-index={base + 'search-index.json'} /><div class="results" id="gresults" hidden></div></div>
     <nav class="nav">
       {nav.map(n => <a href={base + n.href} style={`--c:${n.c}`} aria-current={n.id === section ? 'page' : undefined}><span class="dot"></span>{n.label}</a>)}
     </nav>
@@ -70,6 +71,40 @@ const secVar = { home: '--c-home', research: '--c-research', refs: '--c-refs', o
     btn.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
     document.getElementById('scrim').addEventListener('click', () => setNav(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+
+    // ---- global search over chapters + references (index built at build time) ----
+    const gs = document.getElementById('gsearch'), gr = document.getElementById('gresults');
+    let index = null;
+    const load = async () => { if (!index) { try { index = await (await fetch(gs.dataset.index)).json(); } catch { index = []; } } return index; };
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const search = async () => {
+      const words = gs.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) { gr.hidden = true; return; }
+      const idx = await load();
+      const hits = idx.map((it) => {
+        const t = it.title.toLowerCase(), g = it.tags.join(' ').toLowerCase(), x = it.text.toLowerCase();
+        let score = 0;
+        for (const w of words) { const a = t.includes(w) ? 5 : 0, b = g.includes(w) ? 3 : 0, c = x.includes(w) ? 1 : 0; if (!(a + b + c)) return null; score += a + b + c; }
+        const i = x.indexOf(words[0]);
+        const snip = i < 0 ? '' : (i > 40 ? '…' : '') + it.text.slice(Math.max(0, i - 40), i + 70);
+        return { it, score, snip };
+      }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
+      gr.innerHTML = hits.length ? hits.map((h) => `<a href="${h.it.url}"><small>${h.it.type}</small>${esc(h.it.title)}${h.snip ? `<small style="text-transform:none;letter-spacing:0">${esc(h.snip)}</small>` : ''}</a>`).join('') : '<div class="none">No matches.</div>';
+      gr.hidden = false;
+    };
+    gs.addEventListener('input', search);
+    gs.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = gr.querySelector('a'); if (a) a.click(); } if (e.key === 'Escape') { gs.value = ''; gr.hidden = true; gs.blur(); } });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.jump')) gr.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); gs.focus(); } });
+
+    // keep citation tooltips on-screen
+    document.addEventListener('mouseover', (e) => {
+      const tip = e.target.closest?.('a.cite')?.querySelector('.tip'); if (!tip) return;
+      tip.style.setProperty('--shift', '0px');
+      const r = tip.getBoundingClientRect(), m = 12;
+      if (r.left < m) tip.style.setProperty('--shift', `${m - r.left}px`);
+      else if (r.right > innerWidth - m) tip.style.setProperty('--shift', `${innerWidth - m - r.right}px`);
+    });
   </script>
 </body>
 </html>

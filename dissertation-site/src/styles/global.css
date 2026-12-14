@@ -137,3 +137,60 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
 }
 @media (max-width: 620px) { .grid.c2, .grid.c3, .grid.c4 { grid-template-columns: 1fr; } }
 @media print { .sidebar, .mobilebar, .theme-btn { display: none; } .main { margin: 0; } body { background: #fff; color: #000; } }
+
+/* ---------- prose (MDX chapters) ---------- */
+.prose { max-width: 74ch; padding-bottom: 20px; }
+.prose h2 { font-size: 1.5rem; margin: 2.2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); } .prose h2:first-child { border-top: 0; margin-top: 1em; }
+.prose h3 { font-size: 1.15rem; margin: 1.8em 0 .5em; }
+.prose ul, .prose ol { padding-left: 1.4em; } .prose li { margin: .35em 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1.2em 0 .5em; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); } .prose th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); border-bottom: 1px solid var(--line-strong); }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
+.prose pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; }
+.prose pre code { background: none; border: 0; padding: 0; }
+.prose strong { color: var(--ink-strong); }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 4px 0 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); font-size: .88rem; }
+.toc b { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.pager { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: .92rem; }
+.callout { border: 1px solid var(--line); border-left: 4px solid var(--cc, var(--sec)); border-radius: 10px; background: var(--panel); padding: 12px 16px; margin: 1.4em 0; }
+.callout .k { display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cc, var(--sec)); margin-bottom: 4px; }
+.callout > div > :last-child { margin-bottom: 0; }
+.callout.gotcha { --cc: #ff6b81; } .callout.why { --cc: #8fa8ff; } .callout.note { --cc: #4fd1c5; } .callout.todo { --cc: var(--c-home); }
+
+/* ---------- citations with hover preview ---------- */
+a.cite { position: relative; text-decoration: none; border-bottom: 1px dotted currentColor; color: var(--c-refs); white-space: nowrap; }
+a.cite .tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(calc(-50% + var(--shift, 0px))); width: 340px; max-width: 80vw; white-space: normal; z-index: 20;
+  background: var(--panel-solid); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; box-shadow: 0 10px 30px #0006; font-size: .82rem; line-height: 1.45; opacity: 0; visibility: hidden; transition: opacity .12s; pointer-events: none; text-align: left; }
+a.cite .tip b { display: block; color: var(--ink-strong); margin-bottom: 4px; } a.cite .tip span, a.cite .tip em, a.cite .tip small { display: block; color: var(--muted); font-style: normal; } a.cite .tip em { font-style: italic; } a.cite .tip small { color: var(--faint); margin-top: 4px; }
+a.cite:hover .tip, a.cite:focus .tip { opacity: 1; visibility: visible; }
+
+/* ---------- filters, tags, references ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filters input, .filters select, .jump input { font: inherit; font-size: .92rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 12px; }
+.filters input { flex: 1; min-width: 220px; }
+.tagbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tagbtn { font-family: var(--mono); font-size: .72rem; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; }
+.tagbtn:hover { border-color: var(--sec); color: var(--ink); } .tagbtn.on { background: color-mix(in srgb, var(--sec) 20%, transparent); border-color: var(--sec); color: var(--ink-strong); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chcard { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; } .chcard:hover { border-color: var(--c); transform: translateY(-2px); }
+[hidden] { display: none !important; }
+.reflist { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.ref { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; scroll-margin-top: 80px; }
+.ref.flash { border-color: var(--sec); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sec) 25%, transparent); }
+.ref h3 { font-size: 1.02rem; line-height: 1.35; } .ref .meta { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+.ref .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; font-size: .85rem; }
+.ref details { margin-top: 10px; } .ref summary { cursor: pointer; font-size: .82rem; color: var(--faint); }
+.ref pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: .76rem; margin: 8px 0 0; }
+
+/* ---------- global search (sidebar) ---------- */
+.jump { position: relative; display: block; padding: 0 4px; } .jump input { width: 100%; font-size: .86rem; }
+.results { position: absolute; left: 4px; right: 4px; top: calc(100% + 4px); z-index: 50; background: var(--panel-solid); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 12px 30px #0006; max-height: 60vh; overflow-y: auto; }
+.results a { display: block; padding: 8px 12px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); font-size: .82rem; line-height: 1.35; } .results a:last-child { border: 0; }
+.results a:hover, .results a.sel { background: color-mix(in srgb, var(--sec) 12%, transparent); }
+.results small { display: block; color: var(--faint); font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
+.results .none { padding: 10px 12px; color: var(--muted); font-size: .82rem; }
+
+/* right-align KaTeX \tag{n} equation numbers inside the prose column */
+.prose .katex-display > .katex { display: block; }
+.prose .katex-display > .katex > .katex-html { display: block; position: relative; }
+.prose .katex-display > .katex > .katex-html > .tag { position: absolute; right: 0; }

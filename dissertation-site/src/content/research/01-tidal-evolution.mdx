@@ -1,0 +1,41 @@
+---
+title: Tidal Evolution & the Challenge of Direct Confirmation
+order: 1
+status: complete
+summary: Equilibrium-tide theory (Hut 1981, Gladman et al. 1996), the locking timescale, and why only LHS 3844b has been directly confirmed.
+tags: [tidal-theory, lhs-3844b, phase-curves]
+---
+
+## Introduction
+
+When a planet orbits close enough to its host star, it experiences a torque that gradually synchronises its rotation with its orbital period, a process known as tidal locking. This synchronisation anchors a permanent substellar point, which fundamentally shapes the atmospheric circulation and, in some cases, strongly influences a planet's surface habitability conditions <Cite ids="taniguchi2026atmospheric,bisesi2026assessing" />. Although theory has firmly established the physical plausibility of this end-state <Cite ids="hut1981tidal,gladman1996synchronous,barnes2017tidal" />, reliably confirming it through observational means for any individual planet remains difficult.
+
+To date, the rocky super-Earth LHS 3844b is the only exoplanet whose rotation has been confirmed through observation rather than inferred from orbital parameters alone <Cite id="lyu2024super" />. This shortage stems from observational limits: direct confirmation requires high-precision phase-curve photometry sensitive enough to detect and isolate a planet's thermal emission. These measurements are much easier for compact, nearby M-dwarf host systems than for planets around hotter, more luminous stars <Cite ids="parmentier2017exoplanet,charnay2022survey" />.
+
+As a result, our understanding of tidal interactions for G- and F-type hot-Jupiter systems relies almost entirely on indirect signatures instead: transit-timing variations for orbital decay, and stellar spin statistics for spin-up. Of the catalogued rocky exoplanets within circumstellar habitable zones, only a small fraction, mostly concentrated around M dwarfs, are predicted to sustain the tidally driven geological activity required for long-term climate stability <Cite id="mcintyre2022vizier" />. This further highlights how poorly tidal dynamics has been tested for hotter host stars.
+
+## Equilibrium-tide theory
+
+<Cite id="hut1981tidal" t /> provides the foundational equilibrium-tide theory and models that most of the literature discussed here relies on. The tidal force can be averaged over an orbit to give a single governing equation describing the (purely dissipative) evolution of the system's orbital and rotational parameters, by assuming a constant tidal lag between the tidal bulge and the inter-body axis. Dissipation conserves total angular momentum while reducing system energy, eventually reaching an equilibrium state characterised by orbital circularity, coplanarity, and corotation (synchronous rotation). Hut demonstrated that spin rate and orbital inclination for close binary systems damp relatively quickly compared with eccentricity. This separation of timescales is central to the [chapter on resonances](../05-beyond-synchronous/), as it allows planets to reach near-synchronous rotation while maintaining orbital eccentricity.
+
+<Cite id="gladman1996synchronous" t /> built on this foundation, extending to a satellite-spin framework built around the Cassini states, and deriving a Love-number-based expression for the tidal torque that remains standard for estimating locking timescales. The characteristic timescale for a planet to reach synchronous rotation can be written as
+
+$$
+\tau_{\rm lock} \sim \frac{Q_p}{k_{2,p}}\;\frac{M_p\,a^{6}}{G\,M_\star^{2}\,R_p^{3}}\;\omega_0 \tag{1}
+$$
+
+where $Q_p$ is the planet's tidal quality factor, $k_{2,p}$ its Love number, $a$ the orbital semi-major axis, $M_\star$ and $M_p$ the stellar and planetary masses, $R_p$ the planetary radius, and $\omega_0$ the planet's initial spin rate <Cite id="gladman1996synchronous" />. This form, or close variants of it, is applied across stellar host types by <Cite id="barnes2017tidal" t />, and rests on the same equilibrium-tide torque balance derived by <Cite id="hut1981tidal" t />, whose derivation <Cite id="penev2024main" t /> presented in accessible modern form.
+
+<Callout type="why" title="The a^6 scaling">
+The steep $a^6$ dependence is the primary scaling factor: it is why short-period planets dominate the observationally confirmed and theoretically modelled sample, and why locking and spin-up signatures weaken sharply for wider orbits or more massive hosts <Cite id="damiani2015evolution" />.
+</Callout>
+
+<Cite id="barnes2017tidal" t /> applied this framework across the exoplanet population, demonstrating that tidal locking is plausible for most potentially habitable planets around G, K and M dwarf hosts alike, including some habitable-zone planets around solar-mass stars, not only the M dwarfs that dominate the literature.
+
+Another critical consideration is how $Q$ itself behaves. Rather than acting as a fixed constant, a common simplification in earlier models, <Cite id="damiani2015evolution" t /> stress that $Q$ is frequency-dependent and governed by distinct equilibrium- and dynamical-tide regimes, a distinction particularly relevant to the [chapter on G/F hosts](../04-why-gf-understudied/).
+
+## The challenge of direct confirmation
+
+Despite theoretical predictions, direct observational confirmation has proven difficult. <Cite id="lyu2024super" t /> note explicitly that, prior to their work, no rocky exoplanet had been observationally confirmed as tidally locked, despite the widespread assumption of the state from orbital parameters and geometry alone. Using Spitzer thermal phase-curve photometry combined with an atmosphereless thermal-inertia model, they confirmed synchronous rotation for LHS 3844b.
+
+This method, established by <Cite id="parmentier2017exoplanet" t /> and reviewed extensively by <Cite id="charnay2022survey" t />, isolates the planet's thermal emission as a function of orbital phase. It favours short-period, nearby, and typically M-dwarf-hosted planets, for which the relevant signal is largest relative to the host star's brightness. Extending confirmation to bright G/F-type stars remains substantially more difficult.

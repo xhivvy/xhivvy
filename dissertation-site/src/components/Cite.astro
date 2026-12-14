@@ -1,0 +1,12 @@
+---
+// <Cite id="yee2020orbit" />          -> (Yee et al. 2020)
+// <Cite ids="a,b" />                  -> (A 2020; B 2021)
+// <Cite id="yee2020orbit" t />        -> Yee et al. (2020)
+import { refMap, venueLine } from '../lib/refs.js';
+const { id, ids, t = false } = Astro.props;
+const keys = String(ids ?? id).split(',').map(s => s.trim());
+const items = keys.map(k => { const r = refMap[k]; if (!r) throw new Error(`Unknown citation key "${k}" - add it to src/content/bib/references.bib`); return r; });
+const base = import.meta.env.BASE_URL;
+const authorsLine = (r) => r.authors.length > 6 ? r.authors.slice(0, 6).join(', ') + ', et al.' : r.authors.join(', ');
+---
+{!t && '('}{items.map((r, i) => (<Fragment>{i > 0 && '; '}<a class="cite" href={`${base}references/#${r.id}`}>{t ? `${r.short} (${r.year})` : `${r.short} ${r.year}`}<span class="tip" role="tooltip"><b>{r.title}</b><span>{authorsLine(r)} ({r.year})</span><em>{venueLine(r)}</em><small>Click to open in References</small></span></a></Fragment>))}{!t && ')'}

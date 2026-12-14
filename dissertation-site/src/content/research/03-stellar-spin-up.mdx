@@ -1,0 +1,33 @@
+---
+title: "Indirect Evidence: Stellar Spin-Up"
+order: 3
+status: complete
+summary: Hot-Jupiter hosts rotate faster than controls, but the effect depends on convective-envelope depth - weak for F stars, stronger for G and K/M.
+tags: [spin-up, convective-envelope, population]
+---
+
+## Stellar rotational spin-up
+
+A separate, independent signature of tidal interaction comes from the host star itself. The angular-momentum-conserving dissipation framework introduced in the [first chapter](../01-tidal-evolution/) <Cite ids="hut1981tidal,gladman1996synchronous" /> implies that tidal torques transferring angular momentum from a hot Jupiter to its star will cause the star to rotate faster than similar field stars. As this alters the star's rotation independently of its age, gyrochronology cannot be reliably applied to these hosts <Cite id="tejada2021further" />.
+
+<Cite id="tejada2021further" t /> confirmed that Sun-like (FGK) hot-Jupiter hosts rotate faster than control stars, highlighting the $\tau$ Boötis system as appearing rotationally synchronised with its host. <Cite id="lopes2026tidal" t /> expanded on this analysis across spectral types using TESS rotation periods, $v\sin i$ distributions, and statistical comparison (kernel density estimation and Kolmogorov–Smirnov testing) against the NASA Exoplanet Archive and SIMBAD classifications.
+
+| Spectral type | Convective envelope | Observed spin-up | Interpretation |
+|---|---|---|---|
+| F | Shallow | Little to none | Weak tidal coupling; wind torque dominates <Cite id="damiani2015evolution" /> |
+| G | Moderate | Present | Moderate tidal coupling |
+| K/M | Deep | Significant | Strong tidal angular-momentum transfer |
+
+*Spectral-type dependence of tidal spin-up in hot-Jupiter hosts, after <Cite id="lopes2026tidal" t /> and <Cite id="damiani2015evolution" t />.*
+
+## Why the spectral type matters
+
+<Cite id="damiani2015evolution" t /> provide the theoretical basis for this asymmetry. F-type stars have shallow convective envelopes and therefore weaker tidal coupling, while K and M stars have deeper envelopes and are more susceptible to tidal angular-momentum transfer. This prediction aligns with the empirical findings of <Cite id="lopes2026tidal" t />.
+
+Furthermore, a "quasi-stationary" equilibrium state, where magnetic wind braking overpowers tidal torque, disproportionately affects F-type hosts with close-in planets, delaying their eventual orbital decay. Consequently, G/F-type hosts are structurally expected to exhibit weaker, more ambiguous tidal signatures than M dwarfs.
+
+<Callout type="gotcha" title="A population-level caveat">
+<Cite id="winn2025orbital" t /> add a crucial caveat grounded in <Cite id="hut1981tidal" t />'s angular-momentum constraints: a hot Jupiter rarely contains enough orbital angular momentum to fully synchronise a Sun-like star, particularly against the constant braking of magnetised stellar winds.
+</Callout>
+
+Nevertheless, the overarching population trend of these hosts rotating faster and appearing systematically younger indicates that tidal interactions are occurring, even when a single system's decay rate remains difficult to measure.

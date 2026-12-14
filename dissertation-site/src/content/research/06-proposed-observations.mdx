@@ -1,0 +1,30 @@
+---
+title: Proposed Observations
+order: 6
+status: complete
+summary: Method, target selection (WASP-12b, TrES-5b, WASP-45b) and the contingency plan for the five-night Calar Alto window.
+tags: [observations, wasp-12b, tres-5b, wasp-45b, planning]
+---
+
+## Observational method
+
+This project proposes acquiring new ground-based transit-timing photometry of a G- or F-type hot-Jupiter host currently flagged as a decay candidate. A full transit is observed in differential photometry against nearby comparison stars, producing a light curve from which a single mid-transit time, with its associated uncertainty, is extracted by fitting a standard transit model. This new data point is then added to the target's existing published timing baseline.
+
+Following the methodology set independently by <Cite ids="yee2020orbit,biswas2026revisiting,bacsturk2025orbit,sodickson2025search" />, the updated dataset will be fit to the same three-model comparison: a quadratic decay model (Eq. 2), a linear constant-period model, and an apsidal-precession model. As cautioned by <Cite ids="yee2020orbit,winn2025orbital" />, orbital decay is not assumed by default: the three fits are compared equally, and the result is determined by which model the baseline actually favours. Where possible, the result is also compared against the population-level spin-up pattern expected for the host's spectral type.
+
+## Target selection and timing constraints
+
+WASP-12b is the primary target because of its undisputed decay status, offering the highest scientific yield. Its transit depth and host brightness are well within reach of the available instrumentation. However, its short $\sim 1.09$ d period presents a logistical challenge over a five-night window: the transit drifts later by roughly 2.2 hours each night, so a well-timed event on night one may shift into daylight or unobservable hours by later nights. Relying on WASP-12b alone therefore risks zero usable transits.
+
+Since exact observation dates are not yet fixed (the UCD fieldwork period is 8–21 March), two backup targets were identified from the same candidate pool <Cite id="sodickson2025search" />, selected because their visibility and periods complement WASP-12b's:
+
+- **TrES-5b** (G-dwarf host, $P = 1.482$ d) is circumpolar and remains above the horizon throughout the night around mid-March, peaking in altitude before dawn. A successful transit would add a faint G-type host to the sparse decay baseline.
+- **WASP-45b** (K2V host, $P = 3.126$ d) transits near midnight in mid-March, though at a lower maximum altitude that demands a clear southern horizon and increases photometric noise. Its longer period means its transit timing drifts far more slowly night-to-night than WASP-12b's.
+
+Once exact dates are available, all three targets will be checked against ExoClock and the TESS Transit Finder to confirm which transits fall within the observation window, and nights allocated accordingly.
+
+## Contingency plan
+
+1. **Multiple targets across multiple nights.** Each of the five nights is treated as an independent opportunity to observe whichever target has a suitable transit window, rather than locking into a single target.
+2. **Partial transit coverage.** If weather or scheduling clip a transit (for example, missing ingress or egress), the partial light curve is retained. It has a larger uncertainty but can still provide a valid mid-transit time.
+3. **No usable photometry obtained.** The project pivots to a feasibility study: the three-model fitting methodology is validated on existing data for the targets, and the precision required for a future observation is calculated explicitly.

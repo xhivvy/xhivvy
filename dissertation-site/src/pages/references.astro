@@ -1,7 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
-import Coming from '../components/Coming.astro';
+import { refs, allRefTags, venueLine } from '../lib/refs.js';
+const base = import.meta.env.BASE_URL;
 ---
-<Base title="References" section="refs" eyebrow="Library" lede="Searchable bibliography with one-click BibTeX copy.">
-  <Coming stage="2" items={["All entries from references.bib","Search and filter","Copy BibTeX per entry or for all"]} />
+<Base title="References" section="refs" eyebrow="Library" lede={`${refs.length} entries from references.bib. Search, filter by tag, and copy BibTeX with one click.`}>
+  <section class="s">
+    <div class="filters">
+      <input type="search" id="rq" placeholder="Search authors, titles, journals, years…" aria-label="Search references" />
+      <select id="sort" aria-label="Sort"><option value="author">Sort: author</option><option value="year-desc">Sort: newest first</option><option value="year-asc">Sort: oldest first</option></select>
+      <button type="button" class="theme-btn" id="copyall">Copy all BibTeX</button>
+    </div>
+    <div class="tagbar" id="rtags">{allRefTags.map(t => <button type="button" class="tagbtn" data-tag={t}>{t}</button>)}</div>
+    <p class="byline" id="count" style="margin-top:10px"></p>
+    <div id="reflist" class="reflist">
+      {refs.map(r => (
+        <article class="ref" id={r.id} data-year={r.year} data-author={r.short.toLowerCase()} data-tags={r.tags.join(' ')} data-text={`${r.authors.join(' ')} ${r.title} ${r.venue} ${r.year} ${r.tags.join(' ')}`.toLowerCase()}>
+          <h3>{r.title}</h3>
+          <p class="meta">{r.authors.length > 6 ? r.authors.slice(0, 6).join(', ') + ', et al.' : r.authors.join(', ')} · <b>{r.year}</b></p>
+          <p class="meta"><em>{venueLine(r)}</em></p>
+          <div class="chips">{r.tags.map(t => <span class="chip">{t}</span>)}</div>
+          {r.citedIn.length > 0 && <p class="meta">Cited in: {r.citedIn.map((c, i) => <Fragment>{i > 0 && ', '}<a href={`${base}research/${c.slug}/`}>{c.title}</a></Fragment>)}</p>}
+          <div class="actions">
+            <button type="button" class="theme-btn copybib" data-key={r.id}>Copy BibTeX</button>
+            <a href={r.ads} target="_blank" rel="noopener">ADS</a>
+            <a href={r.scholar} target="_blank" rel="noopener">Scholar</a>
+            {r.arxivUrl && <a href={r.arxivUrl} target="_blank" rel="noopener">arXiv</a>}
+          </div>
+          <details><summary>Show BibTeX</summary><pre class="bibtex">{r.bibtex}</pre></details>
+        </article>
+      ))}
+    </div>
+  </section>
+  <script>
+    const list = document.getElementById('reflist'), items = [...list.children], q = document.getElementById('rq'), cnt = document.getElementById('count');
+    const active = new Set();
+    const copy = async (text, btn) => {
+      const orig = btn.textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied ✓'; } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); btn.textContent = 'Copied ✓'; }
+      setTimeout(() => (btn.textContent = orig), 1500);
+    };
+    const run = () => {
+      const s = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+      items.forEach(a => { const ok = s.every(w => a.dataset.text.includes(w)) && [...active].every(t => a.dataset.tags.split(' ').includes(t)); a.hidden = !ok; if (ok) n++; });
+      cnt.textContent = `${n} of ${items.length} shown`;
+    };
+    q.addEventListener('input', run);
+    document.querySelectorAll('#rtags .tagbtn').forEach(b => b.addEventListener('click', () => { const t = b.dataset.tag; active.has(t) ? active.delete(t) : active.add(t); b.classList.toggle('on'); run(); }));
+    document.getElementById('sort').addEventListener('change', e => {
+      const v = e.target.value;
+      items.sort((a, b) => v === 'author' ? a.dataset.author.localeCompare(b.dataset.author) || a.dataset.year - b.dataset.year : v === 'year-desc' ? b.dataset.year - a.dataset.year : a.dataset.year - b.dataset.year).forEach(i => list.append(i));
+    });
+    document.querySelectorAll('.copybib').forEach(b => b.addEventListener('click', () => copy(document.querySelector(`#${b.dataset.key} .bibtex`).textContent, b)));
+    document.getElementById('copyall').addEventListener('click', e => copy(items.map(a => a.querySelector('.bibtex').textContent).join('\n\n'), e.currentTarget));
+    run();
+    if (location.hash) { const t = document.querySelector(location.hash); if (t) { t.classList.add('flash'); t.scrollIntoView({ block: 'center' }); } }
+  </script>
 </Base>

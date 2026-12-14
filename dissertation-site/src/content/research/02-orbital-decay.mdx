@@ -1,0 +1,46 @@
+---
+title: "Indirect Evidence: Orbital Decay"
+order: 2
+status: complete
+summary: Quadratic ephemeris and O-C diagrams; WASP-12b, the WASP-4b dispute, Kepler-1658b and the Sodickson & Grunblatt candidate list.
+tags: [orbital-decay, o-c, wasp-12b, wasp-4b, kepler-1658b]
+---
+
+## Orbital decay from transit timing
+
+As tidal dissipation causes a planet's orbit to decay, successive transit mid-times $T_c$ deviate from a constant period. Standard models fit mid-transit times as a function of the epoch number $E$ as
+
+$$
+T_c(E) = T_0 + P\,E + \tfrac{1}{2}\,\dot P\,E^{2} \tag{2}
+$$
+
+where $T_0$ is a reference mid-transit time, $P$ is the orbital period, and $\dot P$ the period derivative. A non-zero, negative $\dot P$ is the signature of orbital decay on an observed-minus-calculated (O&minus;C) diagram, as opposed to the purely linear ($\dot P = 0$) term expected for a constant period. This quadratic form is universally tested against linear and apsidal-precession alternatives by every decay study discussed below <Cite ids="yee2020orbit,biswas2026revisiting,bacsturk2025orbit,winn2025orbital,sodickson2025search" />.
+
+### Status of the best-documented cases
+
+| System | Host type | Reported status | Source |
+|---|---|---|---|
+| WASP-12b | F/G (subgiant) | Decay confirmed, $\dot P \approx -31.97$ ms/yr; apsidal precession ruled out | <Cite id="yee2020orbit" t /> (original); <Cite id="biswas2026revisiting" t /> (revisit) |
+| WASP-4b | G dwarf | Disputed: quadratic (decay) model preferred, $Q_\star' \sim 80{,}000$, cause inconclusive *vs.* light-travel-time artefact from an unseen companion | <Cite id="bacsturk2025orbit" t /> *vs.* <Cite id="winn2025orbital" t /> |
+| Kepler-1658b | F-type primary (reclassified) | Not decaying; an eclipsing K/M binary bound to an F-type primary, period change explained by a light-travel-time effect | <Cite id="winn2025orbital" t /> |
+| CoRoT-8, TrES-5, WASP-19, -45, -99, XO-3 | Mixed MS/PMS | Flagged as promising decay candidates in a homogeneous 54-planet TESS reanalysis | <Cite id="sodickson2025search" t /> |
+
+<Callout type="gotcha" title="Verify before quoting">
+The WASP-12b value of $-31.97$ ms/yr is carried over from the literature-review table. Confirm it against the cited papers' stated uncertainties before it appears in the final dissertation.
+</Callout>
+
+## WASP-12b
+
+<Cite id="yee2020orbit" t /> established the methodological framework for WASP-12b, explicitly noting that apsidal precession (arising naturally from general relativity and quadrupole fields) and light-travel-time effects from an unseen companion must first be systematically ruled out before confirming genuine decay. <Cite id="biswas2026revisiting" t /> revisited the system and expanded the dataset by combining ground-based photometry with TESS, ETD and ExoClock data, confirming WASP-12b's orbital decay and explicitly excluding apsidal precession as an alternative. WASP-12b is also part of a hierarchical triple system with two bound M-dwarf companions.
+
+Broadening the approach, <Cite id="sodickson2025search" t /> homogeneously reanalysed TESS transit times for 54 main-sequence and post-main-sequence systems, introducing a modified stellar tidal quality factor to parametrise dissipation. They identified eight promising decay candidates, challenging the standard assumption that close-in hot Jupiters are destabilised before their host star leaves the main sequence.
+
+## The WASP-4b dispute and Kepler-1658b
+
+Most crucially for this analysis, <Cite id="bacsturk2025orbit" t /> and <Cite id="winn2025orbital" t /> reached conflicting conclusions for the same system. By analysing 173 light curves, <Cite id="bacsturk2025orbit" t /> found that a quadratic decay model fit WASP-4b's transit times significantly better than linear or apsidal-precession models did, and attributed $Q_\star' \sim 80{,}000$ to internal-gravity-wave dissipation in a slightly evolved host, though noting that no statistically significant periodic signal was found and the underlying cause remained inconclusive.
+
+Conversely, <Cite id="winn2025orbital" t />, using radial-velocity and transit-timing data, attributed WASP-4b's apparent period change to light-travel-time (Rømer) effects from an unseen outer companion, and showed that Kepler-1658b is not a single-star system but an eclipsing K/M binary bound to a third, F-type star, with its own apparent decay similarly explained by this effect. Their conclusions leave WASP-12b as the only remaining, truly decaying candidate.
+
+<Callout type="note" title="Figures">
+The literature review includes O&minus;C figures from Yee et al. (2020) and Biswas et al. (2025/26). They are not embedded here yet; add them to `public/files/` and reference them in this chapter (see the Files tab, Stage 6).
+</Callout>

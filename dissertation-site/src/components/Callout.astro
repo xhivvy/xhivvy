@@ -1,0 +1,5 @@
+---
+const { type = 'note', title } = Astro.props;
+const label = { note: 'Note', gotcha: 'Careful', why: 'Why it matters', todo: 'To do' }[type] ?? 'Note';
+---
+<aside class={`callout ${type}`}><span class="k">{title ?? label}</span><div><slot /></div></aside>
