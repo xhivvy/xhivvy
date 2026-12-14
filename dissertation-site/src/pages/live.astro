@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Coming from '../components/Coming.astro';
+---
+<Base title="Live Observatory & Sky Tracker" section="live" eyebrow="Tonight" lede="UTC, local time, JD and LST, with live weather and target visibility for Calar Alto.">
+  <Coming stage="5" items={["Real-time clocks (UTC, local, JD, LST)","Open-Meteo weather and cloud cover","Altitude-over-time plot for the three targets","Calar Alto webcam links"]} />
+</Base>

@@ -1,0 +1,75 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/jetbrains-mono';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+const { title, section = 'home', eyebrow, lede } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { id: 'home', label: 'Overview', href: '', c: 'var(--c-home)' },
+  { id: 'research', label: 'Research & Literature', href: 'research/', c: 'var(--c-research)' },
+  { id: 'refs', label: 'References', href: 'references/', c: 'var(--c-refs)' },
+  { id: 'obs', label: 'Calar Alto Observations', href: 'observations/', c: 'var(--c-obs)' },
+  { id: 'python', label: 'Python & Methodology', href: 'python/', c: 'var(--c-python)' },
+  { id: 'live', label: 'Live Observatory', href: 'live/', c: 'var(--c-live)' },
+  { id: 'files', label: 'Files & Data', href: 'files/', c: 'var(--c-files)' },
+];
+const secVar = { home: '--c-home', research: '--c-research', refs: '--c-refs', obs: '--c-obs', python: '--c-python', live: '--c-live', files: '--c-files' }[section];
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · Adão dissertation</title>
+  <meta name="description" content="Indirect evidence for tidal interaction in G- and F-type hot-Jupiter hosts: orbital decay, stellar spin-up, and new transit-timing photometry from Calar Alto." />
+  <meta name="theme-color" content="#060a19" />
+  <script is:inline>
+    // Dark is the default; a saved choice wins. Runs before paint to avoid a flash.
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body style={`--sec: var(${secVar})`}>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+    <a class="brand" href={base}><b>Tidal interaction in hot-Jupiter hosts</b><small>J. C. C. Adão · UCD Physics</small></a>
+    <nav class="nav">
+      {nav.map(n => <a href={base + n.href} style={`--c:${n.c}`} aria-current={n.id === section ? 'page' : undefined}><span class="dot"></span>{n.label}</a>)}
+    </nav>
+    <div class="side-foot">
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle light/dark theme"><span id="theme-ico">☾</span><span id="theme-txt">Dark</span></button>
+      <span>PHYC40890 Astronomy Field Trip<br/>Calar Alto Observatory, Spain</span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="mobilebar"><button type="button" id="menu-btn" aria-controls="sidebar" aria-expanded="false">☰ Menu</button><span>Adão · Dissertation</span></header>
+    <div class="wrap" id="content">
+      <header class="page-head">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1>{title}</h1>
+        {lede && <p class="lede">{lede}</p>}
+      </header>
+      <slot />
+    </div>
+    <footer class="site"><div class="wrap"><span>Joana C. C. Adão · UCD School of Physics</span><span>Built with Astro · static site</span></div></footer>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const apply = (t) => { root.dataset.theme = t; document.getElementById('theme-ico').textContent = t === 'dark' ? '☾' : '☀'; document.getElementById('theme-txt').textContent = t === 'dark' ? 'Dark' : 'Light'; };
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(next); try { localStorage.setItem('theme', next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+    });
+    const btn = document.getElementById('menu-btn');
+    const setNav = (o) => { document.body.classList.toggle('nav-open', o); btn.setAttribute('aria-expanded', String(o)); };
+    btn.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+    document.getElementById('scrim').addEventListener('click', () => setNav(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  </script>
+</body>
+</html>

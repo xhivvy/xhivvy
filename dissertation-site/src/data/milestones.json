@@ -1,0 +1,13 @@
+{
+  "fieldwork": { "start": "2027-03-08", "end": "2027-03-21", "label": "UCD fieldwork period (exact 5 nights TBC)" },
+  "items": [
+    { "title": "Literature review", "status": "done", "detail": "Tidal evolution, orbital decay, spin-up, beyond 1:1 rotation." },
+    { "title": "Observing proposal & contingency plan", "status": "done", "detail": "Three targets, five nights, three-model O–C framework." },
+    { "title": "Website & analysis tooling", "status": "active", "detail": "This site, O–C simulator, transit planner." },
+    { "title": "Pipeline dry-run on archival data", "status": "next", "detail": "Validate the linear / quadratic / apsidal fits before the trip." },
+    { "title": "Calar Alto fieldwork", "status": "planned", "detail": "8–21 March 2027 window; nights allocated once dates are fixed." },
+    { "title": "Photometry reduction & mid-transit times", "status": "planned", "detail": "Differential photometry, transit-model fit." },
+    { "title": "Three-model O–C comparison", "status": "planned", "detail": "Decay vs. linear vs. apsidal precession." },
+    { "title": "Spin-up cross-check & write-up", "status": "planned", "detail": "Compare against population trends for the host's spectral type." }
+  ]
+}

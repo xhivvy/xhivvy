@@ -1,0 +1,8 @@
+---
+const { stage, items = [] } = Astro.props;
+---
+<section class="s"><div class="card" style="--c: var(--sec)">
+  <span class="k">Planned · Stage {stage}</span>
+  <h3>This tab is scaffolded and will be built next</h3>
+  <ul style="color: var(--muted); margin: 8px 0 0; padding-left: 1.2em;">{items.map(i => <li>{i}</li>)}</ul>
+</div></section>

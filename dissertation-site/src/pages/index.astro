@@ -1,0 +1,77 @@
+---
+import bib from '../content/bib/references.bib?raw';
+import Base from '../layouts/Base.astro';
+import MathEq from '../components/Math.astro';
+import targets from '../data/targets.json';
+import ms from '../data/milestones.json';
+import py from '../data/pythonStats.json';
+
+const nRefs = (bib.match(/^@\w+\{/gm) || []).length;
+const done = ms.items.filter(i => i.status === 'done').length;
+const pct = Math.round((done / ms.items.length) * 100);
+const label = { done: 'Done', active: 'In progress', next: 'Up next', planned: 'Planned' };
+---
+<Base title="Indirect Evidence for Tidal Interaction in G- and F-Type Hot-Jupiter Hosts" section="home"
+      eyebrow="Dissertation · UCD Physics"
+      lede="Orbital decay, stellar spin-up, and the case for new transit-timing photometry from Calar Alto Observatory.">
+  <p class="byline" style="margin-top:-10px">Joana C. C. Adão · UCD School of Physics · PHYC40890 Astronomy Field Trip</p>
+
+  <section class="s" id="abstract"><header><span class="eyebrow">Abstract</span></header>
+    <p>Tidal locking is the expected end-state of most short-period exoplanets, yet it has been directly confirmed for only one rocky planet (LHS 3844b), around a cool M dwarf. For hotter, more massive G- and F-type hosts, tidal evolution is slower and we rely on two <em>indirect</em> lines of evidence: <b>transit timing</b>, which can reveal orbital decay consistent with tidal dissipation, and <b>host-star rotation</b>, which can reveal spin-up from angular momentum transferred out of the planet's orbit.</p>
+    <p>Both are ambiguous for G/F hosts. Even WASP-12b needed apsidal precession and light-travel-time artefacts ruled out before its decay was accepted, and the WASP-4b claim is disputed. This project proposes new ground-based transit-timing photometry of a G/F hot-Jupiter host, tested equally against linear, quadratic-decay and apsidal-precession models, and compared with population-level spin-up trends.</p>
+  </section>
+
+  <section class="s" id="questions"><header><span class="eyebrow">Core science questions</span></header>
+    <div class="question"><b>Primary</b>Can new ground-based transit-timing photometry of a G- or F-type hot-Jupiter host strengthen the indirect orbital-decay evidence used to infer ongoing tidal interaction, when tested equally against linear and apsidal-precession models?</div>
+    <div class="question"><b>Secondary</b>Is the target's orbital timing behaviour consistent with the population-level stellar spin-up pattern for its spectral type?</div>
+    <div class="grid c2" style="margin-top:20px">
+      <div class="card" style="--c: var(--c-research)"><span class="k">Locking timescale</span>
+        <MathEq display tex={String.raw`\tau_{\rm lock}\sim\frac{Q_p}{k_{2,p}}\,\frac{M_p\,a^{6}}{G\,M_\star^{2}\,R_p^{3}}\,\omega_0`} /></div>
+      <div class="card" style="--c: var(--c-research)"><span class="k">Quadratic ephemeris</span>
+        <MathEq display tex={String.raw`T_c(E)=T_0+PE+\tfrac12\,\dot P\,E^{2}`} /></div>
+    </div>
+  </section>
+
+  <section class="s" id="cards"><header><span class="eyebrow">At a glance</span></header>
+    <div class="grid c3">
+      <div class="card" style="--c: var(--c-obs)"><span class="k">Window</span><h3>5-night CAHA run</h3><p>Calar Alto, 8–21 March 2027 fieldwork period. Exact nights TBC; each night goes to whichever target transits.</p>
+        <p class="countdown" style="margin-top:10px" id="countdown" data-start={ms.fieldwork.start} data-end={ms.fieldwork.end}></p></div>
+      <div class="card" style="--c: var(--c-home)"><span class="k">Targets</span><h3>3 targets</h3><p>WASP-12b (primary), TrES-5b and WASP-45b (backups), chosen so their transit windows complement each other.</p></div>
+      <div class="card" style="--c: var(--c-python)"><span class="k">Framework</span><h3>3-model O–C</h3><p>Linear, quadratic decay and apsidal precession compared on equal footing. Decay is not assumed.</p></div>
+    </div>
+    <div class="grid c4" style="margin-top:14px">
+      <div class="card stat"><div class="n">0 / 5</div><div class="l">nights observed</div></div>
+      <div class="card stat"><div class="n">{targets.length}</div><div class="l">targets planned</div></div>
+      <div class="card stat"><div class="n">{nRefs}</div><div class="l">references in the library</div></div>
+      <div class="card stat"><div class="n">{py.packages || '–'}</div><div class="l">Python packages (Stage 4)</div></div>
+    </div>
+  </section>
+
+  <section class="s" id="targets"><header><span class="eyebrow">Targets</span></header>
+    <div class="grid c3">
+      {targets.map(t => (
+        <div class="card" style="--c: var(--c-obs)"><span class="chip">{t.role}</span>
+          <h3 style="margin-top:10px">{t.name}</h3>
+          <p><b>{t.host}</b> host · P = {t.periodDays} d{t.pdotMsPerYr ? <> · <MathEq tex={String.raw`\dot P\approx ${t.pdotMsPerYr}\ \mathrm{ms\,yr^{-1}}`} /></> : null}</p>
+          <p style="margin-top:6px">{t.note}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="s" id="progress"><header><span class="eyebrow">Progress</span><h2>Milestones</h2></header>
+    <div class="byline">{done} of {ms.items.length} complete</div>
+    <div class="progress" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100"><i style={`width:${pct}%`}></i></div>
+    <ol class="timeline">
+      {ms.items.map(i => <li class={i.status}><span class="t">{i.title}</span><span class="st">{label[i.status]}</span><div class="d">{i.detail}</div></li>)}
+    </ol>
+  </section>
+
+  <script>
+    const el = document.getElementById('countdown');
+    if (el) {
+      const s = new Date(el.dataset.start + 'T00:00:00Z'), e = new Date(el.dataset.end + 'T23:59:59Z'), now = new Date();
+      const d = Math.ceil((s.getTime() - now.getTime()) / 864e5);
+      el.innerHTML = now > e ? 'Fieldwork window has ended.' : now >= s ? '<b>Fieldwork window is open</b>' : `<b>${d}</b> days until the window opens`;
+    }
+  </script>
+</Base>

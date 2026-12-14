@@ -1,0 +1,258 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[skip=5pt,indent=5pt]{parskip}
+\usepackage[en-GB]{datetime2}
+
+\usepackage{graphicx}
+\usepackage{array, booktabs}
+\usepackage{amsmath, amssymb, cancel, siunitx, mathtools, physics2, upgreek}
+\usepackage{float, subcaption, dblfloatfix}
+\usepackage[font=small, labelfont={bf,sc}]{caption}
+\usepackage{setspace, enumitem}
+\usepackage{hyperref, cleveref, url}
+\usepackage{cite, bookmark}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[export]{adjustbox}
+\usepackage{listings, pdfpages}
+\usepackage{microtype}
+\usepackage[compact]{titlesec}
+\usepackage{abstract}
+\usepackage[T1]{fontenc}
+\usepackage{natbib}
+\bibpunct{(}{)}{;}{a}{}{,}
+
+\DeclareCaptionLabelFormat{mysubcap}{\textbf{\textsc{#2}}}
+\captionsetup{subrefformat=mysubcap}
+
+% === Hyperlinks === %
+
+\definecolor{blurple}{HTML}{3c48cc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=blurple,
+}
+
+\urlstyle{same}
+
+% === Miscellaneous Setups === %
+
+\AtBeginEnvironment{thebibliography}{\footnotesize}
+\graphicspath{ {./images/} }
+
+\renewcommand{\arraystretch}{1.4}
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+\hbadness = 99999
+
+% === Title === %
+
+\title{%
+        \vspace{-1.5em}Indirect Evidence for Tidal Interaction in G- and F-Type Hot-Jupiter Hosts: Orbital Decay, Stellar Spin-Up, and the Case for New Transit-Timing Photometry\\
+\large Literature Review
+}
+
+\author{Joana C.C. Ad\~ao \\ \small UCD School of Physics -- PHYC40890 Astronomy Field Trip}
+\date{\today}
+
+% === Body === %
+
+\begin{document}
+\maketitle
+
+% === Abstract === %
+
+\begin{abstract}
+    
+Tidal locking is the expected end-state for most short-period exoplanets, yet it has only been directly, observationally confirmed for a single rocky planet to date, and that confirmation, along with nearly all of the surrounding theoretically and observational literature, concerns a planet orbiting a cool M-dwarf host \citep{lyu2024super,barnes2017tidal}. For hotter, more massive G- and F-type stars, where tidal evolution occurs on a much slower timescale \citep{hut1981tidal,gladman1996synchronous}, researchers instead rely on two indirect lines of evidence: transit timing, which can reveal ongoing orbital decay consistent with tidal dissipation, and host-star rotation, which can reveal spin-up consistent with angular momentum transferred from the planet's orbit. Both lines of evidence are under-tested and highly ambiguous for G/F-type hosts than for the M-dwarf regime. Even the best studied case, WASP-12b, required eliminating apsidal-precession and light-travel-time artefacts before its decay was accepted \citep{yee2020orbit,biswas2026revisiting}, and a comparable claim for WASP-4b remains actively disputed between a recent decay detection \citep{bacsturk2025orbit} and an independent reanalysis attributing the same signal to an unseen companion \citep{winn2025orbital}. Independently, population-level studies of stellar rotation show that hot-Jupiter hosts spin up, but with an efficiency that depends strongly on spectral type, falling off sharply for F-type stars with their shallow convective envelopes \citep{tejada2021further,lopes2026tidal,damiani2015evolution}. Given that direct confirmation of tidal locking remains rare and concentrated in M-dwarf systems, this review asks whether new, independently obtained transit-timing photometry of a G- or F-type hot-Jupiter host can strengthen the indirect orbital-decay evidence typically used to infer ongoing tidal interaction in these understudied systems, and whether such evidence, once corrected for alternative explanations, is consistent with the broader population-level spin-up patterns reported for the same spectral class.
+
+\end{abstract}
+
+% === Main Document === %
+
+\section{Introduction} \label{sec:1}
+
+When a planet orbits close enough to its host star, it experiences a torque that gradually synchronises its rotation with its orbital period, a process known as tidal locking. This synchronisation anchors a permanent substellar point, which fundamentally shapes the atmospheric circulation and, in some cases, strongly influences a planet's surface habitability conditions \citep{taniguchi2026atmospheric,bisesi2026assessing}. Although theory has firmly established the physical plausibility of this end-state \citep{hut1981tidal,gladman1996synchronous,barnes2017tidal}, reliably confirming it through observational means for any individual planet remains difficult.
+
+To date, the rocky super-Earth LHS 3844b is the only exoplanet whose rotation has been confirmed through observation rather than inferred from orbital parameters alone \citep{lyu2024super}. This shortage stems from observational limits: direct confirmation requires high-precision phase-curve photometry sensitive enough to detect and isolate a planet's thermal emission. These measurements are much easier for compact, nearby M-dwarf host systems than for planets around hotter, more luminous stars \citep{parmentier2017exoplanet,charnay2022survey}.
+
+As a result, our understanding of tidal interactions for G- and F-type hot-Jupiter systems relies almost entirely on indirect signatures instead: transit-timing variations for orbital decay, and stellar spin statistics for spin-up. Furthermore, of the catalogued rocky exoplanets within circumstellar habitable zones, only a small fraction, mostly concentrated around M dwarfs, are predicted to sustain the tidally-driven geological activity required for long-term climate stability \citep{mcintyre2022vizier}. This further highlights how poorly tidal dynamics has been tested for hotter host stars.
+
+% === %
+
+\section{Tidal Evolution and the Challenge of Direct Confirmation} \label{sec:2}
+
+\cite{hut1981tidal} provides the foundational equilibrium-tide theory and models that most of the literature discussed here relied on. The tidal force can be averaged over an orbit to give a single governing equation describing the (purely dissipative) evolution of the system's orbital and rotational parameters by assuming a constant tidal lag between the tidal bulge and the inter-body axis. Dissipation conserves the total angular momentum while reducing system energy, eventually reaching an equilibrium state characterised by orbital circulatiry, coplanarity, and corotation (synchronous rotation). Hut demonstrated that spin rate and orbital inclination for close binary systems damp relatively quickly relative to eccentricity. This separation of timescales is central to \autoref{sec:5}, as it allows planets to reach near-synchronous rotation while maintaining orbital eccentricity.
+
+\cite{gladman1996synchronous} built on this foundation, extending to a satellite-spin framework built around the Cassini states, deriving a Love-number-based expression for the tidal torque that remains standard for estimating locking timescales. The characteristic timescale for a planet to reach synchronous rotation can be written as
+
+\begin{equation} \label{eq:1}
+    \tau_{\text{lock}} \sim \frac{Q_p}{k_2,p} \; \frac{M_p a^6}{G M_{\star}^2 R_p^3} \; \omega_0,
+\end{equation}
+
+\noindent where $Q_p$ is the planet's tidal quality factor, $k_{2,p}$ its Love number, $a$ the orbital semi-major axis, $M_{\star}$ and $M_p$ the stellar and planetary masses, $R_p$ the planetary radius, and $\omega_0$ the planet's initial spin rate \citep{gladman1996synchronous}. This form, or close variants of it, are applied across stellar host types by \cite{barnes2017tidal}, and rests on the same underlying equilibrium-tide torque balance derived by \cite{hut1981tidal}, whose derivation \cite{penev2024main} presented in accessible modern form. The steep $a^6$ dependence is the primary scaling factor: it is why short-period planets dominate the observationally confirmed and theoretically modelled sample, and why locking and spin-up signatures weaken sharply for wider orbits or more massive hosts \citep{damiani2015evolution}. \cite{barnes2017tidal} applied this framework across the exoplanet population, demonstrating that tidal-locking is plausible for most potentially habitable planets around G, K, and M dwarf hosts alike, including some habitable-zone planets around solar-mass stars, not only the M dwarfs that dominate literature.
+
+Another critical consideration concerns how $Q$ itself behaves. Rather than acting as a fixed constant, a common simplification in earlier models, \cite{damiani2015evolution} stress that $Q$ is frequency-dependent and governed by distinct equilibrium- and dynamical-tide regimes, a distinction particularly relevant to \autoref{sec:4}.
+
+Despite theoretical predictions, direct observational confirmation has proven difficult. \cite{lyu2024super} note explicitly that, prior to their work, no rocky exoplanet had been observationally confirmed as tidally locked, despite the widespread assumption of the state from orbital parameters and geometry alone. Using Spitzer thermal phase-curve photometry combined with an atmosphereless thermal-inertia model, they confirmed synchronous rotation for LHS 3844b. This method, established by \cite{parmentier2017exoplanet} and reviewed extensively by \cite{charnay2022survey}, isolates the planet's thermal emission as a function of orbital phase. This method favours short-period, nearby, and typically M-dwarf-hosted planets, for which the relevant signal is largest relative to the host star's brightness. Extending confirmation to bright G/F-type stars remains substantially more difficult.
+
+% === %
+
+\section{Indirect Evidence for Ongoing Tidal Interaction} \label{sec:3}
+\subsection{Orbital decay from transit timing} \label{sec:3.1}
+
+As tidal dissipation causes a planet's orbit to decay, successive transit mid-times $T_c$ deviate from a constant period. Standard models fit mid-transit times as a function of the epoch number $E$ as
+
+\begin{equation} \label{eq:2}
+    T_c(E) = T_0 + PE + \tfrac{1}{2} \dot{P}E^2,
+\end{equation}
+
+\noindent where $T_0$ is a reference mid-transit time, $P$ is the orbital period, and $\dot{P}$ the period derivative. A non-zero, negative $\dot{P}$ is the signature of orbital decay on an observed-minus-calculated (O--C) diagram, as opposed to the purely linear ($\dot{P}=0$) term expected for a constant period. This quadratic form is universally tested against linear and apsidal-precession alternatives by every decay study discussed below \citep{yee2020orbit,biswas2026revisiting,bacsturk2025orbit,winn2025orbital,sodickson2025search}. \autoref{tab:1} outlines the observational status of the best-documented cases.
+
+\begin{table}[H]
+    \centering
+    \caption{Orbital decay status for hot-Jupiter systems discussed in the literature reviewed here. Decay rates and classifications are as reported by the cited source(s).}
+    \label{tab:1}
+    \small
+    \begin{tabular}{@{}p{2.1cm}p{2.3cm}p{3.7cm}p{5.1cm}@{}}
+        \toprule\toprule
+        System & Host Type & Reported Status & Source \\
+        \midrule
+        WASP-12b & F/G (subgiant) & Decay confirmed, $\dot{P}\approx \qty{-31.97}{ms/yr}$; apsidal precession ruled out & \citet{yee2020orbit} (original); \citet{biswas2026revisiting} (revisit) \\
+        WASP-4b & G-dwarf & Disputed: quadratic (decay) model preferred, $Q_{\star}' \sim 80{,}000$, cause inconclusive \emph{vs.} light-travel-time artefact from unseen companion & \citet{bacsturk2025orbit} \emph{vs.} \citet{winn2025orbital} \\
+        Kepler-1658b & F-type primary (reclassified) & Not decaying; system is an eclipsing K/M binary bound to an F-type primary, period change explained by light-travel-time effect & \citet{winn2025orbital} \\
+        CoRoT-8, TrES-5, WASP-19, -45, -99, XO-3 & Mixed MS/PMS & Flagged as promising decay candidates in a homogenous 54-planet TESS reanalysis & \citet{sodickson2025search} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\cite{yee2020orbit} established the methodological framework for WASP-12b, explicitly noting that apsidal precession (arising naturally from general relativity and quadrupole fields) and light-travel-time effects from an unseen companion must first be systematically ruled out before confirming genuine decay. \cite{biswas2026revisiting} revisited the system and expanded the dataset by combining ground-based photometry with TESS, ETD, and ExoClock data, confirming WASP-12b's orbital decay and explicitly excluding apsidal precession as an alternative. Additionally, WASP-12b is part of a hierarchical triple system with two bound M-dwarf companions. Broadening the approach, \cite{sodickson2025search} homogeneously reanalysed TESS transit times for 54 main-sequence and post-main-sequence systems, introducing a modified stellar tidal quality factor to parametrise dissipation. Through this, they identified eight promising decay candidates, challenging the standard assumption that close-in hot Jupiters are destabilised before their host star leaves the main sequence.
+
+Most crucially for this analysis, \cite{bacsturk2025orbit} and \cite{winn2025orbital} reached conflicting conclusions for the same system. By analysing 173 light curves, \cite{bacsturk2025orbit} found that a quadratic decay model fit WASP-4b's transit times significantly better than linear or apsidal-precession models did, and attributed a $Q_{\star}' \sim 80{,}000$ to internal-gravity-wave dissipation in a slightly evolved host, though noting that no statistically significant periodic signal was found and the underlying cause remained inconclusive. Conversely, \cite{winn2025orbital}, using radial-velocity and transit-timing data, instead attributed WASP-4b's apparent period change to light-travel-time (R{\o}mer) effects from an unseen outer companion, and similarly showed that Kepler-1658b is not a single-star system but rather an eclipsing K/M binary bound to a third, F-type star with its own apparent decay similarly explained by this effect. Their conclusions leave WASP-12b as the only remaining, truly decaying candidate.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.515\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{O-C_WASP12b_Yee(2020).png}
+        \caption{WASP-12b O--C transits and occultations}
+        \label{fig:1a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.475\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{O-C_WASP12b_Biswas(2025).png}
+        \caption{WASP-12b O--C linear, orbital decay, and precession models}
+        \label{fig:1b}
+    \end{subfigure}
+    \caption{WASP-12b's transit-timing record confirms orbital decay. (\subref{fig:1a}) O--C deviations for transits and occultations relative to a constant-period ephemeris, with orbital-decay and apsidal-precession models overlaid \citep{yee2020orbit}. (\subref{fig:1b}) An updated O--C diagram incorporating new transit times and the full archival baseline; the orbital-decay model provides the best fit \citep{biswas2026revisiting}.}
+    \label{fig:1}
+\end{figure}
+
+\subsection{Stellar rotational spin-up} \label{sec:3.2}
+
+A separate, independent signature of tidal interaction comes from the host star itself. The angular-momentum-conserving dissipation framework introduced in \autoref{sec:2} \citep{hut1981tidal,gladman1996synchronous} implies that tidal torques transferring angular momentum from a hot Jupiter to its star will cause the star to rotate faster than similar field stars, and as this alters the star's rotation independently of its age, it means that gyrochronology cannot be reliably applied to these hosts \citep{tejada2021further}. \cite{tejada2021further} confirmed that Sun-like (FGK) hot-Jupiter hosts rotate faster than control stars, highlighting the $\uptau$ Bo{\"o}tis system as appearing rotationally synchronised with its host. \cite{lopes2026tidal} expanded on this analysis across spectral types using TESS rotation periods, $v\sin i$ distributions, and statistical comparison (kernel density estimation and Kolmogorov-Smirnov testing) against the NASA Exoplanet Archive and SIMBAD classifications. \autoref{tab:2} summarises the central findings.
+
+\begin{table}[ht]
+    \centering
+    \caption{Spectral-type dependence of tidal spin-up in hot Jupiter hosts, and \citet{lopes2026tidal} and \citet{damiani2015evolution}.}
+    \label{tab:2}
+    \small
+    \begin{tabular}{@{}p{1.6cm}p{3.2cm}p{3.0cm}p{4.4cm}@{}}
+        \toprule\toprule
+        Spectral type & Convective envelope & Observed spin-up & Interpretation \\
+        \midrule
+        F & Shallow & Little to none & Weak tidal coupling; wind torque dominates \citep{damiani2015evolution} \\
+        G & Moderate & Present & Moderate tidal coupling \\
+        K/M & Deep & Significant & Strong tidal angular-momentum transfer \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\cite{damiani2015evolution} provide the theoretical basis for this asymmetry. F-type stars have shallow convective envelopes and therefore weaker tidal coupling, while K and M stars have deeper envelopes and are therefore more susceptible to tidal angular-momentum transfers. This theoretical prediction aligns with the empirical findings of \cite{lopes2026tidal} in \autoref{tab:2}. Furthermore, a ``quasi-stationary'' equilibrium state, where magnetic wind braking overpowers tidal torque, disproportionately affects F-type hosts with close-in planets, delaying their eventual orbital decay. Consequently, G/F-type hosts are therefore structurally expected to exhibit weaker, more ambiguous tidal signatures than M dwarfs. However, \cite{winn2025orbital} add a crucial population-level caveat grounded in \cite{hut1981tidal}'s angular-momentum constraints: a hot Jupiter rarely contains enough orbital angular momentum to fully synchronise a Sun-like star, particularly against the constant braking of magnetised stellar winds. Nevertheless, the overarching population trend of these hosts rotating faster and appearing systematically younger confirms that tidal interactions are occurring, even when a single system's decay rates remain difficult to measure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Tidal_Spin-Up.png}
+    \caption{Kernel density estimates for the hot Jupiters and field-star controls, separated by spectral type \citep{lopes2026tidal}}
+    \label{fig:2}
+\end{figure}
+
+% === %
+
+\section{Why G- and F-Type Hosts Remain Comparatively Unstudied} \label{sec:4}
+
+Sections \ref{sec:2} and \ref{sec:3} demonstrated every empirical evidence for tidal interactions is consistently weaker or more ambiguous for G/F-type hosts that for M dwarfs, despite theoretical models supporting tidal locking across all spectral types \citep{barnes2017tidal}. This follows directly from the physics discussed above: locking and decay timescales increase steeply with stellar mass and orbital separation (Eq. \ref{eq:1}), phase-curve measurements inherently favour compact, nearby M-dwarf systems \citep{lyu2024super,parmentier2017exoplanet}, and tidal coupling is weaker in hotter stars due to their shallower convective envelopes \citep{damiani2015evolution,lopes2026tidal}. Furthermore, \cite{wu2024tidal} adds that hotter hosts experience frequency-dependent dynamical-tide dissipation, driven by internal oscillation modes and modelled with WASP-12b's measurably decaying orbit, which evolves alongside the star and is distinct from the simpler equilibrium-tide model typical of M dwarfs. Even among terrestrial planets, those capable of sustaining tidally driven tectonic activity within the circumstellar habitable zone are mostly concentrated around M-dwarf hosts \citep{mcintyre2022vizier}, pointing to the same structural pattern.
+
+The literature currently available lacks a comprehensive study that integrates new, independently obtained transit-timing photometry for a G/F-type decay candidate with an explicit cross-check against the population-level spin-up data (\autoref{sec:3.2}), while also explicitly testing against apsidal-precession and light-travel-time alternatives that \cite{yee2020orbit} and \cite{winn2025orbital} show are otherwise easily mistaken for genuine tidal decay.
+
+% === %
+
+\section{Beyond Simple Synchronous Rotation} \label{sec:5}
+
+A brief complication is worth noting as it affects how any of the above evidence should be interpreted. While tidal locking is typically treated as synonymous with simple 1:1 synchronous rotation, this 1:1 state represents only the most common outcome, not a universal rule. \cite{correia2019spin} showed that a planet's final tidally evolved state depends on its orbital eccentricity and on multi-body gravitational perturbations. Within our own solar system, Mercury occupies a 3:2 spin-orbit resonance, Hyperion shows chaotic rotation, and Venus remains tidally evolved but non-synchronous, trapped near a -5:1 resonance with Earth, proving that advanced tidal evolution does not guarantee a 1:1 lock. \cite{braam2025earth} extended this to exoplanets, establishing approximate eccentricity thresholds for resonance capture (\autoref{tab:3}). Furthermore, \cite{vinson2017spin} add that purely gravitational (non-tidal) perturbations between near-resonant companion planets can also weaken or disrupt an otherwise synchronous state. Ultimately, none of this changes the orbital-decay or spin-up evidence discussed above, but it underscores a crucial distinction between ``tidally interacting'' and ``tidally locked in a 1:1 resonance'': they are not synonymous.
+
+\begin{table}[H]
+    \centering
+    \caption{Approximate eccentricity thresholds for spin-orbit resonance capture, after \citet{braam2025earth}.}
+    \label{tab:3}
+    \small
+    \begin{tabular}{@{}lll@{}}
+        \toprule\toprule
+        Eccentricity range & Favoured resonance & Illumination pattern \\
+        \midrule
+        $e \lesssim 0.2$ & 1:1 (synchronous) & Permanent day/night hemispheres \\
+        $0.2 \lesssim e \lesssim 0.35$ & 3:2 & Substellar point shifts 180° per orbit \\
+        $e \gtrsim 0.4$ & 2:1 & Little effect on inner habitable zone edge \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% === %
+
+\section{Proposed Observations} \label{sec:6}
+\subsection{Observational method} \label{sec:6.1}
+
+This project proposes acquiring new ground-based transit-timing photometry of a G- or F-type hot-Jupiter host currently flagged as a decay candidate. A full transit is observed in differential photometry against nearby comparison stars, producing a light curve from which a single mid-transit time, with its associated uncertainty, is extracted by fitting a standard transit model. This new data point is then added to the target's existing published timing baseline. Following the methodology set independently by \cite{yee2020orbit}, \cite{biswas2026revisiting}, \cite{bacsturk2025orbit}, and \cite{sodickson2025search}, the updated dataset will be fit to the same three-model comparison: a quadratic decay (Eq. \ref{eq:2}), a linear constant-period model, and an apsidal-precession model. Crucially, as cautioned by \cite{yee2020orbit} and \cite{winn2025orbital}, orbital decay is not assumed by default: the three fits are compared equally, and the result is determined by which model the baseline actually favours, not assumed in advance. Where possible, the result is also compared against the population-level spin-up pattern expected for the host's spectral type (\autoref{sec:3.2})
+
+\subsection{Target selection and timing constraints} \label{sec:6.2}
+
+WASP-12b is the primary target for this project due to its undisputed decay status (\autoref{tab:1}), offering the highest scientific yield. Additionally, its transit depth and host brightness are well within reach of the available instrumentation. However, its short $\sim 1.09$-day period presents a logistical challenge over a five-night window: the transit drifts later by roughly 2.2 hours each night, meaning a well-timed event night one may shift into daylight or unobservable hours by later nights. Relying on WASP-12b alone therefore risks zero usable transits should the timing not fit.
+
+Since exact observation dates are not yet fixed, two backup targets have been identified from the same candidate pool \citep{sodickson2025search}, selected specifically because their visibility and orbital periods complement WASP-12b's. \textbf{TrES-5b} (G-dwarf host, $P=1.482$ d) is circumpolar and remains above the horizon throughout the night around mid-March, peaking in altitude before dawn; a successful transit here would add a faint G-type host to the sparse decay baseline. \textbf{WASP-45b} (K2V host, $P=3.126$ d) transits near midnight in mid-March, though at a lower maximum altitude that will demand a clear southern horizon and increase photometric noise, and its longer period means its transit timing drifts far more slowly night-to-night than WASP-12b's. Once exact dates are available, all three targets will be checked against ExoClock and the TESS Transit Finder to confirm which transits actually fall within the observation window, and nights will be allocated to each target accordingly.
+
+\subsection{Contingency Plan} \label{sec:6.3}
+
+The following contingency plans will be implemented should the primary observation fail:
+
+\begin{enumerate}[leftmargin=1.8em]
+    \item \emph{Multiple targets across multiple nights.} Each of the five nights will be treated as independent opportunities to observe whichever target has a suitable transit window that night, rather than locking into a single target.
+    \item \emph{Partial transit coverage.} If weather or scheduling clip a transit (e.g., missing ingress/egress), the partial light curve can still be retained. While it has a larger uncertainty, it can still provide valid mid-transit times.
+    \item \emph{No usable photometry obtained.} If no data can be collected, the project will pivot to a feasibility study. The three-model fitting methodology will be validated using existing data for the targets, and the precision required for a future observation would be calculated explicitly.
+\end{enumerate} 
+
+% === %
+
+\section {Science Questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+    \item \emph{Primary question:} Given that direct confirmation of tidal locking remains rare and concentrated in M-dwarf systems, can new ground-based transit-timing photometry of a G- or F-type hot-Jupiter host strengthen the indirect orbital-decay evidence typically used to infer ongoing tidal interaction in these understudied systems?
+    \item \emph{Secondary question:} Is the orbital timing behaviour of the chosen target(s) consistent with the population-level pattern of tidal spin-up for its spectral type, thereby combining two independent lines of indirect evidence?
+\end{enumerate}
+
+These two questions are purposefully intertwined: the first relies on the project's newly acquired photometric data, while the second contextualises the result against established population trends. To properly answer the primary question, the expanded timing baseline must be evaluated against both linear and apsidal-precession models, not only the decay model. As \cite{yee2020orbit} and \cite{winn2025orbital} demonstrated, failing to test these alternatives can result in misinterpreting an unmodelled effect as genuine decay.
+
+This project will explicitly measure the orbital dynamics, not planetary rotation. A decay signal is evidence that a system is tidally interacting, not evidence itself that the planet reached synchronous rotation. Direct rotational end-state confirmation requires phase-curve photometry, the kind used by \cite{lyu2024super}, which falls outside this project's scope. Ultimately, this project addresses the more accessible half of the tidal problem: demonstrating the ongoing tidal interaction in an understudied class of host stars, rather than confirming a fully locked end-state.
+
+% === %
+
+\bibliographystyle{aa}
+\bibliography{references}
+
+\end{document}

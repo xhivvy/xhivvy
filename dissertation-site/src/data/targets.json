@@ -1,0 +1,31 @@
+[
+  {
+    "id": "wasp-12b",
+    "name": "WASP-12b",
+    "role": "Primary",
+    "host": "F/G subgiant",
+    "periodDays": 1.09,
+    "note": "Decay reported (Yee et al. 2020; Biswas et al. 2026). Transit drifts ~2.2 h later each night.",
+    "pdotMsPerYr": -31.97,
+    "pdotSource": "Value as quoted in the literature review; confirm against the cited papers before final write-up.",
+    "cite": ["yee2020orbit", "biswas2026revisiting"]
+  },
+  {
+    "id": "tres-5b",
+    "name": "TrES-5b",
+    "role": "Backup",
+    "host": "G dwarf",
+    "periodDays": 1.482,
+    "note": "Circumpolar from Calar Alto; peaks before dawn in mid-March. Flagged as a decay candidate by Sodickson & Grunblatt (2025).",
+    "cite": ["sodickson2025search"]
+  },
+  {
+    "id": "wasp-45b",
+    "name": "WASP-45b",
+    "role": "Backup",
+    "host": "K2V",
+    "periodDays": 3.126,
+    "note": "Transits near midnight in mid-March; slow drift, low maximum altitude (needs a clear southern horizon).",
+    "cite": ["sodickson2025search"]
+  }
+]
