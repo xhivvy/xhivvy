@@ -9,6 +9,9 @@ const base = import.meta.env.BASE_URL;
       <button type="button" class="theme-btn" id="copyall">Copy all BibTeX</button>
     </div>
     <div class="tagbar" id="rtags">{allRefTags.map(t => <button type="button" class="tagbtn" data-tag={t}>{t}</button>)}</div>
+    <div class="tagbar" id="rstatus" aria-label="Reading status"><span class="byline">My reading:</span><button type="button" class="tagbtn on" data-st="">All</button><button type="button" class="tagbtn" data-st="to-read">To read</button><button type="button" class="tagbtn" data-st="reading">Reading</button><button type="button" class="tagbtn" data-st="read">Read</button><button type="button" class="tagbtn" data-st="none">Unmarked</button><span class="byline" id="rsummary"></span></div>
+    <div class="tagbar" id="rmytags" hidden aria-label="My tags"><span class="byline">My tags:</span></div>
+    <datalist id="mytaglist"></datalist>
     <p class="byline" id="count" style="margin-top:10px"></p>
     <div id="reflist" class="reflist">
       {refs.map(r => (
@@ -17,6 +20,11 @@ const base = import.meta.env.BASE_URL;
           <p class="meta">{r.authors.length > 6 ? r.authors.slice(0, 6).join(', ') + ', et al.' : r.authors.join(', ')} · <b>{r.year}</b></p>
           <p class="meta"><em>{venueLine(r)}</em></p>
           <div class="chips">{r.tags.map(t => <span class="chip">{t}</span>)}</div>
+          <div class="rq" data-key={r.id}>
+            <div class="seg" role="group" aria-label="Reading status"><button type="button" data-s="to-read">To read</button><button type="button" data-s="reading">Reading</button><button type="button" data-s="read">Read</button></div>
+            <span class="mytags"></span><input class="addtag" type="text" list="mytaglist" placeholder="+ my tag" aria-label="Add your own tag" maxlength="24" />
+            <details class="mynote"><summary>My note</summary><textarea rows="3" placeholder="Key result? How will you use it in the project?" aria-label="My note"></textarea></details>
+          </div>
           {r.citedIn.length > 0 && <p class="meta">Cited in: {r.citedIn.map((c, i) => <Fragment>{i > 0 && ', '}<a href={`${base}research/${c.slug}/`}>{c.title}</a></Fragment>)}</p>}
           <div class="actions">
             <button type="button" class="theme-btn copybib" data-key={r.id}>Copy BibTeX</button>
@@ -31,7 +39,9 @@ const base = import.meta.env.BASE_URL;
   </div>
   <script>
     const list = document.getElementById('reflist'), items = [...list.children], q = document.getElementById('rq'), cnt = document.getElementById('count');
-    const active = new Set();
+    const active = new Set(), myActive = new Set(); let statusF = '';
+    const RK = 'reading-v1', rd = () => { try { return JSON.parse(localStorage.getItem(RK) ?? '{}'); } catch { return {}; } }, rw = (o) => { try { localStorage.setItem(RK, JSON.stringify(o)); } catch {} };
+    let R = rd();
     const copy = async (text, btn) => {
       const orig = btn.textContent;
       try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied ✓'; } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); btn.textContent = 'Copied ✓'; }
@@ -39,7 +49,8 @@ const base = import.meta.env.BASE_URL;
     };
     const run = () => {
       const s = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
-      items.forEach(a => { const ok = s.every(w => a.dataset.text.includes(w)) && [...active].every(t => a.dataset.tags.split(' ').includes(t)); a.hidden = !ok; if (ok) n++; });
+      items.forEach(a => { const m = R[a.id] ?? {}, hay = a.dataset.text + ' ' + (m.t ?? []).join(' ').toLowerCase() + ' ' + (m.n ?? '').toLowerCase(), st = m.s ?? 'none';
+        const ok = s.every(w => hay.includes(w)) && [...active].every(t => a.dataset.tags.split(' ').includes(t)) && (!statusF || st === statusF) && [...myActive].every(t => (m.t ?? []).includes(t)); a.hidden = !ok; if (ok) n++; });
       cnt.textContent = `${n} of ${items.length} shown`;
     };
     q.addEventListener('input', run);
@@ -50,5 +61,31 @@ const base = import.meta.env.BASE_URL;
     });
     document.querySelectorAll('.copybib').forEach(b => b.addEventListener('click', () => copy(document.querySelector(`#${b.dataset.key} .bibtex`).textContent, b)));
     document.getElementById('copyall').addEventListener('click', e => copy(items.map(a => a.querySelector('.bibtex').textContent).join('\n\n'), e.currentTarget));
+    // ---- my reading queue: status, own tags and a note per reference (saved in this browser) ----
+    const cnt2 = () => { const c = { 'to-read': 0, reading: 0, read: 0 }; items.forEach(a => { const st = R[a.id]?.s; if (st) c[st]++; }); $('rsummary').textContent = `${c['to-read']} to read · ${c.reading} reading · ${c.read} read`; };
+    const $ = (i) => document.getElementById(i);
+    const paintTags = () => {
+      const all = [...new Set(Object.values(R).flatMap(m => m.t ?? []))].sort(); $('mytaglist').innerHTML = all.map(t => `<option value="${t}">`).join('');
+      const bar = $('rmytags'); bar.hidden = !all.length; bar.querySelectorAll('button').forEach(b => b.remove());
+      all.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tagbtn' + (myActive.has(t) ? ' on' : ''); b.textContent = t; b.addEventListener('click', () => { myActive.has(t) ? myActive.delete(t) : myActive.add(t); paintTags(); run(); }); bar.append(b); });
+      [...myActive].forEach(t => { if (!all.includes(t)) myActive.delete(t); });
+    };
+    const paintRow = (a) => {
+      const m = R[a.id] ?? {}, rq = a.querySelector('.rq');
+      rq.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.s === m.s));
+      const box = rq.querySelector('.mytags'); box.textContent = ''; (m.t ?? []).forEach(t => { const c = document.createElement('span'); c.className = 'chip mine'; c.textContent = t + ' '; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove tag ' + t); x.addEventListener('click', () => { m.t = m.t.filter(y => y !== t); commit(a, m); }); c.append(x); box.append(c); });
+      const ta = rq.querySelector('textarea'); if (document.activeElement !== ta) ta.value = m.n ?? ''; rq.querySelector('summary').textContent = m.n ? 'My note ✎' : 'My note';
+      a.dataset.st = m.s ?? '';
+    };
+    const commit = (a, m) => { if (!m.s && !(m.t ?? []).length && !m.n) delete R[a.id]; else R[a.id] = m; rw(R); paintRow(a); paintTags(); cnt2(); run(); };
+    items.forEach(a => {
+      const rq = a.querySelector('.rq');
+      rq.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { const m = R[a.id] ?? {}; m.s = m.s === b.dataset.s ? undefined : b.dataset.s; commit(a, m); }));
+      rq.querySelector('.addtag').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const t = e.target.value.trim().toLowerCase().replace(/\s+/g, '-'); if (!t) return; const m = R[a.id] ?? {}; m.t = [...new Set([...(m.t ?? []), t])]; e.target.value = ''; commit(a, m); });
+      let to; rq.querySelector('textarea').addEventListener('input', (e) => { clearTimeout(to); to = setTimeout(() => { const m = R[a.id] ?? {}; m.n = e.target.value.trim() || undefined; commit(a, m); }, 500); });
+      paintRow(a);
+    });
+    document.querySelectorAll('#rstatus [data-st]').forEach(b => b.addEventListener('click', () => { statusF = b.dataset.st; document.querySelectorAll('#rstatus [data-st]').forEach(x => x.classList.toggle('on', x === b)); run(); }));
+    paintTags(); cnt2();
     run();
   </script>

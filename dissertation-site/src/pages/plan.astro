@@ -2,7 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Tabs from '../components/Tabs.astro';
 import proj from '../data/project.json';
-const tabs = [{ id: 'timeline', label: 'Timeline' }, { id: 'goals', label: 'Weekly goals' }];
+const tabs = [{ id: 'timeline', label: 'Timeline' }, { id: 'goals', label: 'Weekly goals' }, { id: 'proposal', label: 'Proposal' }];
+const secs = [
+  { id: 'context', title: 'Context and motivation', hint: 'Why this matters: tidal evolution, the indirect evidence for G and F hosts, and the gap you fill. Two or three short paragraphs, with citations.', ph: 'Tidal locking is the expected end state of most short-period planets, but for hotter G and F hosts we only have indirect evidence…', draft: false },
+  { id: 'aim', title: 'Aim and science questions', hint: 'One clear aim, then the two questions.', ph: 'The aim of this project is to…', draft: true },
+  { id: 'objectives', title: 'Immediate objectives', hint: 'The course asks for these. Short, numbered, each one checkable.', ph: '1. …', draft: true, ask: 'prop-obj', askLabel: 'Immediate objectives' },
+  { id: 'data', title: 'Data needed', hint: 'What you will observe, what archival data you will add, and what you need from the literature.', ph: 'New data: …', draft: true, ask: 'prop-data', askLabel: 'Data needed' },
+  { id: 'methods', title: 'Methods', hint: 'How each measurable is obtained. The step-by-step pipeline is on Methods → Flowcharts.', ph: 'Images are calibrated with…', draft: true, ask: 'prop-meth', askLabel: 'Methods to use' },
+  { id: 'targets', title: 'Targets and feasibility', hint: 'Why these targets, and whether the plan is realistic. The draft fills in numbers from this site; check them.', ph: 'WASP-12b is the primary target because…', draft: true },
+  { id: 'schedule', title: 'Schedule', hint: 'The key dates from your course timeline.', ph: '', draft: true },
+  { id: 'risks', title: 'Risks and contingencies', hint: 'What could go wrong, and what you will do about it.', ph: 'Weather: …', draft: true },
+];
 // Timeline strip geometry (build time). Range is Mon 26 Oct 2026 to Fri 30 Apr 2027.
 const T0 = Date.UTC(2026, 9, 26), T1 = Date.UTC(2027, 3, 30), pos = (iso) => Math.min(100, Math.max(0, ((Date.parse(iso + 'T12:00:00Z') - T0) / (T1 - T0)) * 100));
 const months = ['2026-11-01', '2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01'].map(d => ({ d, x: pos(d), l: new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) }));
@@ -79,6 +89,27 @@ const flags = [
     <div class="grid c3" style="margin-top:14px" id="gstats"></div>
   </section>
 
+
+  <section class="s" id="proposal" data-panel>
+    <p class="panel-sub">A workspace for your project proposal. Write each part in its own box; your text saves in this browser as you type. “Insert draft” adds a starting point built from the data on this site (targets, visibility, timing precision, pipeline, dates), which you should edit and check. Then copy or download it as Markdown.</p>
+    <div class="asks card" style="--c: var(--c-research)">
+      <div class="wh"><span class="k">The course asks for</span><span class="stagename"><b id="ptotal">0</b> words<label style="margin-left:12px">limit <input type="number" id="plimit" min="0" step="50" placeholder="–" style="width:80px" aria-label="Word limit" /></label></span></div>
+      <div class="chips" id="pasks" style="margin-top:4px"></div>
+      <i class="bar" id="plbar" hidden style="display:block;height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden"><u style="display:block;height:100%;width:0;background:var(--c-research)"></u></i>
+    </div>
+    <div id="psecs">
+      {secs.map(x => (
+        <div class="psec card" style="--c: var(--c-research)" data-id={x.id}>
+          <div class="wh"><h3 style="font-size:1.1rem">{x.title}</h3><span class="stagename wc"></span></div>
+          <p class="byline" style="margin:0 0 8px">{x.hint}</p>
+          <textarea class="ptext" rows="5" data-id={x.id} placeholder={x.ph} aria-label={x.title}></textarea>
+          {x.draft && <div style="margin-top:8px"><button type="button" class="tagbtn" data-draft={x.id}>Insert draft</button></div>}
+        </div>
+      ))}
+    </div>
+    <div class="filters" style="margin-top:16px"><button type="button" class="theme-btn" id="pcopy">Copy as Markdown</button><button type="button" class="theme-btn" id="pdl">Download .md</button><span class="byline" id="pmsg"></span></div>
+  </section>
+
   <script type="application/json" id="plandata" set:html={JSON.stringify({ stages: proj.stages.map(({ id, title, tasks, outputs, due, start, dueNote }) => ({ id, title, tasks, outputs, due, start, dueNote })), current: proj.current })} />
   <script>
     import { project, checkins, goals, localDay, weekStart, addDays, fmtDay, fmtWeek, stageClock, daysBetween } from '../lib/store.js';
@@ -131,5 +162,49 @@ const flags = [
     $('gcarry').addEventListener('click', (e) => { if (e.target.id === 'gcar') goals.put(wk, [...goals.get(wk), ...goals.get(addDays(wk, -7)).filter(g => !g.d).map(g => ({ ...g, id: g.id + 'c', d: false }))]); });
     $('wprev').addEventListener('click', () => { wk = addDays(wk, -7); paintGoals(); }); $('wnext').addEventListener('click', () => { wk = addDays(wk, 7); paintGoals(); }); $('wnow').addEventListener('click', () => { wk = weekStart(); paintGoals(); });
     window.addEventListener('goalschange', paintGoals); window.addEventListener('projectchange', paintGoals); paintGoals();
+  </script>
+
+  <script>
+    // ---------- proposal builder ----------
+    import * as S from '../lib/sky.js';
+    import { timingSigma } from '../lib/feas.js';
+    import { project, fmtDay } from '../lib/store.js';
+    import proj from '../data/project.json';
+    import targets from '../data/targets.json';
+    import live from '../data/live.json';
+    const $ = (i) => document.getElementById(i), KEY = 'proposal-v1', ld = () => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } }, sv = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+    const secs = [...document.querySelectorAll('.ptext')], words = (t) => t.split(/\s+/).filter(Boolean).length, titles = Object.fromEntries([...document.querySelectorAll('.psec')].map(d => [d.dataset.id, d.querySelector('h3').textContent]));
+    const saved = ld(); secs.forEach(t => (t.value = saved[t.dataset.id] ?? '')); $('plimit').value = saved._limit ?? '';
+    const asks = [['prop-obj', 'Immediate objectives', ['objectives']], ['prop-data', 'Data needed', ['data']], ['prop-meth', 'Methods to use', ['methods']], ['prop-def', 'Concrete project definition', ['context', 'aim', 'methods']]];
+    const paint = () => {
+      const wc = Object.fromEntries(secs.map(t => [t.dataset.id, words(t.value)])), total = Object.values(wc).reduce((a, b) => a + b, 0), st = project.state();
+      secs.forEach(t => (t.closest('.psec').querySelector('.wc').textContent = `${wc[t.dataset.id]} words`)); $('ptotal').textContent = total;
+      $('pasks').innerHTML = asks.map(([id, lab, need]) => { const ok = need.every(k => wc[k] >= 30), done = st[id] ?? proj.stages.flatMap(s => [...s.tasks, ...s.outputs]).find(i => i.id === id)?.done; return `<span class="chip" style="${ok ? 'border-color:var(--c-python);color:var(--c-python)' : ''}">${ok ? '✓' : '○'} ${lab}</span>` + (ok && !done ? ` <button type="button" class="tagbtn" data-tick="${id}">Tick on the board</button>` : ''); }).join(' ');
+      const lim = +$('plimit').value; $('plbar').hidden = !lim; if (lim) { $('plbar').style.display = 'block'; const u = $('plbar').firstElementChild; u.style.width = Math.min(100, total / lim * 100) + '%'; u.style.background = total > lim ? 'var(--c-live)' : 'var(--c-research)'; }
+    };
+    const save = () => { const o = {}; secs.forEach(t => (o[t.dataset.id] = t.value)); o._limit = $('plimit').value; sv(o); paint(); };
+    secs.forEach(t => t.addEventListener('input', save)); $('plimit').addEventListener('input', save);
+    $('pasks').addEventListener('click', (e) => { const b = e.target.closest('[data-tick]'); if (b) { project.set(b.dataset.tick, true); paint(); } }); window.addEventListener('projectchange', paint);
+
+    // ---- draft text from the site's own data (indicative; edit it) ----
+    const tz = live.site.tz, obs = S.makeObserver(live.site), fw = live.fieldwork, minAlt = live.minAltitudeDeg;
+    const sched = () => { const [y1, m1, d1] = fw.start.split('-').map(Number), [y2, m2, d2] = fw.end.split('-').map(Number); return S.transitSchedule(obs, targets, S.zonedToUtc(y1, m1, d1, 12, 0, tz), S.zonedToUtc(y2, m2, d2 + 1, 12, 0, tz), { minAlt }); };
+    const drafts = {
+      aim: () => 'The aim of this project is to test whether new ground-based transit-timing photometry can strengthen the indirect evidence for tidal interaction in G- and F-type hot-Jupiter systems.\n\nPrimary question: Can new ground-based transit-timing photometry of a G- or F-type hot-Jupiter host strengthen the indirect orbital-decay evidence used to infer ongoing tidal interaction, when tested equally against linear and apsidal-precession models?\n\nSecondary question: Is the target\'s orbital timing behaviour consistent with the population-level stellar spin-up pattern for its spectral type?',
+      objectives: () => '1. Observe at least one full transit of WASP-12b at Calar Alto during the fieldwork window (8–21 March 2027), with TrES-5b and WASP-45b as possible backup targets (subject to their visibility).\n2. Reduce the images to differential light curves and measure mid-transit times in BJD_TDB with realistic uncertainties.\n3. Combine the new times with published mid-times and fit linear, quadratic-decay and apsidal-precession models, comparing them with the Bayesian information criterion.\n4. Compare the timing result with population-level spin-up trends for the host\'s spectral type.',
+      data: () => '- New data: CCD images of the target field through the transit, with bias, dark and flat-field calibration frames from the same nights.\n- Archival data: published transit mid-times for the targets (literature and public archives), converted to BJD_TDB.\n- Ephemerides: reference mid-time and period for each target from ExoClock (Kokori et al. 2025).\n- Spin-up comparison: stellar rotation periods and spectral types for hot-Jupiter hosts from the literature.',
+      methods: () => proj.io.map((r, i) => `${i + 1}. ${r.step} (${r.tool}): ${r.input.toLowerCase()} to ${r.output.toLowerCase()}. Check: ${r.check}`).join('\n') + '\n\nTransit times are converted from UTC to BJD_TDB. Model comparison uses ΔBIC with ΔBIC > 10 taken as strong evidence; all three models are tested equally.',
+      targets: () => { const all = sched(); return targets.map(t => { const r = all.filter(x => x.targetId === t.id), good = r.filter(x => x.grade === 'full' || x.grade === 'good'), part = r.filter(x => x.grade === 'partial'), ts = timingSigma(t.transit, t.ephemeris.t14Hours), best = good[0] ?? part[0];
+          return `- ${t.name} (${t.role.toLowerCase()}): period ${t.periodDays} d, transit duration ${t.ephemeris.t14Hours} h, depth ${(ts.depth * 100).toFixed(2)}%. ${best ? `In the fieldwork window above ${minAlt}° altitude there are ${good.length} full and ${part.length} partial transits, the first on the night of ${S.wall(new Date(best.mid.getTime() - 12 * 3600e3), tz).slice(0, 10)}.` : `No transit in the fieldwork window is observable above ${minAlt}° in dark sky, so it cannot serve as a backup unless the altitude limit is lowered.`} Expected timing precision per transit about ±${ts.sigmaS.toFixed(0)} s (assumed 3 mmag scatter, 60 s cadence; indicative).`; }).join('\n'); },
+      schedule: () => proj.stages.map(s => `- ${s.title}: ${s.dueNote}.`).join('\n') + '\n- Fieldwork at Calar Alto: most likely the week of 8 March 2027 (UCD fieldwork window 8–21 March).',
+      risks: () => '- Weather: clear nights are not guaranteed. Mitigation: several nights are available in the window. Check the backup plan: at the current altitude limit TrES-5b and WASP-45b have no usable transit in the window, so lost weather on the WASP-12b nights needs another answer (a lower altitude limit, a longer window or a different target).\n- Timing precision: a single transit constrains the mid-time to about a minute, so the result depends on combining it with archival times.\n- Comparison stars: too few suitable stars would raise the noise. Mitigation: choose them in advance from Gaia and check the field on the finder chart.\n- Red noise and systematics: handled with a red-noise factor in the uncertainty and a check of the residuals.\n- Instrument and telescope still to be confirmed: the observing plan is written to work with any of the three Calar Alto telescopes.',
+    };
+    document.querySelectorAll('[data-draft]').forEach(b => b.addEventListener('click', () => { const t = document.querySelector(`.ptext[data-id="${b.dataset.draft}"]`), d = drafts[b.dataset.draft](); t.value = t.value.trim() ? t.value.replace(/\s+$/, '') + '\n\n' + d : d; save(); t.focus(); }));
+
+    // ---- export ----
+    const md = () => '# Project proposal: Indirect evidence for tidal interaction in G- and F-type hot-Jupiter hosts\n\n' + secs.filter(t => t.value.trim()).map(t => `## ${titles[t.dataset.id]}\n\n${t.value.trim()}\n`).join('\n');
+    $('pcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(md()); $('pmsg').textContent = 'Copied.'; } catch { $('pmsg').textContent = 'Copy failed. Use Download instead.'; } setTimeout(() => ($('pmsg').textContent = ''), 2000); });
+    $('pdl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md()], { type: 'text/markdown' })); a.download = 'project-proposal.md'; document.body.append(a); a.click(); a.remove(); });
+    paint();
   </script>
 </Base>
