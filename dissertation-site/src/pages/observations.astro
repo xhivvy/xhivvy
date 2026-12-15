@@ -53,9 +53,9 @@ const types = [...new Set(gallery.map(g => g.type))];
   </section>
 
   <section class="s" id="sky"><header><span class="eyebrow">Sky viewer</span><h2>Target fields in Aladin Lite</h2></header>
-    <p class="lede" style="margin-bottom:14px">Jump to a target, switch survey, and overlay a circle matching your detector's field of view to check for comparison stars. Coordinates come from the CDS name resolver (SIMBAD/Sesame) and the live centre is shown below.</p>
+    <p class="lede" style="margin-bottom:14px">Jump to a target, switch survey, and overlay a circle matching your detector's field of view to check for comparison stars. Positions are the SIMBAD ICRS J2000 coordinates stored in <code>src/data/targets.json</code> (* = not yet verified), and the live centre is shown below.</p>
     <div class="filters" id="skyctl">
-      {targets.map(t => <button type="button" class="tagbtn" data-target={t.name.replace(/b$/, '')}>{t.name}</button>)}
+      {targets.map(t => <button type="button" class="tagbtn" data-ra={t.ra} data-dec={t.dec} data-name={t.name} title={t.coordVerified ? 'SIMBAD coordinates' : 'Coordinates not yet verified'}>{t.name}{t.coordVerified ? '' : ' *'}</button>)}
       <select id="survey" aria-label="Survey"><option value="P/DSS2/color">DSS2 colour</option><option value="P/2MASS/color">2MASS colour</option><option value="P/PanSTARRS/DR1/color-i-r-g">Pan-STARRS DR1</option></select>
       <label class="rng">Field of view circle <input type="range" id="fov" min="2" max="30" value="10" /> <b id="fovv">10′</b></label>
     </div>
@@ -142,6 +142,7 @@ const types = [...new Set(gallery.map(g => g.type))];
     // ---------- Aladin Lite (loaded on demand) ----------
     const msg = document.getElementById('skymsg'), info = document.getElementById('skyinfo');
     let aladin = null, A = null, overlay = null, tgt = null;
+    const first = document.querySelector('#skyctl [data-ra]');
     const hms = (ra) => { const h = ra / 15, H = Math.floor(h), m = (h - H) * 60, M = Math.floor(m); return `${String(H).padStart(2, '0')}h ${String(M).padStart(2, '0')}m ${((m - M) * 60).toFixed(1).padStart(4, '0')}s`; };
     const dms = (d) => { const s = d < 0 ? '−' : '+', a = Math.abs(d), D = Math.floor(a), m = (a - D) * 60, M = Math.floor(m); return `${s}${String(D).padStart(2, '0')}° ${String(M).padStart(2, '0')}′ ${((m - M) * 60).toFixed(0).padStart(2, '0')}″`; };
     const showCentre = () => { if (!aladin) return; const [ra, de] = aladin.getRaDec(); info.textContent = `Centre: ${hms(ra)}  ${dms(de)}  (RA ${ra.toFixed(4)}°, Dec ${de.toFixed(4)}°)`; };
@@ -150,26 +151,19 @@ const types = [...new Set(gallery.map(g => g.type))];
       if (!aladin || !tgt) return; overlay.removeAll();
       overlay.add(A.circle(tgt[0], tgt[1], arcmin / 2 / 60, { color: '#f5c56b', lineWidth: 2 }));
     };
-    const goto = (name) => new Promise((res) => {
-      let done = false; const fin = (ok, why) => { if (done) return; done = true; clearTimeout(t); if (!ok) info.textContent = `Could not resolve “${name}”: ${why}. The CDS name resolver may be unreachable from this network.`; res(ok); };
-      const t = setTimeout(() => fin(false, 'timed out'), 8000);
-      aladin.gotoObject(name, {
-        success: (radec) => { tgt = radec; aladin.setFoV(0.4); drawFov(); showCentre(); fin(true); },
-        error: () => fin(false, 'not found'),
-      });
-    });
+    const goto = (ra, dec) => { tgt = [ra, dec]; aladin.gotoRaDec(ra, dec); aladin.setFoV(0.4); drawFov(); showCentre(); };
     const start = async () => {
       if (aladin) return; msg.querySelector('button').disabled = true; msg.querySelector('small').textContent = 'Loading…';
       try {
         const mod = await import('aladin-lite'); A = mod.default; await A.init;
-        aladin = A.aladin('#aladin', { survey: document.getElementById('survey').value, fov: 0.4, target: '06 30 32.79 +29 40 20.3', showReticle: true, showCooGridControl: false, showSimbadPointerControl: false, showGotoControl: false, showLayersControl: false });
+        aladin = A.aladin('#aladin', { survey: document.getElementById('survey').value, fov: 0.4, target: `${first.dataset.ra} ${first.dataset.dec}`, showReticle: true, showCooGridControl: false, showSimbadPointerControl: false, showGotoControl: false, showLayersControl: false });
         overlay = A.graphicOverlay({ color: '#f5c56b', lineWidth: 2 }); aladin.addOverlay(overlay);
         aladin.on('positionChanged', showCentre); msg.hidden = true;
-        tgt = aladin.getRaDec(); drawFov(); showCentre(); await goto('WASP-12');
+        goto(+first.dataset.ra, +first.dataset.dec); first.classList.add('on');
       } catch (err) { msg.querySelector('small').textContent = 'Could not start the sky viewer: ' + (err?.message ?? err); msg.querySelector('button').disabled = false; }
     };
     document.getElementById('skyload').addEventListener('click', start);
-    document.querySelectorAll('#skyctl [data-target]').forEach(b => b.addEventListener('click', async () => { await start(); if (aladin) { document.querySelectorAll('#skyctl [data-target]').forEach(x => x.classList.toggle('on', x === b)); goto(b.dataset.target); } }));
+    document.querySelectorAll('#skyctl [data-ra]').forEach(b => b.addEventListener('click', async () => { await start(); if (aladin) { document.querySelectorAll('#skyctl [data-ra]').forEach(x => x.classList.toggle('on', x === b)); goto(+b.dataset.ra, +b.dataset.dec); } }));
     document.getElementById('survey').addEventListener('change', e => aladin && aladin.setBaseImageLayer(e.target.value));
     document.getElementById('fov').addEventListener('input', drawFov);
   </script>

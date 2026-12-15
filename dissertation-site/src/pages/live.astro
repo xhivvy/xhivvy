@@ -1,7 +1,169 @@
 ---
 import Base from '../layouts/Base.astro';
-import Coming from '../components/Coming.astro';
+import targets from '../data/targets.json';
+import live from '../data/live.json';
+const tg = targets.map(({ id, name, role, ra, dec, periodDays, coordVerified, ephemeris }) => ({ id, name, role, ra, dec, periodDays, coordVerified, ephemeris }));
+const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitudeDeg, th: live.thresholds, webcams: live.webcams, targets: tg };
 ---
-<Base title="Live Observatory & Sky Tracker" section="live" eyebrow="Tonight" lede="UTC, local time, JD and LST, with live weather and target visibility for Calar Alto.">
-  <Coming stage="5" items={["Real-time clocks (UTC, local, JD, LST)","Open-Meteo weather and cloud cover","Altitude-over-time plot for the three targets","Calar Alto webcam links"]} />
+<Base title="Live Observatory & Sky Tracker" section="live" eyebrow="Tonight"
+      lede="Clocks, weather and target visibility for Calar Alto. Everything is computed in your browser; only the weather forecast is fetched.">
+  <script type="application/json" id="livecfg" set:html={JSON.stringify(cfg)} />
+  <nav class="subnav" aria-label="On this page"><a href="#clocks">Clocks</a><a href="#now">Targets now</a><a href="#planner">Night planner</a><a href="#weather">Weather</a><a href="#links">Webcams &amp; links</a></nav>
+
+  <section class="s" id="clocks"><header><span class="eyebrow">Clocks</span><h2>{live.site.name}</h2></header>
+    <p class="lede" style="margin-bottom:14px">{live.site.lat.toFixed(4)}° N, {Math.abs(live.site.lon).toFixed(4)}° W, {live.site.heightM} m.</p>
+    <div class="grid c4" id="clockgrid">
+      <div class="card stat"><div class="n mono" id="c-utc">–</div><div class="l">UTC</div></div>
+      <div class="card stat"><div class="n mono" id="c-loc">–</div><div class="l" id="c-locl">Local (Calar Alto)</div></div>
+      <div class="card stat"><div class="n mono" id="c-lst">–</div><div class="l">Local apparent sidereal time</div></div>
+      <div class="card stat"><div class="n mono" id="c-jd">–</div><div class="l">Julian Date · <span id="c-mjd" class="mono">–</span> MJD</div></div>
+    </div>
+    <p id="sunline" class="lede" style="margin-top:14px"></p>
+  </section>
+
+  <section class="s" id="now"><header><span class="eyebrow">Right now</span><h2>Targets at this moment</h2></header>
+    <div class="grid c3" id="nowcards"></div>
+    <p class="notes" style="margin-top:10px;color:var(--muted);font-size:.85rem">Altitude includes standard atmospheric refraction. Positions are J2000 coordinates precessed to the date; proper motion (about 1″ or less by 2027) is neglected. A target counts as “observable” when it is above the minimum altitude set below and the Sun is below −12°.</p>
+  </section>
+
+  <section class="s" id="planner"><header><span class="eyebrow">Planner</span><h2>Night planner</h2></header>
+    <div class="filters" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px">
+      <label>Night starting <input type="date" id="pdate" /></label>
+      <label>Minimum altitude <input type="range" id="pmin" min="10" max="60" step="1" /> <b id="pminv" class="mono"></b></label>
+      <label>Time axis <select id="pax"><option value="loc">Calar Alto local</option><option value="utc">UTC</option></select></label>
+      <span><button type="button" class="tagbtn" id="pprev">◀</button> <button type="button" class="tagbtn" id="ptoday">Today</button> <button type="button" class="tagbtn" id="pnext">▶</button></span>
+      <span id="presets" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+    </div>
+    <div id="altplot" style="height:420px" aria-label="Altitude of the targets and the Moon through the night"></div>
+    <p id="twiline" style="color:var(--muted);font-size:.9rem;margin:8px 0 14px"></p>
+    <div class="tablewrap"><table class="obs" style="min-width:0">
+      <thead><tr><th>Target</th><th>Best altitude while dark</th><th>Airmass</th><th>Dark hours above min.</th><th>Twilight + dark hours</th><th>Moon separation</th></tr></thead>
+      <tbody id="ptable"></tbody>
+    </table></div>
+    <p id="pnote" style="color:var(--muted);font-size:.85rem;margin-top:8px"></p>
+    <aside class="callout todo" id="ephnote"><span class="k">Transit windows</span><div>Transit shading needs a reference mid-time T₀ (BJD<sub>TDB</sub>), period and duration for each planet. Add them to <code>src/data/targets.json</code> under <code>ephemeris</code> (from ExoClock) and the windows will appear on this plot automatically.</div></aside>
+  </section>
+
+  <section class="s" id="weather"><header><span class="eyebrow">Weather</span><h2>Conditions at the site</h2></header>
+    <div id="wstatus" class="lede" style="margin-bottom:12px">Loading forecast…</div>
+    <div id="wgo" class="verdict" hidden></div>
+    <div class="grid c4" id="wtiles" style="margin-top:12px"></div>
+    <div id="wplot" style="height:340px;margin-top:14px" hidden></div>
+    <p style="color:var(--muted);font-size:.82rem;margin-top:8px">Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model output for the site coordinates and elevation, not a sensor reading). Go/no-go limits are indicative ({live.thresholds.cloudPct}% cloud, {live.thresholds.humidityPct}% humidity, {live.thresholds.windMs} m/s wind); follow the telescope's own rules on the night.</p>
+  </section>
+
+  <section class="s" id="links"><header><span class="eyebrow">Look outside</span><h2>Webcams &amp; links</h2></header>
+    <div class="grid c2" id="cams"></div>
+    {live.webcams.length === 0 && <aside class="callout todo"><span class="k">Webcam</span><div>No verified live camera URL is configured yet. Add one under <code>webcams</code> in <code>src/data/live.json</code> as <code>{`{"name":"…","type":"image","url":"…"}`}</code> and it will refresh every minute here.</div></aside>}
+    <div class="grid c2" style="margin-top:14px">
+      {live.links.map(l => <a class="card" href={l.url} target="_blank" rel="noopener" style="text-decoration:none"><span class="k">External</span><h3>{l.name} ↗</h3><p>{l.use}</p></a>)}
+    </div>
+  </section>
+
+  <script>
+    import * as S from '../lib/sky.js';
+    import { draw } from '../lib/plot.js';
+    import { fetchWeather, compass, goNoGo } from '../lib/weather.js';
+    const cfg = JSON.parse(document.getElementById('livecfg').textContent);
+    const $ = (id) => document.getElementById(id), tz = cfg.site.tz, obs = S.makeObserver(cfg.site), T = cfg.targets;
+    const fz = (d) => S.fmtZoned(d, tz), pad = (n) => String(n).padStart(2, '0');
+    const utcHM = (d) => `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+    const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    let minAlt = cfg.minAlt;
+
+    // ---- clocks + targets now (1 s tick)
+    const cards = $('nowcards');
+    cards.innerHTML = T.map(t => `<div class="card" data-id="${t.id}"><span class="k">${t.role}</span><h3>${t.name}${t.coordVerified ? '' : ' *'}</h3><div class="mono nowv" style="font-size:1.05rem;color:var(--ink-strong)">–</div><p class="nowm" style="margin-top:6px"></p></div>`).join('');
+    const tick = () => {
+      const d = new Date();
+      $('c-utc').textContent = d.toISOString().slice(11, 19);
+      $('c-loc').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(d);
+      $('c-locl').textContent = `Local (${new Intl.DateTimeFormat('en-GB', { timeZone: tz, timeZoneName: 'short' }).formatToParts(d).find(p => p.type === 'timeZoneName')?.value})`;
+      $('c-lst').textContent = S.hms(S.lstHours(d, cfg.site.lon));
+      $('c-jd').textContent = S.jd(d).toFixed(5); $('c-mjd').textContent = S.mjd(d).toFixed(5);
+      const sa = S.sunAlt(obs, d), mo = S.moon(obs, d);
+      const state = sa > -0.833 ? 'Daytime' : sa > -6 ? 'Civil twilight' : sa > -12 ? 'Nautical twilight' : sa > -18 ? 'Astronomical twilight' : 'Astronomical night';
+      $('sunline').innerHTML = `<b>${state}</b> · Sun altitude ${sa.toFixed(1)}° · Moon ${(mo.illum * 100).toFixed(0)}% illuminated, ${mo.alt > 0 ? 'up at ' + mo.alt.toFixed(0) + '°' : 'below the horizon'}`;
+      T.forEach(t => {
+        const p = S.altAz(obs, d, t.ra, t.dec), am = S.airmass(p.alt), ok = p.alt >= minAlt && sa < -12;
+        const c = cards.querySelector(`[data-id="${t.id}"]`);
+        c.querySelector('.nowv').textContent = `alt ${p.alt.toFixed(1)}°  az ${p.az.toFixed(1)}°`;
+        c.querySelector('.nowm').innerHTML = `${am ? 'Airmass ' + am.toFixed(2) : 'Below horizon'} · <span class="pill ${ok ? 'observed' : 'planned'}">${ok ? 'observable now' : p.alt < 0 ? 'not up' : sa >= -12 ? 'too bright' : 'low'}</span>`;
+      });
+    };
+    tick(); setInterval(tick, 1000);
+
+    // ---- night planner
+    const pdate = $('pdate'), pmin = $('pmin'), pax = $('pax');
+    const shift = (s, n) => { const [y, m, d] = s.split('-').map(Number); const x = new Date(Date.UTC(y, m - 1, d + n)); return x.toISOString().slice(0, 10); };
+    pdate.value = S.todayIn(tz); pmin.value = minAlt; $('pminv').textContent = minAlt + '°';
+    const pr = $('presets');
+    [['Fieldwork start', cfg.fieldwork.start], ['Fieldwork end', cfg.fieldwork.end]].forEach(([l, v]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tagbtn'; b.textContent = `${l} (${v.slice(5)})`; b.onclick = () => { pdate.value = v; plan(); }; pr.append(b); });
+    const colors = () => [css('--c-obs'), css('--c-python'), css('--c-live')];
+    const fmtRange = (g, i0, i1, ax) => (ax === 'utc' ? utcHM(g.times[i0]) + '–' + utcHM(g.times[i1]) : fz(g.times[i0]) + '–' + fz(g.times[i1]));
+    const plan = async () => {
+      if (!pdate.value) return;
+      minAlt = +pmin.value; $('pminv').textContent = minAlt + '°';
+      const ax = pax.value, g = S.nightGrid(obs, T, pdate.value, tz), sm = S.summarise(g, T, minAlt, tz), tw = S.twilightTimes(g, tz);
+      const xs = g.times.map(t => ax === 'utc' ? t : new Date(t.getTime() + S.tzOffsetMin(t, tz) * 60000));
+      const col = colors();
+      const traces = T.map((t, k) => ({ x: xs, y: g.targets[k].map(p => +p.alt.toFixed(2)), name: t.name, mode: 'lines', line: { color: col[k], width: 2.5 }, hovertemplate: `${t.name}<br>%{y:.1f}°<extra></extra>` }));
+      traces.push({ x: xs, y: g.moon.map(m => +m.alt.toFixed(2)), name: 'Moon', mode: 'lines', line: { color: css('--muted'), width: 1.5, dash: 'dot' }, hovertemplate: 'Moon<br>%{y:.1f}°<extra></extra>' });
+      // twilight shading
+      const sh = []; const band = (pred, color) => S.ranges(g.times.length, pred).forEach(([a, b]) => sh.push({ type: 'rect', xref: 'x', yref: 'paper', x0: xs[a], x1: xs[b], y0: 0, y1: 1, fillcolor: color, line: { width: 0 }, layer: 'below' }));
+      band(i => g.sun[i] > -0.833, 'rgba(245,197,107,.14)'); band(i => g.sun[i] <= -0.833 && g.sun[i] > -18, 'rgba(120,140,200,.14)');
+      const lines = [{ type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: minAlt, y1: minAlt, line: { color: css('--c-home'), width: 1, dash: 'dash' } }, { type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: 30, y1: 30, line: { color: 'rgba(0,0,0,0)' } }];
+      const now = new Date(); if (now >= g.t0 && now <= g.t1) { const nx = ax === 'utc' ? now : new Date(now.getTime() + S.tzOffsetMin(now, tz) * 60000); lines.push({ type: 'line', xref: 'x', x0: nx, x1: nx, yref: 'paper', y0: 0, y1: 1, line: { color: css('--ink-strong'), width: 1 } }); }
+      // transit windows (only if ephemeris supplied)
+      let anyEph = false;
+      T.forEach((t, k) => { const e = t.ephemeris; if (!e || !e.t0Bjd || !e.t14Hours) return; anyEph = true; const P = t.periodDays, t0 = g.t0.getTime() / 86400000 + 2440587.5, n0 = Math.ceil((t0 - e.t0Bjd) / P); for (let n = n0; ; n++) { const mid = e.t0Bjd + n * P; if (mid > g.t1.getTime() / 86400000 + 2440587.5) break; const a = new Date((mid - 2440587.5) * 86400000 - e.t14Hours * 1800000), b = new Date((mid - 2440587.5) * 86400000 + e.t14Hours * 1800000); const sh0 = ax === 'utc' ? 0 : S.tzOffsetMin(a, tz) * 60000; sh.push({ type: 'rect', xref: 'x', yref: 'paper', x0: new Date(a.getTime() + sh0), x1: new Date(b.getTime() + sh0), y0: 0.02 + k * 0.03, y1: 0.04 + k * 0.03, fillcolor: col[k], line: { width: 0 } }); } });
+      $('ephnote').hidden = anyEph;
+      await draw($('altplot'), traces, { shapes: [...sh, ...lines], showlegend: true, legend: { orientation: 'h', y: 1.1 }, hovermode: 'x unified', xaxis: { title: ax === 'utc' ? 'UTC' : 'Calar Alto local time', tickformat: '%H:%M' }, yaxis: { title: 'Altitude (°)', range: [-10, 90] }, margin: { t: 30 } });
+      const f = (d) => d ? (ax === 'utc' ? utcHM(d) : fz(d)) : '–';
+      $('twiline').innerHTML = `Sunset ${f(tw.sunset)} · astronomical dusk ${f(tw.astroDusk)} · astronomical dawn ${f(tw.astroDawn)} · sunrise ${f(tw.sunrise)} (${ax === 'utc' ? 'UTC' : 'local'}). Shaded: gold = Sun up, blue = twilight; dashed line = minimum altitude.`;
+      $('ptable').innerHTML = sm.map((r, k) => {
+        const t = T[k], visible = r.maxAlt > 0, best = visible ? `${r.maxAlt.toFixed(1)}° at ${f(r.maxTime)}` : `never above the horizon while dark (peaks at ${r.peakAlt.toFixed(0)}° in daylight, ${f(r.peakTime)})`;
+        return `<tr class="${r.darkHours > 0 ? 'best' : ''}"><td><b>${t.name}</b>${t.coordVerified ? '' : ' *'}</td><td>${best}</td><td class="mono">${visible && r.airmassMin ? r.airmassMin.toFixed(2) : '–'}</td><td class="mono">${r.darkHours.toFixed(1)} h</td><td class="mono">${r.twilightHours.toFixed(1)} h</td><td class="mono">${r.moonSep.toFixed(0)}° (${(r.moonIllum * 100).toFixed(0)}% lit${r.moonUp ? '' : ', Moon down'})</td></tr>`;
+      }).join('');
+      $('pnote').textContent = `“Dark” means the Sun is below −18°. Hours are counted while the target is above ${minAlt}°. Moon separation is taken at the target's best time. * = coordinates not yet verified against SIMBAD.`;
+    };
+    pdate.addEventListener('change', plan); pmin.addEventListener('input', plan); pax.addEventListener('change', plan);
+    $('pprev').onclick = () => { pdate.value = shift(pdate.value, -1); plan(); }; $('pnext').onclick = () => { pdate.value = shift(pdate.value, 1); plan(); };
+    $('ptoday').onclick = () => { pdate.value = S.todayIn(tz); plan(); };
+    document.addEventListener('themechange', plan);
+    plan();
+
+    // ---- weather
+    const tile = (k, v, u = '') => `<div class="card stat"><div class="n mono" style="font-size:1.6rem">${v}${u}</div><div class="l">${k}</div></div>`;
+    (async () => {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 10000);
+      try {
+        const w = await fetchWeather(cfg.site, ctl.signal); clearTimeout(to);
+        const c = w.current, go = goNoGo({ cloud: c.cloud_cover, rh: c.relative_humidity_2m, wind: c.wind_speed_10m }, cfg.th);
+        $('wstatus').textContent = `Model values for ${c.time.toISOString().slice(0, 16).replace('T', ' ')} UTC.`;
+        $('wgo').hidden = false; $('wgo').style.borderLeftColor = go.ok ? 'var(--c-python)' : '#ff6b81';
+        $('wgo').innerHTML = go.ok ? '<b>Looks workable right now</b>: cloud, humidity and wind are all within the indicative limits.' : `<b>Not ideal right now</b>: ${go.why.join(', ')} beyond the indicative limits.`;
+        $('wtiles').innerHTML = tile('Cloud cover', Math.round(c.cloud_cover), '%') + tile('Humidity', Math.round(c.relative_humidity_2m), '%') + tile('Wind', c.wind_speed_10m.toFixed(1), ' m/s ' + compass(c.wind_direction_10m)) + tile('Gusts', c.wind_gusts_10m.toFixed(1), ' m/s') + tile('Temperature', c.temperature_2m.toFixed(1), ' °C') + tile('Dew point', c.dew_point_2m.toFixed(1), ' °C') + tile('Pressure (MSL)', Math.round(c.pressure_msl), ' hPa') + tile('Temp − dew point', (c.temperature_2m - c.dew_point_2m).toFixed(1), ' °C');
+        const h = w.hourly, x = w.times, el = $('wplot'); el.hidden = false;
+        const col = colors(), now = new Date();
+        const xx = x.map(t => new Date(t.getTime() + S.tzOffsetMin(t, tz) * 60000));
+        await draw(el, [
+          { x: xx, y: h.cloud_cover, name: 'Cloud cover (%)', mode: 'lines', line: { color: col[0], width: 2.5 } },
+          { x: xx, y: h.cloud_cover_low, name: 'Low cloud (%)', mode: 'lines', line: { color: col[0], width: 1, dash: 'dot' } },
+          { x: xx, y: h.relative_humidity_2m, name: 'Humidity (%)', mode: 'lines', line: { color: col[1], width: 2 } },
+          { x: xx, y: h.wind_speed_10m, name: 'Wind (m/s)', mode: 'lines', yaxis: 'y2', line: { color: col[2], width: 2 } },
+        ], { showlegend: true, legend: { orientation: 'h', y: 1.15 }, hovermode: 'x unified', xaxis: { title: 'Calar Alto local time (past 24 h and next 72 h)' }, yaxis: { title: '%', range: [0, 100] }, yaxis2: { title: 'm/s', overlaying: 'y', side: 'right', rangemode: 'tozero', showgrid: false }, margin: { r: 50, t: 30 },
+          shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: cfg.th.cloudPct, y1: cfg.th.cloudPct, line: { color: col[0], width: 1, dash: 'dash' } }, { type: 'line', xref: 'x', x0: new Date(now.getTime() + S.tzOffsetMin(now, tz) * 60000), x1: new Date(now.getTime() + S.tzOffsetMin(now, tz) * 60000), yref: 'paper', y0: 0, y1: 1, line: { color: css('--ink-strong'), width: 1 } }] });
+      } catch (e) {
+        clearTimeout(to);
+        $('wstatus').innerHTML = `Could not load the forecast (${(e && e.name === 'AbortError') ? 'timed out' : (e?.message ?? e)}). This needs an internet connection and a host that allows requests to <code>api.open-meteo.com</code>. The <a href="#links">links below</a> show the same information.`;
+      }
+    })();
+
+    // ---- webcams
+    const cams = cfg.webcams.filter(w => w.type === 'image');
+    $('cams').innerHTML = cams.map((w, i) => `<figure class="card"><span class="k">${w.name}</span><img data-src="${w.url}" alt="${w.name}" style="width:100%;border-radius:8px;margin-top:8px" /><figcaption style="color:var(--muted);font-size:.8rem">Refreshes every minute.</figcaption></figure>`).join('');
+    const refresh = () => $('cams').querySelectorAll('img').forEach(im => { im.src = im.dataset.src + (im.dataset.src.includes('?') ? '&' : '?') + 't=' + Date.now(); });
+    if (cams.length) { refresh(); setInterval(refresh, 60000); }
+  </script>
 </Base>

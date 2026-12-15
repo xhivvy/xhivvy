@@ -1,0 +1,14 @@
+{
+  "site": { "name": "Calar Alto Observatory (CAHA)", "lat": 37.2236, "lon": -2.5462, "heightM": 2168, "tz": "Europe/Madrid" },
+  "fieldwork": { "start": "2027-03-08", "end": "2027-03-21" },
+  "minAltitudeDeg": 30,
+  "thresholds": { "cloudPct": 30, "humidityPct": 80, "windMs": 12 },
+  "thresholdNote": "Indicative defaults for a go/no-go glance, not official observatory limits. Adjust to the telescope's own rules.",
+  "webcams": [],
+  "links": [
+    { "name": "Calar Alto Observatory", "url": "https://www.caha.es/", "use": "Official site: telescopes, weather and camera pages" },
+    { "name": "Clear Outside forecast", "url": "https://clearoutside.com/forecast/37.22/-2.55", "use": "Cloud layers, seeing proxy and Moon for the site" },
+    { "name": "Windy", "url": "https://www.windy.com/37.224/-2.546?37.224,-2.546,8", "use": "Cloud, wind and satellite imagery map" },
+    { "name": "Open-Meteo", "url": "https://open-meteo.com/", "use": "Source of the forecast data shown on this page" }
+  ]
+}
