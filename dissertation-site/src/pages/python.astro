@@ -1,7 +1,146 @@
 ---
+import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
-import Coming from '../components/Coming.astro';
+import pk from '../data/packages.json';
+import m from '../data/methodology.json';
+import { requirementsTxt, environmentYml, venvCmds, condaCmds } from '../lib/py.js';
+const srcs = import.meta.glob('../content/skeletons/*.py', { query: '?raw', import: 'default', eager: true });
+const skel = Object.fromEntries(Object.entries(srcs).map(([p, s]) => [p.split('/').pop(), s]));
+const themes = { light: 'github-light', dark: 'github-dark-dimmed' };
+const lines = (s) => s.trim().split('\n').length;
 ---
-<Base title="Python & Methodology" section="python" eyebrow="Method" lede="Environment, code and reproducible pipeline.">
-  <Coming stage="4" items={["requirements.txt / environment.yml with copy buttons","Highlighted snippets","Notebook and pipeline links"]} />
+<Base title="Python & Methodology" section="python" eyebrow="Method"
+      lede="Everything needed to reproduce the analysis: a tested environment, the reduction pipeline, annotated Python skeletons for each stage, and an interactive O–C model comparison.">
+  <nav class="subnav" aria-label="On this page"><a href="#env">Environment</a><a href="#pipeline">Pipeline</a><a href="#skeletons">Code</a><a href="#oc">O–C explorer</a><a href="#notebooks">Notebooks</a><a href="#resources">Resources</a></nav>
+
+  <section class="s" id="env"><header><span class="eyebrow">Environment</span><h2>Reproduce the Python setup</h2></header>
+    <p class="lede" style="margin-bottom:14px">These {pk.packages.length} packages were installed together and the pipeline skeletons were run against them on Python {pk.python} ({pk.testedOn}). The pins are exact, so <code>pip freeze</code> output from your own working environment should replace them once you finish.</p>
+    <aside class="callout gotcha"><span class="k">batman on Python 3.12+</span><div><code>batman-package</code> imports <code>distutils</code>, which Python 3.12 removed, so <code>import batman</code> fails in a fresh environment. Installing <code>setuptools</code> fixes it, and it is already in the files below.</div></aside>
+    <div class="grid c2">
+      <figure class="code" data-name="requirements.txt"><figcaption><b>requirements.txt</b><span><button type="button" class="theme-btn copy">Copy</button> <button type="button" class="theme-btn dl">Download</button></span></figcaption><Code code={requirementsTxt} lang="ini" themes={themes} defaultColor={false} /></figure>
+      <figure class="code" data-name="environment.yml"><figcaption><b>environment.yml</b><span><button type="button" class="theme-btn copy">Copy</button> <button type="button" class="theme-btn dl">Download</button></span></figcaption><Code code={environmentYml} lang="yaml" themes={themes} defaultColor={false} /></figure>
+      <figure class="code" data-name="setup-venv.sh"><figcaption><b>Setup with venv + pip</b><span><button type="button" class="theme-btn copy">Copy</button></span></figcaption><Code code={venvCmds} lang="bash" themes={themes} defaultColor={false} /></figure>
+      <figure class="code" data-name="setup-conda.sh"><figcaption><b>Setup with conda</b><span><button type="button" class="theme-btn copy">Copy</button></span></figcaption><Code code={condaCmds} lang="bash" themes={themes} defaultColor={false} /></figure>
+    </div>
+    <div class="tablewrap" style="margin-top:16px"><table class="obs" style="min-width:0">
+      <thead><tr><th>Package</th><th>Version</th><th>Used for</th></tr></thead>
+      <tbody>{pk.packages.map(p => <tr><td><a href={p.docs} target="_blank" rel="noopener"><code>{p.name}</code></a></td><td class="mono">{p.version}</td><td class="notes">{p.role}{p.note && <><br /><small style="color:var(--faint)">{p.note}</small></>}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section class="s" id="pipeline"><header><span class="eyebrow">Pipeline</span><h2>From raw frames to a mid-transit time</h2></header>
+    <p class="lede" style="margin-bottom:14px">Click a step for the detail and its code skeleton. Reduction runs on each night's data; the second flow joins the new mid-times to the archive and compares the three ephemeris models.</p>
+    {[['reduction', 'Reduction pipeline'], ['oc', 'O–C analysis']].map(([key, label]) => (
+      <div class="flow" data-flow={key}>
+        <h3>{label}</h3>
+        <ol class="steps">{m[key].map((s, i) => <li><button type="button" class={`step ${s.tool === 'result' || s.tool === 'data' ? 'end' : ''}`} data-id={s.id} data-sk={s.skeleton ?? ''}><span class="n">{i + 1}</span><b>{s.title}</b><small>{s.tool}</small></button></li>)}</ol>
+        <div class="stepinfo" aria-live="polite"><b></b><p></p><a href="#skeletons" class="skel" hidden></a></div>
+        <script type="application/json" class="flowdata" set:html={JSON.stringify(m[key])} />
+      </div>
+    ))}
+    <h3 style="margin-top:28px">Observing-night checklist</h3>
+    <ul class="checklist">{m.checklist.map(c => <li><b>{c.when}</b><span>{c.text}</span></li>)}</ul>
+    <p class="byline" style="margin-top:12px">The TikZ source for these flowcharts is in your <a href="https://xhivvy.github.io/xhivvy/dr-pipeline.html" target="_blank" rel="noopener">Physics Notebook</a>.</p>
+  </section>
+
+  <section class="s" id="skeletons"><header><span class="eyebrow">Code</span><h2>Python skeletons, one per stage</h2></header>
+    <p class="lede" style="margin-bottom:14px">Structure and library calls are in place; each <code>TODO</code> marks a part still to write and test. Shown exactly as in the project files.</p>
+    <div class="skels">
+      {m.skeletons.map(s => (
+        <details class="skel-item" id={`sk-${s.file.replace('.py', '')}`}>
+          <summary><span class="n">{s.stage}</span><span class="t"><b>{s.title}</b> <i>{s.sub}</i></span><span class="chip" style="--c: var(--c-python)">{s.uses}</span><span class="byline">{lines(skel[s.file])} lines</span></summary>
+          <figure class="code" data-name={s.file}><figcaption><b>{s.file}</b><span><button type="button" class="theme-btn copy">Copy</button> <button type="button" class="theme-btn dl">Download</button></span></figcaption><Code code={skel[s.file].trim()} lang="python" themes={themes} defaultColor={false} /></figure>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="s" id="oc"><header><span class="eyebrow">Interactive</span><h2>O–C model explorer</h2></header>
+    <p class="lede" style="margin-bottom:14px">Simulate transit mid-times, then fit the three models on equal footing as in the analysis plan. Drag the sliders and watch when decay can, and cannot, be told apart from apsidal precession.</p>
+    <aside class="callout note"><span class="k">Synthetic data</span><div>Nothing here is a measurement. The data are generated in your browser with a fixed random seed, so this explains the method rather than reporting a result. Defaults are WASP-12b-like (P = 1.0914 d, about 5,000 epochs).</div></aside>
+    <div class="ocgrid">
+      <div class="occtl">
+        <label>True model<select id="o-kind"><option value="decay">Orbital decay</option><option value="apsidal">Apsidal precession</option><option value="linear">Constant period</option></select></label>
+        <label>Ṗ (ms/yr) <b id="v-pdot">−30</b><input type="range" id="o-pdot" min="-60" max="0" step="1" value="-30" /></label>
+        <label>Precession amplitude (s) <b id="v-amp">120</b><input type="range" id="o-amp" min="20" max="400" step="10" value="120" /></label>
+        <label>Precession period (epochs) <b id="v-prec">6000</b><input type="range" id="o-prec" min="1500" max="30000" step="500" value="6000" /></label>
+        <label>Number of mid-times <b id="v-n">60</b><input type="range" id="o-n" min="10" max="200" step="1" value="60" /></label>
+        <label>Timing error (s) <b id="v-sig">60</b><input type="range" id="o-sig" min="10" max="200" step="5" value="60" /></label>
+        <label>Baseline (epochs) <b id="v-E">5000</b><input type="range" id="o-E" min="1000" max="8000" step="250" value="5000" /></label>
+        <button type="button" class="theme-btn" id="o-redraw">New random draw</button>
+      </div>
+      <div><div id="ocplot" class="plot" aria-label="O minus C diagram"></div></div>
+    </div>
+    <div class="tablewrap" style="margin-top:14px"><table class="obs" style="min-width:0" id="octable"><thead><tr><th>Model</th><th>k</th><th>χ²</th><th>BIC</th><th>ΔBIC</th><th>Fitted parameter</th></tr></thead><tbody></tbody></table></div>
+    <p class="verdict" id="overdict"></p>
+  </section>
+
+  <section class="s" id="notebooks"><header><span class="eyebrow">Notebooks</span><h2>Jupyter notebooks & workflows</h2></header>
+    <div class="grid c2">
+      {m.notebooks.map(nb => (
+        <div class="card" style="--c: var(--c-python)"><span class="k">{nb.status}</span><h3>{nb.title}</h3><p><code>{nb.file}</code></p>{nb.url ? <p style="margin-top:8px"><a href={nb.url} target="_blank" rel="noopener">Open notebook →</a></p> : <p style="margin-top:8px;color:var(--faint)">Link added once the notebook is published.</p>}</div>
+      ))}
+    </div>
+    <p class="byline" style="margin-top:12px">To link a notebook, set its <code>url</code> in <code>src/data/methodology.json</code> (a GitHub, nbviewer or Colab address).</p>
+  </section>
+
+  <section class="s" id="resources"><header><span class="eyebrow">Resources</span><h2>Archives, data sources and documentation</h2></header>
+    <div class="tablewrap"><table class="obs" style="min-width:0"><thead><tr><th>Resource</th><th>Used for</th></tr></thead><tbody>
+      {m.archives.map(a => <tr><td><a href={a.url} target="_blank" rel="noopener">{a.name}</a></td><td class="notes">{a.use}</td></tr>)}
+    </tbody></table></div>
+    <div class="grid c3" style="margin-top:16px">
+      <div class="card" style="--c: var(--c-python)"><span class="k">Your notes</span><h3>Physics Notebook</h3><p><a href="https://xhivvy.github.io/xhivvy/dr-python.html" target="_blank" rel="noopener">Python skeletons</a> · <a href="https://xhivvy.github.io/xhivvy/dr-oc.html" target="_blank" rel="noopener">O–C explorer</a> · <a href="https://xhivvy.github.io/xhivvy/lib-batman.html" target="_blank" rel="noopener">batman</a> · <a href="https://xhivvy.github.io/xhivvy/lib-emcee.html" target="_blank" rel="noopener">emcee</a></p></div>
+    </div>
+    <p class="byline" style="margin-top:14px">Method references used above (not yet in <code>references.bib</code>): Eastman, Siverd &amp; Gaudi (2010) on BJD time conversion; Kreidberg (2015) for batman; Foreman-Mackey et al. (2013) for emcee; Patra et al. (2017) for the Q′⋆ relation.</p>
+  </section>
+
+  <script>
+    // ---------- copy / download buttons on code blocks ----------
+    const flash = (b, t) => { const o = b.textContent; b.textContent = t; setTimeout(() => (b.textContent = o), 1400); };
+    document.querySelectorAll('figure.code').forEach(fig => {
+      const text = () => fig.querySelector('code').textContent.replace(/\n$/, '') + '\n';
+      fig.querySelector('.copy')?.addEventListener('click', async (e) => { const btn = e.currentTarget; try { await navigator.clipboard.writeText(text()); flash(btn, 'Copied ✓'); } catch { flash(btn, 'Select & copy'); } });
+      fig.querySelector('.dl')?.addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text()], { type: 'text/plain' })); a.download = fig.dataset.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+    });
+
+    // ---------- pipeline stepper ----------
+    document.querySelectorAll('.flow').forEach(flow => {
+      const data = JSON.parse(flow.querySelector('.flowdata').textContent), info = flow.querySelector('.stepinfo');
+      const show = (id) => {
+        const s = data.find(d => d.id === id); if (!s) return;
+        flow.querySelectorAll('.step').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+        info.querySelector('b').textContent = `${s.title} · ${s.tool}`; info.querySelector('p').textContent = s.detail;
+        const a = info.querySelector('.skel'); a.hidden = !s.skeleton; if (s.skeleton) { a.textContent = `Open ${s.skeleton} →`; a.dataset.file = s.skeleton; }
+        info.hidden = false;
+      };
+      flow.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => show(b.dataset.id)));
+      info.querySelector('.skel').addEventListener('click', (e) => { e.preventDefault(); const d = document.getElementById('sk-' + e.currentTarget.dataset.file.replace('.py', '')); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } });
+      info.hidden = true; show(data[0].id);
+    });
+
+    // ---------- O-C explorer (Plotly, loaded when the section scrolls into view) ----------
+    import { simulate, fitAll } from '../lib/ocfit.js';
+    import { draw, palette } from '../lib/plot.js';
+    const $ = (id) => document.getElementById(id);
+    let seed = 7, started = false;
+    const read = () => ({ kind: $('o-kind').value, pdotMsYr: +$('o-pdot').value, apsAmpS: +$('o-amp').value, precPeriodE: +$('o-prec').value, n: +$('o-n').value, sigmaS: +$('o-sig').value, Emax: +$('o-E').value, Pdays: 1.09142, seed });
+    const run = async () => {
+      const p = read(); $('v-pdot').textContent = p.pdotMsYr; $('v-amp').textContent = p.apsAmpS; $('v-prec').textContent = p.precPeriodE; $('v-n').textContent = p.n; $('v-sig').textContent = p.sigmaS; $('v-E').textContent = p.Emax;
+      $('o-pdot').disabled = p.kind !== 'decay'; $('o-amp').disabled = $('o-prec').disabled = p.kind !== 'apsidal';
+      const d = simulate(p), f = fitAll(d, p.Emax), lin = f.models[0], c = palette();
+      const base = (e) => lin.curve(e), grid = Array.from({ length: 400 }, (_, i) => (i / 399) * p.Emax), min = (s) => s / 60;
+      const traces = [
+        { x: d.E, y: d.y.map((v, i) => min(v - base(d.E[i]))), error_y: { type: 'data', array: d.sig.map(min), visible: true, color: c[0], thickness: 1 }, mode: 'markers', name: 'mid-times', marker: { color: c[0], size: 7 }, hovertemplate: 'epoch %{x}<br>O−C %{y:.2f} min<extra></extra>' },
+        ...f.models.map((mod, j) => ({ x: grid, y: grid.map(e => min(mod.curve(e) - base(e))), mode: 'lines', name: mod.name, line: { color: [c[3], c[1], c[2]][j], width: 2.5, dash: j === 0 ? 'dot' : 'solid' }, hoverinfo: 'skip' })),
+      ];
+      await draw($('ocplot'), traces, { xaxis: { title: 'Epoch' }, yaxis: { title: 'O − C (minutes)' }, legend: { orientation: 'h', y: 1.12 }, height: 420 });
+      $('octable').tBodies[0].innerHTML = f.models.map(mod => `<tr class="${mod === f.winner ? 'best' : ''}"><td>${mod.name}</td><td>${mod.k}</td><td>${mod.chi2.toFixed(1)}</td><td>${mod.bic.toFixed(1)}</td><td>${mod.dbic.toFixed(1)}</td><td class="notes">${mod.note}</td></tr>`).join('');
+      const strong = f.margin > 10;
+      $('overdict').innerHTML = `<b>${f.winner.name}</b> has the lowest BIC. ` + (strong ? `The margin over the next model is ΔBIC = ${f.margin.toFixed(1)} (> 10, “very strong”).` : `But the margin over the next model is only ΔBIC = ${f.margin.toFixed(1)} (below 10), so the data <b>do not decisively</b> separate the models. This is exactly why all three are compared equally.`);
+    };
+    const kick = () => { if (!started) { started = true; run(); } };
+    document.querySelectorAll('.occtl input, .occtl select').forEach(el => el.addEventListener('input', () => started && run()));
+    $('o-redraw').addEventListener('click', () => { seed += 1; started = true; run(); });
+    new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { kick(); io.disconnect(); } }, { rootMargin: '200px' }).observe($('oc'));
+  </script>
 </Base>

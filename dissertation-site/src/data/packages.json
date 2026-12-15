@@ -1,0 +1,21 @@
+{
+  "python": "3.13",
+  "testedOn": "2026-12-15",
+  "packages": [
+    { "name": "numpy", "version": "2.5.5", "role": "Arrays and numerics", "docs": "https://numpy.org/doc/" },
+    { "name": "scipy", "version": "1.18.1", "role": "Optimisation (ephemeris fits), statistics", "docs": "https://docs.scipy.org/doc/scipy/" },
+    { "name": "pandas", "version": "2.3.3", "role": "Timing tables, observation log", "docs": "https://pandas.pydata.org/docs/" },
+    { "name": "matplotlib", "version": "3.11.2", "role": "Figures for the write-up", "docs": "https://matplotlib.org/stable/" },
+    { "name": "astropy", "version": "8.0.3", "role": "FITS I/O, UTC to BJD_TDB, sigma clipping, Lomb-Scargle", "docs": "https://docs.astropy.org/" },
+    { "name": "astroquery", "version": "0.4.12", "role": "Gaia, SIMBAD, VizieR, MAST, Exoplanet Archive queries", "docs": "https://astroquery.readthedocs.io/" },
+    { "name": "astroplan", "version": "0.10.1", "role": "Visibility and airmass planning", "docs": "https://astroplan.readthedocs.io/" },
+    { "name": "photutils", "version": "3.1.1", "role": "Centroids, aperture and annulus photometry", "docs": "https://photutils.readthedocs.io/" },
+    { "name": "ccdproc", "version": "2.5.1", "role": "Master bias/dark/flat, frame calibration", "docs": "https://ccdproc.readthedocs.io/" },
+    { "name": "lightkurve", "version": "2.6.0", "role": "Download and clean TESS light curves", "docs": "https://lightkurve.github.io/lightkurve/" },
+    { "name": "batman-package", "version": "2.5.3", "role": "Transit light-curve model", "docs": "https://lkreidberg.github.io/batman/docs/html/index.html", "note": "Imports distutils, which Python 3.12+ removed: install setuptools alongside it." },
+    { "name": "emcee", "version": "3.1.6", "role": "MCMC posteriors", "docs": "https://emcee.readthedocs.io/" },
+    { "name": "corner", "version": "2.3.0", "role": "Corner plots of posteriors", "docs": "https://corner.readthedocs.io/" },
+    { "name": "jupyterlab", "version": "4.7.0", "role": "Notebooks", "docs": "https://jupyterlab.readthedocs.io/" },
+    { "name": "setuptools", "version": "84.2.1", "role": "Provides distutils for batman on Python 3.12+", "docs": "https://setuptools.pypa.io/" }
+  ]
+}

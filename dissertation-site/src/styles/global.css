@@ -216,3 +216,32 @@ table.obs tbody tr:hover { background: color-mix(in srgb, var(--sec) 6%, transpa
 .drop { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; padding: 22px; border: 2px dashed var(--line-strong); border-radius: var(--radius); text-align: center; color: var(--muted); cursor: pointer; } .drop.over, .drop:hover { border-color: var(--sec); color: var(--ink); } .drop small { color: var(--faint); }
 dialog#lb { max-width: min(94vw, 1100px); width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel-solid); color: var(--ink); padding: 16px; } dialog#lb::backdrop { background: #000b; }
 dialog#lb img { width: 100%; max-height: 72vh; object-fit: contain; background: #02040c; border-radius: 8px; } dialog#lb figcaption { padding: 10px 2px; font-size: .9rem; color: var(--muted); } dialog#lb .theme-btn { margin-top: 4px; }
+
+/* ---------- python & methodology ---------- */
+figure.code { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--code-bg); overflow: hidden; min-width: 0; }
+figure.code figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+figure.code figcaption .theme-btn { padding: 2px 10px; font-size: .74rem; }
+figure.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.6; background: transparent !important; }
+figure.code code { background: none; border: 0; padding: 0; font-size: inherit; }
+:root[data-theme="dark"] .astro-code, :root[data-theme="dark"] .astro-code span { color: var(--shiki-dark); }
+:root[data-theme="light"] .astro-code, :root[data-theme="light"] .astro-code span { color: var(--shiki-light); }
+.mono { font-family: var(--mono); }
+.flow { margin-top: 20px; } .flow h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.step { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; padding: 8px 12px; cursor: pointer; min-width: 130px; transition: border-color .15s, transform .15s; }
+.step:hover { border-color: var(--sec); transform: translateY(-1px); } .step.on { border-color: var(--sec); background: color-mix(in srgb, var(--sec) 14%, var(--panel)); }
+.step b { font-size: .86rem; line-height: 1.25; } .step small { color: var(--faint); font-family: var(--mono); font-size: .68rem; } .step .n { font-family: var(--mono); font-size: .68rem; color: var(--sec); }
+.step.end { border-style: dashed; }
+.stepinfo { margin-top: 12px; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--sec); border-radius: 10px; background: var(--panel); } .stepinfo b { color: var(--ink-strong); } .stepinfo p { margin: 4px 0 6px; color: var(--muted); }
+.checklist { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; } .checklist li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: .92rem; } .checklist b { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); padding-top: 2px; } .checklist span { color: var(--muted); }
+.skels { display: flex; flex-direction: column; gap: 10px; }
+.skel-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); } .skel-item[open] { border-color: var(--line-strong); }
+.skel-item summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; } .skel-item summary::-webkit-details-marker { display: none; }
+.skel-item .n { font-family: var(--mono); font-size: .75rem; color: var(--sec); width: 18px; } .skel-item .t { flex: 1; } .skel-item .t i { font-style: normal; color: var(--muted); font-size: .88rem; margin-left: 6px; }
+.skel-item figure.code { margin: 0 12px 12px; }
+.ocgrid { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: start; } .plot { min-height: 420px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 6px; }
+.occtl { display: flex; flex-direction: column; gap: 12px; } .occtl label { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; color: var(--muted); } .occtl label b { color: var(--ink-strong); font-family: var(--mono); margin-left: 4px; }
+.occtl select { font: inherit; padding: 7px 10px; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 8px; } .occtl input[type=range] { accent-color: var(--sec); } .occtl input:disabled { opacity: .35; }
+table.obs tr.best td { background: color-mix(in srgb, var(--c-python) 10%, transparent); }
+.verdict { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-left: 4px solid var(--c-python); border-radius: 10px; background: var(--panel); color: var(--muted); }
+@media (max-width: 860px) { .ocgrid { grid-template-columns: 1fr; } .checklist li { grid-template-columns: 1fr; gap: 2px; } }

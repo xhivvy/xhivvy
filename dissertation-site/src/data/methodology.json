@@ -1,0 +1,62 @@
+{
+  "reduction": [
+    { "id": "mast", "title": "Master calibrations", "tool": "ccdproc", "skeleton": "reduce.py", "detail": "Median-combine biases; bias-subtract and combine darks; bias- and dark-subtract, combine and normalise flats." },
+    { "id": "cal", "title": "Calibrate frames", "tool": "ccdproc", "skeleton": "reduce.py", "detail": "calibrated = (raw − bias − dark × t_exp / t_dark) / flat. Inspect a few frames for cosmic rays, trails and frost." },
+    { "id": "cen", "title": "Align & centroid", "tool": "photutils", "skeleton": "photometry.py", "detail": "Find the target and comparisons from Gaia positions and refine centroids. Record drift, FWHM and sky per frame." },
+    { "id": "ap", "title": "Aperture photometry", "tool": "photutils (or AstroImageJ)", "skeleton": "photometry.py", "detail": "Circular aperture plus sky annulus at several radii (for example 1.5–3 × FWHM). Keep the radius with the lowest out-of-transit scatter." },
+    { "id": "ens", "title": "Ensemble differential", "tool": "numpy", "skeleton": "ensemble.py", "detail": "Target flux ÷ summed comparison flux. Drop any comparison whose own ratio shows trends." },
+    { "id": "time", "title": "UTC → BJD_TDB", "tool": "astropy.time", "skeleton": "times.py", "detail": "Convert each mid-exposure time using the site location and target coordinates (Eastman et al. 2010)." },
+    { "id": "norm", "title": "Clean & normalise", "tool": "astropy.stats", "skeleton": null, "detail": "Sigma-clip (for example 4σ), drop clouded frames, divide by the out-of-transit median, and set errors from the out-of-transit rms." },
+    { "id": "fit", "title": "Transit fit", "tool": "batman", "skeleton": "transit_fit.py", "detail": "batman model × low-order airmass baseline; Gaussian priors on Rp/R⋆, a/R⋆ and i; tabulated limb darkening (Kreidberg 2015)." },
+    { "id": "mc", "title": "Posterior + red noise", "tool": "emcee", "skeleton": "transit_fit.py", "detail": "Sample with emcee and inflate errors by the time-averaging factor β. Accept only if depth and duration match the literature within ~2σ (Foreman-Mackey et al. 2013)." },
+    { "id": "tc", "title": "Mid-transit time", "tool": "result", "skeleton": null, "detail": "T_c ± σ in BJD_TDB: the single number this whole chain exists to produce." }
+  ],
+  "oc": [
+    { "id": "new", "title": "New mid-times", "tool": "data", "skeleton": null, "detail": "The 2027 transits, each T_c ± σ from the reduction pipeline." },
+    { "id": "arc", "title": "Archive mid-times", "tool": "data", "skeleton": "timing_table.py", "detail": "Yee 2020, Biswas 2026, ETD, ExoClock and TESS refits." },
+    { "id": "conv", "title": "Put all on BJD_TDB", "tool": "astropy.time", "skeleton": "timing_table.py", "detail": "ETD times are often HJD_UTC; convert and record the time system of every source." },
+    { "id": "tab", "title": "Timing table", "tool": "pandas", "skeleton": "timing_table.py", "detail": "Epoch E, T_c, σ and source for every transit." },
+    { "id": "lin", "title": "Linear ephemeris", "tool": "scipy", "skeleton": "ephemeris.py", "detail": "k = 2 parameters (T0, P): the constant-period hypothesis." },
+    { "id": "dec", "title": "Orbital decay", "tool": "scipy", "skeleton": "ephemeris.py", "detail": "k = 3 (quadratic): T0, P and the period change per epoch." },
+    { "id": "aps", "title": "Apsidal precession", "tool": "scipy", "skeleton": "ephemeris.py", "detail": "k = 5: T0, P_s, e, ω0, dω/dE. Has local minima, so try several starting values." },
+    { "id": "bic", "title": "χ² fit + emcee, BIC", "tool": "scipy, emcee", "skeleton": "ephemeris.py", "detail": "BIC = χ² + k ln n. The model with the lowest BIC is preferred; ΔBIC > 10 counts as very strong. All three are compared equally, and decay is not assumed." },
+    { "id": "q", "title": "Decay preferred?", "tool": "decision", "skeleton": "tides.py", "detail": "If yes: report Ṗ and Q′⋆ and say “consistent with decay”. If no: report a limit on Ṗ (linear or apsidal preferred)." },
+    { "id": "spin", "title": "Spin-up cross-check", "tool": "astropy.timeseries", "skeleton": "rotation.py", "detail": "Compare the host's rotation with the population spin-up pattern for its spectral type (Lopes & do Nascimento 2026)." }
+  ],
+  "skeletons": [
+    { "file": "reduce.py", "stage": 1, "title": "Calibration", "sub": "Bias, dark and flat masters", "uses": "ccdproc, astropy" },
+    { "file": "photometry.py", "stage": 2, "title": "Photometry", "sub": "Centroids and apertures", "uses": "photutils" },
+    { "file": "ensemble.py", "stage": 3, "title": "Ensemble", "sub": "Differential light curve", "uses": "numpy" },
+    { "file": "times.py", "stage": 4, "title": "Time", "sub": "UTC to BJD_TDB", "uses": "astropy.time" },
+    { "file": "transit_fit.py", "stage": 5, "title": "Transit fit", "sub": "Model, MCMC and red noise", "uses": "batman, emcee" },
+    { "file": "timing_table.py", "stage": 6, "title": "Timing table", "sub": "New and archival mid-times", "uses": "pandas, astropy" },
+    { "file": "ephemeris.py", "stage": 7, "title": "Ephemerides", "sub": "Linear, decay, precession, BIC", "uses": "scipy" },
+    { "file": "tides.py", "stage": 8, "title": "Tides", "sub": "dP/dt and Q′⋆", "uses": "numpy" },
+    { "file": "rotation.py", "stage": 9, "title": "Spin-up", "sub": "Rotation period", "uses": "astropy.timeseries" }
+  ],
+  "checklist": [
+    { "when": "Before the trip", "text": "Fix the dates and rerun the transit windows. Make Gaia DR3 finder charts with 3–6 comparison stars within about 1 mag of the target. Run the whole pipeline on an archival TESS or ETD light curve of WASP-12b." },
+    { "when": "Afternoon", "text": "Take ≥ 20 bias frames and ≥ 10 darks at the science exposure. Check the clock synchronisation and note its offset." },
+    { "when": "Evening twilight", "text": "Take ≥ 10 sky flats in the science filter, peaking at 30–50% of full well." },
+    { "when": "Acquisition", "text": "Centre the target with all comparisons on the chip. Defocus slightly if needed to stay in the linear regime." },
+    { "when": "Sequence", "text": "Fixed exposure, cadence about 30–120 s, from ≥ 30–60 min before ingress to ≥ 30–60 min after egress. Autoguide; no refocusing, filter changes or re-pointing (log the time if unavoidable)." },
+    { "when": "Quick look", "text": "Reduce roughly the same night and check the transit depth. Flag the night for a repeat if it is missing." },
+    { "when": "Morning", "text": "Dawn flats if the evening set failed, closing bias and darks, and copy the raw data to two places." }
+  ],
+  "archives": [
+    { "name": "ExoClock", "use": "Ephemerides, predictions, homogeneous mid-times", "url": "https://www.exoclock.space/" },
+    { "name": "Exoplanet Transit Database (ETD)", "use": "Amateur and professional mid-times with quality flags", "url": "http://var2.astro.cz/ETD/" },
+    { "name": "NASA Exoplanet Archive", "use": "System parameters for priors and Q′⋆", "url": "https://exoplanetarchive.ipac.caltech.edu/" },
+    { "name": "MAST (TESS)", "use": "Space-based light curves to refit for mid-times", "url": "https://mast.stsci.edu/" },
+    { "name": "Gaia", "use": "Comparison stars: positions, magnitudes, colours, variability flags", "url": "https://www.cosmos.esa.int/gaia" },
+    { "name": "SIMBAD", "use": "Spectral types and identifiers", "url": "https://simbad.cds.unistra.fr/" },
+    { "name": "Transit Finder (Swarthmore)", "use": "Transit windows with airmass for a site and date", "url": "https://astro.swarthmore.edu/transits/" }
+  ],
+  "notebooks": [
+    { "file": "01_calibration.ipynb", "title": "Calibration & master frames", "status": "planned", "url": null },
+    { "file": "02_photometry.ipynb", "title": "Aperture photometry & differential light curve", "status": "planned", "url": null },
+    { "file": "03_transit_fit.ipynb", "title": "Transit fit & mid-transit time (batman + emcee)", "status": "planned", "url": null },
+    { "file": "04_oc_models.ipynb", "title": "O–C: linear vs decay vs precession", "status": "planned", "url": null },
+    { "file": "05_spinup.ipynb", "title": "Spin-up cross-check", "status": "planned", "url": null }
+  ]
+}

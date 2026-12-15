@@ -16,6 +16,10 @@ $$
 
 where $T_0$ is a reference mid-transit time, $P$ is the orbital period, and $\dot P$ the period derivative. A non-zero, negative $\dot P$ is the signature of orbital decay on an observed-minus-calculated (O&minus;C) diagram, as opposed to the purely linear ($\dot P = 0$) term expected for a constant period. This quadratic form is universally tested against linear and apsidal-precession alternatives by every decay study discussed below <Cite ids="yee2020orbit,biswas2026revisiting,bacsturk2025orbit,winn2025orbital,sodickson2025search" />.
 
+<Callout type="gotcha" title="Notation check">
+In Eq. (2), $\dot P$ multiplies $E^2$ directly, so here it must mean the period change **per epoch**, $dP/dE$ (the form used in the `dPdE` argument of the `ephemeris.py` skeleton). The usual dimensionless decay rate is $\dot P = dP/dt = (1/P)\,dP/dE$, which gives a quadratic term $\tfrac12\,\dot P\,P\,E^2$. Pick one convention and say so where Eq. (2) first appears in the dissertation; the literature-review PDF currently uses the first for the equation and the second for the $-31.97$ ms/yr value.
+</Callout>
+
 ### Status of the best-documented cases
 
 | System | Host type | Reported status | Source |
