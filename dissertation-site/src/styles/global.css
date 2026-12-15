@@ -381,3 +381,5 @@ input[type="file"] { max-width: 100%; min-width: 0; font-size: .82rem; }
 .addtag { width: 110px; font-size: .8rem; padding: 3px 8px; } .mynote { flex: 1 1 100%; } .mynote summary { cursor: pointer; font-size: .82rem; color: var(--muted); } .mynote textarea { width: 100%; margin-top: 6px; font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; }
 .ref[data-st="read"] h3 { opacity: .72; }
 .addtag, .rq input[type="text"] { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; font: inherit; font-size: .8rem; }
+.lform input, .lform select, .addrow input, #plimit { font: inherit; font-size: .92rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 12px; } .lform input:focus, .lform select:focus, .addrow input:focus { border-color: var(--sec); outline: none; }
+.lform input::placeholder, .addrow input::placeholder { color: var(--faint); }
