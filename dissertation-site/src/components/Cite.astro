@@ -9,4 +9,4 @@ const items = keys.map(k => { const r = refMap[k]; if (!r) throw new Error(`Unkn
 const base = import.meta.env.BASE_URL;
 const authorsLine = (r) => r.authors.length > 6 ? r.authors.slice(0, 6).join(', ') + ', et al.' : r.authors.join(', ');
 ---
-{!t && '('}{items.map((r, i) => (<Fragment>{i > 0 && '; '}<a class="cite" href={`${base}references/#${r.id}`}>{t ? `${r.short} (${r.year})` : `${r.short} ${r.year}`}<span class="tip" role="tooltip"><b>{r.title}</b><span>{authorsLine(r)} ({r.year})</span><em>{venueLine(r)}</em><small>Click to open in References</small></span></a></Fragment>))}{!t && ')'}
+{!t && '('}{items.map((r, i) => (<Fragment>{i > 0 && '; '}<a class="cite" href={`${base}research/#${r.id}`}>{t ? `${r.short} (${r.year})` : `${r.short} ${r.year}`}<span class="tip" role="tooltip"><b>{r.title}</b><span>{authorsLine(r)} ({r.year})</span><em>{venueLine(r)}</em><small>Click to open in References</small></span></a></Fragment>))}{!t && ')'}

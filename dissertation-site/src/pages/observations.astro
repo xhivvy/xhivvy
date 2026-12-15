@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tabs from '../components/Tabs.astro';
+import live from '../data/live.json';
 import { observations, obsStats } from '../lib/observations.js';
 import targets from '../data/targets.json';
 import gallery from '../data/gallery.json';
@@ -13,11 +15,33 @@ const cols = [
   ['exposure_s', 'Exp (s)', 'n'], ['frames', 'Frames', 'n'], ['airmass_start', 'Airmass start', 'n'], ['airmass_end', 'Airmass end', 'n'], ['seeing_arcsec', 'Seeing (")', 'n'], ['status', 'Status', 's'], ['notes', 'Notes', 's'],
 ];
 const types = [...new Set(gallery.map(g => g.type))];
+const tabs = [{ id: 'plan', label: 'Fieldwork plan' }, { id: 'log', label: 'Log' }, { id: 'sky', label: 'Sky viewer' }, { id: 'gallery', label: 'Gallery' }, { id: 'telescopes', label: 'Telescopes' }];
+const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitudeDeg, targets: targets.map(({ id, name, ra, dec, periodDays, ephemeris, pdotMsPerYr }) => ({ id, name, ra, dec, periodDays, ephemeris, pdotMsPerYr })) };
 ---
 <Base title="Calar Alto Observations" section="obs" eyebrow="Fieldwork"
       lede="Observation log, image gallery and an interactive sky viewer for the three targets. Calar Alto Observatory (CAHA), Spain: 37.2236° N, 2.5462° W, 2,168 m.">
 
-  <section class="s" id="log"><header><span class="eyebrow">Observation log</span><h2>Nights at the telescope</h2></header>
+  <Tabs tabs={tabs} />
+
+  <section class="s" id="plan" data-panel>
+    <p class="panel-sub">Every predicted transit in the fieldwork window, with the Sun, altitude and Moon at Calar Alto. Use it to choose your five nights.</p>
+    <div class="filters" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px">
+      <label>Minimum altitude <input type="range" id="pmin" min="15" max="60" step="1" /> <b id="pminv" class="mono"></b></label>
+      <label>Target <select id="ptar"><option value="">All three</option>{targets.map(t => <option value={t.id}>{t.name}</option>)}</select></label>
+      <label>Show <select id="pgr"><option value="use">Usable transits</option><option value="all">All transits</option></select></label>
+      <button type="button" class="theme-btn" id="pcsv">Copy CSV</button>
+    </div>
+    <div id="nightgrid" class="nightgrid" aria-label="Usable transits by night"></div>
+    <div class="tablewrap" style="margin-top:16px"><table class="obs" style="min-width:0">
+      <thead><tr><th>Night</th><th>Target</th><th>Ingress</th><th>Mid-transit</th><th>Egress</th><th>Alt at mid</th><th>Sun</th><th>Moon</th><th>Coverage</th></tr></thead>
+      <tbody id="ptb"></tbody>
+    </table></div>
+    <p id="pnote" class="byline" style="margin-top:10px"></p>
+    <aside class="callout note"><span class="k">How times are computed</span><div>ExoClock gives mid-times in BJD<sub>TDB</sub>. They are converted to UTC by subtracting TT−UTC (69.184 s) and the light-travel time from Earth to the Solar System barycentre, up to about ±2.5 min in March. Times are not corrected for the ExoClock ephemeris uncertainty (about a few seconds per epoch by 2027) or for any real period change. Times shown are Calar Alto local time (CET until 28 March 2027); UTC is in the tooltip. <b>Coverage</b>: <i>Full + baseline</i> has an hour of astronomical-dark baseline on both sides above the minimum altitude, <i>Full transit</i> has ingress to egress in astronomical twilight or darker, <i>Partial</i> loses part of the transit.</div></aside>
+    <p id="decay" class="byline"></p>
+  </section>
+
+  <section class="s" id="log" data-panel><header><span class="eyebrow">Observation log</span><h2>Nights at the telescope</h2></header>
     <div class="grid c4" style="margin-bottom:14px">
       <div class="card stat"><div class="n">{obsStats.nightsObserved} / 5</div><div class="l">nights observed</div></div>
       <div class="card stat"><div class="n">{obsStats.exposureHours.toFixed(1)}</div><div class="l">hours on target</div></div>
@@ -51,7 +75,7 @@ const types = [...new Set(gallery.map(g => g.type))];
     <p class="byline" id="onone" hidden>No rows match.</p>
   </section>
 
-  <section class="s" id="sky"><header><span class="eyebrow">Sky viewer</span><h2>Target fields in Aladin Lite</h2></header>
+  <section class="s" id="sky" data-panel><header><span class="eyebrow">Sky viewer</span><h2>Target fields in Aladin Lite</h2></header>
     <p class="lede" style="margin-bottom:14px">Jump to a target, switch survey, and overlay a circle matching your detector's field of view to check for comparison stars. Positions are the SIMBAD ICRS J2000 coordinates stored in <code>src/data/targets.json</code> (* = not yet verified), and the live centre is shown below.</p>
     <div class="filters" id="skyctl">
       {targets.map(t => <button type="button" class="tagbtn" data-ra={t.ra} data-dec={t.dec} data-name={t.name} title={t.coordVerified ? 'SIMBAD coordinates' : 'Coordinates not yet verified'}>{t.name}{t.coordVerified ? '' : ' *'}</button>)}
@@ -62,7 +86,7 @@ const types = [...new Set(gallery.map(g => g.type))];
     <p class="byline" id="skyinfo" style="margin-top:8px">Centre: –</p>
   </section>
 
-  <section class="s" id="gallery"><header><span class="eyebrow">Gallery</span><h2>Images, spectra and reduced data</h2></header>
+  <section class="s" id="gallery" data-panel><header><span class="eyebrow">Gallery</span><h2>Images, spectra and reduced data</h2></header>
     <div class="filters">
       <div class="tagbar" style="margin:0" id="gtypes"><button type="button" class="tagbtn on" data-type="">all</button>{types.map(t => <button type="button" class="tagbtn" data-type={t}>{t}</button>)}</div>
     </div>
@@ -79,14 +103,44 @@ const types = [...new Set(gallery.map(g => g.type))];
     <dialog id="lb"><figure><img id="lbimg" alt="" /><figcaption id="lbcap"></figcaption></figure><button type="button" class="theme-btn" id="lbclose">Close ✕</button></dialog>
   </section>
 
-  <section class="s" id="telescopes"><header><span class="eyebrow">Observatory</span><h2>Calar Alto telescopes</h2></header>
+  <section class="s" id="telescopes" data-panel><header><span class="eyebrow">Observatory</span><h2>Calar Alto telescopes</h2></header>
     <div class="grid c3">
       {['3.5 m', '2.2 m', '1.23 m'].map(t => (<div class="card" style="--c: var(--c-obs)"><span class="k">CAHA</span><h3>{t} telescope</h3><p>Instrument and filter details to be confirmed once your allocation is known.</p></div>))}
     </div>
     <p class="byline" style="margin-top:12px">More at the <a href="https://www.caha.es/" target="_blank" rel="noopener">Calar Alto Observatory website</a>.</p>
   </section>
 
+  <script type="application/json" id="plancfg" set:html={JSON.stringify(cfg)} />
   <script>
+    import * as S from '../lib/sky.js';
+    // ---------- fieldwork plan ----------
+    {
+      const cfg = JSON.parse(document.getElementById('plancfg').textContent), $ = (i) => document.getElementById(i), tz = cfg.site.tz, obs = S.makeObserver(cfg.site);
+      const [y1, m1, d1] = cfg.fieldwork.start.split('-').map(Number), [y2, m2, d2] = cfg.fieldwork.end.split('-').map(Number);
+      const start = S.zonedToUtc(y1, m1, d1, 12, 0, tz), end = S.zonedToUtc(y2, m2, d2 + 1, 12, 0, tz);
+      const lab = { full: 'Full + baseline', good: 'Full transit', partial: 'Partial', no: 'Not observable' }, cls = { full: 'observed', good: 'planned', partial: 'partial', no: 'example' };
+      const pmin = $('pmin'), ptar = $('ptar'), pgr = $('pgr');
+      pmin.value = cfg.minAlt; let rows = [];
+      const nightKey = (d) => S.wall(new Date(d.getTime() - 12 * 3600e3), tz).slice(0, 10);
+      const hm = (d) => S.fmtZoned(d, tz), uh = (d) => d.toISOString().slice(11, 16);
+      const render = () => {
+        const minAlt = +pmin.value; $('pminv').textContent = minAlt + '°';
+        const all = S.transitSchedule(obs, cfg.targets, start, end, { minAlt });
+        rows = all.filter(r => (!ptar.value || r.targetId === ptar.value) && (pgr.value === 'all' || r.grade !== 'no'));
+        const nights = {}; all.filter(r => r.grade !== 'no' && (!ptar.value || r.targetId === ptar.value)).forEach(r => (nights[nightKey(r.mid)] ??= []).push(r));
+        const fmtN = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+        const keys = []; for (let t = start.getTime(); t < end.getTime(); t += 86400e3) keys.push(nightKey(new Date(t + 13 * 3600e3)));
+        $('nightgrid').innerHTML = [...new Set(keys)].map(k => { const rs = nights[k] ?? []; return `<div class="nightcell ${rs.length ? '' : 'empty'}"><b>${fmtN(k)}</b>${rs.map(r => `<span class="pill ${cls[r.grade]}" title="${lab[r.grade]}, mid ${uh(r.mid)} UTC">${r.target.replace('b', '')} ${hm(r.mid)}</span>`).join('') || '<small>none</small>'}</div>`; }).join('');
+        $('ptb').innerHTML = rows.map(r => `<tr class="${r.grade === 'full' ? 'best' : ''}"><td>${fmtN(nightKey(r.mid))}</td><td><b>${r.target}</b></td><td class="mono" title="${uh(r.ingress)} UTC">${hm(r.ingress)}</td><td class="mono" title="${uh(r.mid)} UTC">${hm(r.mid)}</td><td class="mono" title="${uh(r.egress)} UTC">${hm(r.egress)}</td><td class="mono">${r.pts.mid.alt.toFixed(0)}°</td><td class="mono">${r.pts.mid.sun.toFixed(0)}°</td><td class="mono">${r.sepMoon.toFixed(0)}° · ${(r.moonIllum * 100).toFixed(0)}%${r.moonAlt < 0 ? ' (down)' : ''}</td><td><span class="pill ${cls[r.grade]}">${lab[r.grade]}</span></td></tr>`).join('') || '<tr><td colspan="9">No transits match.</td></tr>';
+        const n = all.filter(r => r.grade === 'full' || r.grade === 'good').length;
+        $('pnote').textContent = `${rows.length} transit(s) shown; ${n} have a full transit in the window above ${minAlt}°.`;
+        const w = cfg.targets.find(t => t.pdotMsPerYr), f = w && all.find(r => r.targetId === w.id);
+        if (w && f) { const P = w.periodDays * 86400, dPdE = (w.pdotMsPerYr / 1000 / (365.25 * 86400)) * P, mins = 0.5 * dPdE * f.epoch * f.epoch / 60; $('decay').textContent = `Science check: if ${w.name} is decaying at ${w.pdotMsPerYr} ms/yr, the quadratic term alone puts its March 2027 transits about ${Math.abs(mins).toFixed(0)} min ${mins < 0 ? 'earlier' : 'later'} than the linear ephemeris (epoch ${f.epoch} from T0). This is indicative only, since the real offset depends on how the ephemeris was fitted.`; }
+      };
+      [pmin, ptar, pgr].forEach(e => e.addEventListener('input', render));
+      $('pcsv').addEventListener('click', async (e) => { const b = e.currentTarget, h = 'night,target,ingress_utc,mid_utc,egress_utc,alt_mid_deg,sun_alt_mid_deg,moon_sep_deg,moon_illum,coverage', ls = rows.map(r => [nightKey(r.mid), r.target, r.ingress.toISOString(), r.mid.toISOString(), r.egress.toISOString(), r.pts.mid.alt.toFixed(1), r.pts.mid.sun.toFixed(1), r.sepMoon.toFixed(0), r.moonIllum.toFixed(2), lab[r.grade]].join(',')); try { await navigator.clipboard.writeText([h, ...ls].join('\n')); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Copy failed'; } setTimeout(() => (b.textContent = 'Copy CSV'), 1500); });
+      render();
+    }
     // ---------- observation log: filter + sort ----------
     const tbl = document.getElementById('obs'), tb = tbl.tBodies[0], rows = [...tb.rows];
     const q = document.getElementById('oq'), ft = document.getElementById('ftel'), fr = document.getElementById('ftar'), fs = document.getElementById('fsta');

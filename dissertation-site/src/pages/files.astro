@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tabs from '../components/Tabs.astro';
 import idx from '../data/files-index.json';
 const base = import.meta.env.BASE_URL;
 const kinds = [...new Set(idx.files.map(f => f.kind))];
+const tabs = [{ id: 'browse', label: 'Browse' }, { id: 'local', label: 'Quick look' }, { id: 'add', label: 'Adding files' }];
 const label = { pdf: 'PDF', image: 'Image', table: 'Table', fits: 'FITS', text: 'Text / code', other: 'Other' };
 ---
 <Base title="Files & Data Archive" section="files" eyebrow="Archive"
       lede="Reports, tables, figures and FITS files for the project. Preview most types in the browser, or download them.">
 
-  <section class="s" id="browse"><header><span class="eyebrow">Archive</span><h2>Project files</h2></header>
+  <Tabs tabs={tabs} />
+
+  <section class="s" id="browse" data-panel><header><span class="eyebrow">Archive</span><h2>Project files</h2></header>
     <div class="filters" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <input type="search" id="fq" placeholder="Filter files…" aria-label="Filter files" style="min-width:220px" />
       <span id="fk" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="tagbtn on" data-k="">All ({idx.files.length})</button>{kinds.map(k => <button type="button" class="tagbtn" data-k={k}>{label[k]} ({idx.files.filter(f => f.kind === k).length})</button>)}</span>
@@ -27,12 +31,12 @@ const label = { pdf: 'PDF', image: 'Image', table: 'Table', fits: 'FITS', text: 
     {idx.external.length > 0 && <div class="grid c2" style="margin-top:14px">{idx.external.map(x => <a class="card" href={x.url} target="_blank" rel="noopener" style="text-decoration:none"><span class="k">External</span><h3>{x.title} ↗</h3><p>{x.note}</p></a>)}</div>}
   </section>
 
-  <section class="s" id="local"><header><span class="eyebrow">Quick look</span><h2>Preview a file from your computer</h2></header>
+  <section class="s" id="local" data-panel><header><span class="eyebrow">Quick look</span><h2>Preview a file from your computer</h2></header>
     <label class="drop" id="fdrop"><input type="file" id="ffile" hidden /><b>Drop a file here</b> or click to choose<small>PDF, image, CSV/TSV, FITS (header only) or text. It stays in your browser and is never uploaded.</small></label>
     <div id="localbox" style="margin-top:14px"></div>
   </section>
 
-  <section class="s" id="add"><header><span class="eyebrow">How it works</span><h2>Adding files</h2></header>
+  <section class="s" id="add" data-panel><header><span class="eyebrow">How it works</span><h2>Adding files</h2></header>
     <ol class="steps" style="color:var(--muted)">
       <li>Copy files into <code>public/files/</code> (sub-folders are fine).</li>
       <li>Optionally describe them in <code>public/files/manifest.json</code> (title, description, tags, status).</li>

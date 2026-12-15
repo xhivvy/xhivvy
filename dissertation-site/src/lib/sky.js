@@ -78,3 +78,46 @@ export function twilightTimes(grid, tz) {
   out.astroDusk = find((a, b) => a > -18 && b <= -18); out.astroDawn = find((a, b) => a < -18 && b >= -18);
   return out;
 }
+
+// ---------- barycentric time ----------
+// ExoClock mid-times are BJD_TDB. A telescope clock runs on UTC, so convert:
+//   BJD_TDB = JD_UTC + (TT-UTC)/86400 + (r_earth_bary . n)/c      (TDB ~ TT to <2 ms; Shapiro term ignored)
+// Earth's position is taken from the barycentric ephemeris. TT-UTC = 32.184 s + 37 leap seconds (valid 2017 onward).
+const C_AU_PER_DAY = 173.1446326847, TT_MINUS_UTC_DAYS = (32.184 + 37) / 86400, J2000_JD = 2451545.0;
+const dateFromJd = (j) => new Date((j - 2440587.5) * 86400000);
+export function roemerDays(date, raDeg, decDeg) {
+  const e = A.BaryState(A.Body.Earth, date), n = [Math.cos(decDeg * rad) * Math.cos(raDeg * rad), Math.cos(decDeg * rad) * Math.sin(raDeg * rad), Math.sin(decDeg * rad)];
+  return (e.x * n[0] + e.y * n[1] + e.z * n[2]) / C_AU_PER_DAY;        // astronomy-engine gives EQJ (ICRS-aligned) AU
+}
+export function bjdTdbToDate(bjd, raDeg, decDeg) {
+  let d = dateFromJd(bjd - TT_MINUS_UTC_DAYS);
+  for (let i = 0; i < 3; i++) d = dateFromJd(bjd - TT_MINUS_UTC_DAYS - roemerDays(d, raDeg, decDeg));
+  return d;
+}
+export const dateToBjdTdb = (d, raDeg, decDeg) => jd(d) + TT_MINUS_UTC_DAYS + roemerDays(d, raDeg, decDeg);
+
+// ---------- transit schedule ----------
+// Quality of each predicted transit for one site. "full" = ingress-to-egress plus `baselineH` either side is in
+// astronomical night (Sun < -18 deg) with the target above minAlt; "partial" = the transit itself is partly usable.
+export function transitSchedule(obs, targets, startUtc, endUtc, { minAlt = 30, baselineH = 1 } = {}) {
+  const out = [];
+  targets.forEach((t) => {
+    const e = t.ephemeris; if (!e?.t0Bjd || !e?.t14Hours) return;
+    const P = t.periodDays, dur = e.t14Hours / 24, jd0 = jd(startUtc), jd1 = jd(endUtc);
+    for (let n = Math.ceil((jd0 - e.t0Bjd) / P) - 1; ; n++) {
+      const mid = bjdTdbToDate(e.t0Bjd + n * P, t.ra, t.dec), m = mid.getTime();
+      if (m > endUtc.getTime()) break; if (m < startUtc.getTime()) continue;
+      const at = (ms) => { const d = new Date(ms), p = altAz(obs, d, t.ra, t.dec); return { t: d, alt: p.alt, sun: sunAlt(obs, d) }; };
+      const half = (e.t14Hours / 2) * 3600e3, b = baselineH * 3600e3;
+      const pts = { pre: at(m - half - b), ingress: at(m - half), mid: at(m), egress: at(m + half), post: at(m + half + b) };
+      const ok = (p) => p.alt >= minAlt && p.sun < -18, okT = (p) => p.alt >= minAlt && p.sun < -12;
+      const all = ['pre', 'ingress', 'mid', 'egress', 'post'].every(k => ok(pts[k]));
+      const tr = ['ingress', 'mid', 'egress'];
+      const full = tr.every(k => ok(pts[k])) && ['pre', 'post'].every(k => okT(pts[k]) || ok(pts[k]));
+      const some = tr.some(k => okT(pts[k]));
+      const mo = moon(obs, mid), sep = separationDeg(t.ra, t.dec, mo.ra, mo.dec);
+      out.push({ target: t.name, targetId: t.id, epoch: n, mid, ingress: pts.ingress.t, egress: pts.egress.t, pts, sepMoon: sep, moonIllum: mo.illum, moonAlt: mo.alt, grade: all ? 'full' : full ? 'good' : some ? 'partial' : 'no' });
+    }
+  });
+  return out.sort((a, b) => a.mid - b.mid);
+}

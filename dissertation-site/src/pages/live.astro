@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tabs from '../components/Tabs.astro';
+import meth from '../data/methodology.json';
 import targets from '../data/targets.json';
 import live from '../data/live.json';
+const tabs = [{ id: 'tonight', label: 'Tonight' }, { id: 'planner', label: 'Planner' }, { id: 'weather', label: 'Weather' }, { id: 'webcams', label: 'Webcams & links' }];
 const tg = targets.map(({ id, name, role, ra, dec, periodDays, coordVerified, ephemeris }) => ({ id, name, role, ra, dec, periodDays, coordVerified, ephemeris }));
 const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitudeDeg, th: live.thresholds, webcams: live.webcams, targets: tg };
 ---
@@ -9,7 +12,10 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
       lede="Clocks, weather and target visibility for Calar Alto. Everything is computed in your browser; only the weather forecast is fetched.">
   <script type="application/json" id="livecfg" set:html={JSON.stringify(cfg)} />
 
-  <section class="s" id="clocks"><header><span class="eyebrow">Clocks</span><h2>{live.site.name}</h2></header>
+  <Tabs tabs={tabs} />
+
+  <section class="s" id="tonight" data-panel>
+    <h2 class="panel-title">{live.site.name}</h2>
     <p class="lede" style="margin-bottom:14px">{live.site.lat.toFixed(4)}° N, {Math.abs(live.site.lon).toFixed(4)}° W, {live.site.heightM} m.</p>
     <div class="grid c4" id="clockgrid">
       <div class="card stat"><div class="n mono" id="c-utc">–</div><div class="l">UTC</div></div>
@@ -18,14 +24,17 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
       <div class="card stat"><div class="n mono" id="c-jd">–</div><div class="l">Julian Date · <span id="c-mjd" class="mono">–</span> MJD</div></div>
     </div>
     <p id="sunline" class="lede" style="margin-top:14px"></p>
-  </section>
+  
 
-  <section class="s" id="now"><header><span class="eyebrow">Right now</span><h2>Targets at this moment</h2></header>
+  <h3 class="subh">Targets right now</h3>
     <div class="grid c3" id="nowcards"></div>
     <p class="notes" style="margin-top:10px;color:var(--muted);font-size:.85rem">Altitude includes standard atmospheric refraction. Positions are J2000 coordinates precessed to the date; proper motion (about 1″ or less by 2027) is neglected. A target counts as “observable” when it is above the minimum altitude set below and the Sun is below −12°.</p>
+      <h3 class="subh">Observing-night checklist</h3>
+    <ul class="checklist live-check">{meth.checklist.map((c, k) => <li><label><input type="checkbox" data-k={k} /><span><b>{c.when}</b> {c.text}</span></label></li>)}</ul>
+    <p class="byline">Ticks are saved in this browser only. <button type="button" class="theme-btn" id="resetcheck">Clear ticks</button></p>
   </section>
 
-  <section class="s" id="planner"><header><span class="eyebrow">Planner</span><h2>Night planner</h2></header>
+  <section class="s" id="planner" data-panel>
     <div class="filters" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px">
       <label>Night starting <input type="date" id="pdate" /></label>
       <label>Minimum altitude <input type="range" id="pmin" min="10" max="60" step="1" /> <b id="pminv" class="mono"></b></label>
@@ -43,7 +52,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
     <aside class="callout todo" id="ephnote"><span class="k">Transit windows</span><div>Transit shading needs a reference mid-time T₀ (BJD<sub>TDB</sub>), period and duration for each planet. Add them to <code>src/data/targets.json</code> under <code>ephemeris</code> (from ExoClock) and the windows will appear on this plot automatically.</div></aside>
   </section>
 
-  <section class="s" id="weather"><header><span class="eyebrow">Weather</span><h2>Conditions at the site</h2></header>
+  <section class="s" id="weather" data-panel>
     <div id="wstatus" class="lede" style="margin-bottom:12px">Loading forecast…</div>
     <div id="wgo" class="verdict" hidden></div>
     <div class="grid c4" id="wtiles" style="margin-top:12px"></div>
@@ -51,7 +60,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
     <p style="color:var(--muted);font-size:.82rem;margin-top:8px">Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model output for the site coordinates and elevation, not a sensor reading). Go/no-go limits are indicative ({live.thresholds.cloudPct}% cloud, {live.thresholds.humidityPct}% humidity, {live.thresholds.windMs} m/s wind); follow the telescope's own rules on the night.</p>
   </section>
 
-  <section class="s" id="links"><header><span class="eyebrow">Look outside</span><h2>Webcams &amp; links</h2></header>
+  <section class="s" id="webcams" data-panel>
     <div class="grid c2" id="cams"></div>
     {live.webcams.length === 0 && <aside class="callout todo"><span class="k">Webcam</span><div>No verified live camera URL is configured yet. Add one under <code>webcams</code> in <code>src/data/live.json</code> as <code>{`{"name":"…","type":"image","url":"…"}`}</code> and it will refresh every minute here.</div></aside>}
     <div class="grid c2" style="margin-top:14px">
@@ -115,7 +124,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
       const now = new Date(); if (now >= g.t0 && now <= g.t1) { const nx = ax === 'utc' ? now : new Date(now.getTime() + S.tzOffsetMin(now, tz) * 60000); lines.push({ type: 'line', xref: 'x', x0: nx, x1: nx, yref: 'paper', y0: 0, y1: 1, line: { color: css('--ink-strong'), width: 1 } }); }
       // transit windows (only if ephemeris supplied)
       let anyEph = false;
-      T.forEach((t, k) => { const e = t.ephemeris; if (!e || !e.t0Bjd || !e.t14Hours) return; anyEph = true; const P = t.periodDays, t0 = g.t0.getTime() / 86400000 + 2440587.5, n0 = Math.ceil((t0 - e.t0Bjd) / P); for (let n = n0; ; n++) { const mid = e.t0Bjd + n * P; if (mid > g.t1.getTime() / 86400000 + 2440587.5) break; const a = new Date((mid - 2440587.5) * 86400000 - e.t14Hours * 1800000), b = new Date((mid - 2440587.5) * 86400000 + e.t14Hours * 1800000); const sh0 = ax === 'utc' ? 0 : S.tzOffsetMin(a, tz) * 60000; sh.push({ type: 'rect', xref: 'x', yref: 'paper', x0: new Date(a.getTime() + sh0), x1: new Date(b.getTime() + sh0), y0: 0.02 + k * 0.03, y1: 0.04 + k * 0.03, fillcolor: col[k], line: { width: 0 } }); } });
+      T.forEach((t, k) => { const e = t.ephemeris; if (!e || !e.t0Bjd || !e.t14Hours) return; anyEph = true; const P = t.periodDays, t0 = g.t0.getTime() / 86400000 + 2440587.5, n0 = Math.ceil((t0 - e.t0Bjd) / P); for (let n = n0; ; n++) { const mid = e.t0Bjd + n * P; if (mid > g.t1.getTime() / 86400000 + 2440587.5) break; const m0 = S.bjdTdbToDate(mid, t.ra, t.dec).getTime(), a = new Date(m0 - e.t14Hours * 1800000), b = new Date(m0 + e.t14Hours * 1800000); const sh0 = ax === 'utc' ? 0 : S.tzOffsetMin(a, tz) * 60000; sh.push({ type: 'rect', xref: 'x', yref: 'paper', x0: new Date(a.getTime() + sh0), x1: new Date(b.getTime() + sh0), y0: 0.02 + k * 0.03, y1: 0.04 + k * 0.03, fillcolor: col[k], line: { width: 0 } }); } });
       $('ephnote').hidden = anyEph;
       await draw($('altplot'), traces, { shapes: [...sh, ...lines], showlegend: true, legend: { orientation: 'h', y: 1.1 }, hovermode: 'x unified', xaxis: { title: ax === 'utc' ? 'UTC' : 'Calar Alto local time', tickformat: '%H:%M' }, yaxis: { title: 'Altitude (°)', range: [-10, 90] }, margin: { t: 30 } });
       const f = (d) => d ? (ax === 'utc' ? utcHM(d) : fz(d)) : '–';
@@ -155,10 +164,14 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
           shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: cfg.th.cloudPct, y1: cfg.th.cloudPct, line: { color: col[0], width: 1, dash: 'dash' } }, { type: 'line', xref: 'x', x0: new Date(now.getTime() + S.tzOffsetMin(now, tz) * 60000), x1: new Date(now.getTime() + S.tzOffsetMin(now, tz) * 60000), yref: 'paper', y0: 0, y1: 1, line: { color: css('--ink-strong'), width: 1 } }] });
       } catch (e) {
         clearTimeout(to);
-        $('wstatus').innerHTML = `Could not load the forecast (${(e && e.name === 'AbortError') ? 'timed out' : (e?.message ?? e)}). This needs an internet connection and a host that allows requests to <code>api.open-meteo.com</code>. The <a href="#links">links below</a> show the same information.`;
+        $('wstatus').innerHTML = `Could not load the forecast (${(e && e.name === 'AbortError') ? 'timed out' : (e?.message ?? e)}). This needs an internet connection and a host that allows requests to <code>api.open-meteo.com</code>. The <a href="#webcams">webcams and links tab</a> show the same information.`;
       }
     })();
 
+    // ---- checklist (saved locally)
+    const ck = [...document.querySelectorAll('.live-check input')]; let cs = {}; try { cs = JSON.parse(localStorage.getItem('night-check-v1') || '{}'); } catch {}
+    ck.forEach(b => { b.checked = !!cs[b.dataset.k]; b.addEventListener('change', () => { cs[b.dataset.k] = b.checked; try { localStorage.setItem('night-check-v1', JSON.stringify(cs)); } catch {} }); });
+    $('resetcheck').addEventListener('click', () => { ck.forEach(b => (b.checked = false)); cs = {}; try { localStorage.removeItem('night-check-v1'); } catch {} });
     // ---- webcams
     const cams = cfg.webcams.filter(w => w.type === 'image');
     $('cams').innerHTML = cams.map((w, i) => `<figure class="card"><span class="k">${w.name}</span><img data-src="${w.url}" alt="${w.name}" style="width:100%;border-radius:8px;margin-top:8px" /><figcaption style="color:var(--muted);font-size:.8rem">Refreshes every minute.</figcaption></figure>`).join('');

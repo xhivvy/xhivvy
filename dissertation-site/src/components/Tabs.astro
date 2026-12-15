@@ -1,0 +1,7 @@
+---
+// Sub-tab bar. Each tab links to a panel: <section data-panel id="...">. Behaviour lives in Base.astro.
+const { tabs } = Astro.props;
+---
+<nav class="tabs" role="tablist" aria-label="Sections of this page">
+  {tabs.map((t, i) => <a role="tab" href={`#${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</a>)}
+</nav>

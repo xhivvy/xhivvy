@@ -1,21 +1,29 @@
 ---
-import '@fontsource-variable/newsreader';
+import '@fontsource-variable/fraunces/soft.css';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/jetbrains-mono';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 
-const { title, section = 'home', eyebrow, lede } = Astro.props;
+const { title, section = 'home', eyebrow, lede, narrow = false, hero = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const icons = {
+  home: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  research: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M9 7h6M9 11h6"/>',
+  obs: '<path d="M3 13l12-6 2 4-12 6z"/><path d="M13 14l-3 7M12 14l5 7M14 7l1.5-3"/>',
+  python: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
+  live: '<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/>',
+  files: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+};
 const nav = [
-  { id: 'home', label: 'Overview', href: '' },
-  { id: 'research', label: 'Research', href: 'research/' },
-  { id: 'refs', label: 'References', href: 'references/' },
-  { id: 'obs', label: 'Observations', href: 'observations/' },
-  { id: 'python', label: 'Methods', href: 'python/' },
-  { id: 'live', label: 'Live', href: 'live/' },
-  { id: 'files', label: 'Files', href: 'files/' },
+  { id: 'home', label: 'Overview', href: '', c: 'var(--c-home)' },
+  { id: 'research', label: 'Research', href: 'research/', c: 'var(--c-research)' },
+  { id: 'obs', label: 'Observations', href: 'observations/', c: 'var(--c-obs)' },
+  { id: 'python', label: 'Methods', href: 'python/', c: 'var(--c-python)' },
+  { id: 'live', label: 'Live', href: 'live/', c: 'var(--c-live)' },
+  { id: 'files', label: 'Files', href: 'files/', c: 'var(--c-files)' },
 ];
+const secVar = { home: '--c-home', research: '--c-research', obs: '--c-obs', python: '--c-python', live: '--c-live', files: '--c-files' }[section] ?? '--c-home';
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -24,32 +32,34 @@ const nav = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title} · Adão dissertation</title>
   <meta name="description" content="Indirect evidence for tidal interaction in G- and F-type hot-Jupiter hosts: orbital decay, stellar spin-up, and new transit-timing photometry from Calar Alto." />
-  <meta name="theme-color" content="#0f1420" />
+  <meta name="theme-color" content="#080817" />
   <script is:inline>
     // Dark is the default; a saved choice wins. Runs before paint to avoid a flash.
+    document.documentElement.classList.add('js');
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
-<body class={['obs','live','files','python'].includes(section) ? 'wide' : ''}>
+<body class={narrow ? '' : 'wide'} style={`--sec: var(${secVar})`}>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <a class="skip" href="#content">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href={base}>Adão<i> · </i>Tidal interaction</a>
+    <a class="brand" href={base} aria-label="Home"><svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6.5" fill="var(--accent)"/><ellipse cx="14" cy="14" rx="12.5" ry="5" fill="none" stroke="var(--line-strong)" transform="rotate(-24 14 14)"/><g class="orb"><circle cx="26" cy="14" r="2" fill="var(--c-research)"/></g></svg><span>Tidal interaction</span></a>
     <nav class="nav" id="nav" aria-label="Site navigation">
-      {nav.map(n => <a href={base + n.href} aria-current={n.id === section ? 'page' : undefined}>{n.label}</a>)}
+      {nav.map(n => <a href={base + n.href} style={`--c:${n.c}`} aria-current={n.id === section ? 'page' : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[n.id]} />{n.label}</a>)}
     </nav>
     <div class="tools">
       <div class="jump"><input type="search" id="gsearch" placeholder="Search ( / )" aria-label="Search notes and references" autocomplete="off" data-index={base + 'search-index.json'} /><div class="results" id="gresults" hidden></div></div>
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle light/dark theme"><span id="theme-ico">☾</span><span id="theme-txt" hidden>Dark</span></button>
-      <button type="button" id="menu-btn" aria-controls="nav" aria-expanded="false">☰</button>
+      <button type="button" id="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
   </header>
   <div class="main">
     <div class="wrap" id="content">
-      <header class="page-head">
+      {!hero && <header class="page-head">
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
         <h1>{title}</h1>
         {lede && <p class="lede">{lede}</p>}
-      </header>
+      </header>}
       <slot />
     </div>
     <footer class="site"><div class="wrap"><span>Joana C. C. Adão · UCD School of Physics · PHYC40890</span><span>Built with Astro · static site</span></div></footer>
@@ -103,6 +113,49 @@ const nav = [
       if (r.left < m) tip.style.setProperty('--shift', `${m - r.left}px`);
       else if (r.right > innerWidth - m) tip.style.setProperty('--shift', `${innerWidth - m - r.right}px`);
     });
+  </script>
+  <script>
+    // ---------- sub-tabs, keyed to the URL hash (also resolves deep links such as #bibkey inside a panel) ----------
+    const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+    if (tabs.length) {
+      const panels = tabs.map(t => document.getElementById(t.getAttribute('href').slice(1)));
+      const show = (i) => {
+        tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+        panels.forEach((p, k) => p && p.classList.toggle('on', k === i));
+        panels[i]?.dispatchEvent(new CustomEvent('tabshown', { bubbles: true }));
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));       // lets Plotly size charts that were hidden
+      };
+      const resolve = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return { i: -1 }; const el = document.getElementById(h); const p = el?.closest('[data-panel]'); return { i: panels.indexOf(p), el }; };
+      const route = (first) => {
+        const { i, el } = resolve();
+        if (i >= 0) { show(i); if (el && !el.hasAttribute('data-panel')) { el.classList.add('flash'); requestAnimationFrame(() => el.scrollIntoView({ block: 'center' })); } }
+        else if (first || !location.hash) show(0);
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', (e) => { e.preventDefault(); show(i); history.pushState(null, '', t.getAttribute('href')); });
+        t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const k = (i + d + tabs.length) % tabs.length; e.preventDefault(); tabs[k].focus(); tabs[k].click(); });
+      });
+      window.addEventListener('hashchange', () => route(false));
+      route(true);
+    }
+
+    // ---------- starfield: slow twinkle, a rare shooting star; static when motion is reduced ----------
+    const cv = document.getElementById('stars'), cx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, stars = [], shoot = null, nextShoot = performance.now() + 9000;
+    const tint = ['255,255,255', '255,230,170', '190,180,255', '170,220,255'];
+    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < .08 ? 1.6 : Math.random() * .9 + .3, p: Math.random() * 6.28, s: .4 + Math.random() * 1.2, c: tint[(Math.random() * tint.length) | 0] })); };
+    const draw = (t) => {
+      cx.clearRect(0, 0, W, H);
+      for (const s of stars) { const a = still ? .7 : .45 + .45 * Math.sin(t / 1000 * s.s + s.p); cx.fillStyle = `rgba(${s.c},${a.toFixed(2)})`; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill(); }
+      if (!still) {
+        if (!shoot && t > nextShoot) shoot = { x: Math.random() * W * .8, y: Math.random() * H * .4, vx: 7 + Math.random() * 4, vy: 3 + Math.random() * 2, life: 1 };
+        if (shoot) { const g = cx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 9, shoot.y - shoot.vy * 9); g.addColorStop(0, `rgba(255,240,200,${shoot.life})`); g.addColorStop(1, 'rgba(255,240,200,0)'); cx.strokeStyle = g; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(shoot.x, shoot.y); cx.lineTo(shoot.x - shoot.vx * 9, shoot.y - shoot.vy * 9); cx.stroke();
+          shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life -= .014; if (shoot.life <= 0) { shoot = null; nextShoot = t + 14000 + Math.random() * 16000; } }
+        if (!document.hidden) requestAnimationFrame(draw); else setTimeout(() => requestAnimationFrame(draw), 1000);
+      }
+    };
+    size(); draw(performance.now()); addEventListener('resize', () => { if (innerWidth === W && innerHeight === H) return; size(); if (still) draw(0); });
   </script>
 </body>
 </html>
