@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:bundle": "astro build && node scripts/make-preview.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -16,6 +17,7 @@
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/sora": "^5.3.1",
+    "aladin-lite": "^3.9.5",
     "astro": "^7.5.1",
     "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",

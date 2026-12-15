@@ -5,6 +5,7 @@ import MathEq from '../components/Math.astro';
 import targets from '../data/targets.json';
 import ms from '../data/milestones.json';
 import py from '../data/pythonStats.json';
+import { obsStats } from '../lib/observations.js';
 
 const nRefs = (bib.match(/^@\w+\{/gm) || []).length;
 const done = ms.items.filter(i => i.status === 'done').length;
@@ -40,7 +41,7 @@ const label = { done: 'Done', active: 'In progress', next: 'Up next', planned: '
       <div class="card" style="--c: var(--c-python)"><span class="k">Framework</span><h3>3-model O–C</h3><p>Linear, quadratic decay and apsidal precession compared on equal footing. Decay is not assumed.</p></div>
     </div>
     <div class="grid c4" style="margin-top:14px">
-      <div class="card stat"><div class="n">0 / 5</div><div class="l">nights observed</div></div>
+      <div class="card stat"><div class="n">{obsStats.nightsObserved} / 5</div><div class="l">nights observed</div></div>
       <div class="card stat"><div class="n">{targets.length}</div><div class="l">targets planned</div></div>
       <div class="card stat"><div class="n">{nRefs}</div><div class="l">references in the library</div></div>
       <div class="card stat"><div class="n">{py.packages || '–'}</div><div class="l">Python packages (Stage 4)</div></div>

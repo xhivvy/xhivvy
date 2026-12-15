@@ -1,0 +1,5 @@
+[
+  { "file": "placeholder-frame.svg", "title": "Raw science frame (placeholder)", "type": "image", "target": "WASP-12b", "telescope": "1.23 m", "date": "2027-03-09", "caption": "Replace with a calibrated field image showing the target and comparison stars.", "placeholder": true },
+  { "file": "placeholder-lightcurve.svg", "title": "Differential light curve (placeholder)", "type": "plot", "target": "WASP-12b", "telescope": "1.23 m", "date": "2027-03-09", "caption": "Replace with the reduced transit light curve and model fit.", "placeholder": true },
+  { "file": "placeholder-oc.svg", "title": "O–C diagram (placeholder)", "type": "plot", "target": "WASP-12b", "telescope": "", "date": "", "caption": "Replace with the three-model O–C comparison including the new mid-transit time.", "placeholder": true }
+]

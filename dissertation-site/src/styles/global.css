@@ -194,3 +194,25 @@ a.cite:hover .tip, a.cite:focus .tip { opacity: 1; visibility: visible; }
 .prose .katex-display > .katex { display: block; }
 .prose .katex-display > .katex > .katex-html { display: block; position: relative; }
 .prose .katex-display > .katex > .katex-html > .tag { position: absolute; right: 0; }
+
+/* ---------- observations page ---------- */
+.subnav { display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; padding: 10px 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.subnav a { text-decoration: none; font-size: .85rem; padding: 4px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); } .subnav a:hover { color: var(--ink); border-color: var(--sec); }
+.tablewrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+table.obs { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 940px; }
+table.obs th { text-align: left; padding: 10px 12px; font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); border-bottom: 1px solid var(--line-strong); cursor: pointer; user-select: none; white-space: nowrap; }
+table.obs th i { display: inline-block; width: 10px; margin-left: 4px; font-style: normal; opacity: .6; } table.obs th[aria-sort="ascending"] i::after { content: "▲"; } table.obs th[aria-sort="descending"] i::after { content: "▼"; }
+table.obs td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; } table.obs tr:last-child td { border: 0; } table.obs td.notes { color: var(--muted); min-width: 240px; }
+table.obs tbody tr:hover { background: color-mix(in srgb, var(--sec) 6%, transparent); }
+.pill { font-family: var(--mono); font-size: .68rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-strong); text-transform: uppercase; letter-spacing: .05em; }
+.pill.observed { color: var(--c-python); border-color: var(--c-python); } .pill.planned { color: var(--c-obs); border-color: var(--c-obs); } .pill.cancelled { color: #ff6b81; border-color: #ff6b81; } .pill.example { color: var(--faint); border-style: dashed; }
+.skybox { position: relative; height: 520px; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: #02040c; }
+#aladin { position: absolute; inset: 0; }
+.skymsg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; color: var(--muted); z-index: 2; background: radial-gradient(circle at 50% 40%, #0f1736, #02040c); }
+.rng { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); } .rng input { accent-color: var(--sec); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+.gitem { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; transition: border-color .15s; } .gitem:hover, .gitem:focus-visible { border-color: var(--sec); }
+.gitem img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #02040c; } .gitem figcaption { padding: 10px 12px; font-size: .82rem; color: var(--muted); } .gitem figcaption b { display: block; color: var(--ink-strong); font-size: .88rem; } .gitem figcaption span { display: block; margin-top: 2px; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; padding: 22px; border: 2px dashed var(--line-strong); border-radius: var(--radius); text-align: center; color: var(--muted); cursor: pointer; } .drop.over, .drop:hover { border-color: var(--sec); color: var(--ink); } .drop small { color: var(--faint); }
+dialog#lb { max-width: min(94vw, 1100px); width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel-solid); color: var(--ink); padding: 16px; } dialog#lb::backdrop { background: #000b; }
+dialog#lb img { width: 100%; max-height: 72vh; object-fit: contain; background: #02040c; border-radius: 8px; } dialog#lb figcaption { padding: 10px 2px; font-size: .9rem; color: var(--muted); } dialog#lb .theme-btn { margin-top: 4px; }

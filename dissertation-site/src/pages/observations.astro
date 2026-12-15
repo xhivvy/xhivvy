@@ -1,7 +1,176 @@
 ---
 import Base from '../layouts/Base.astro';
-import Coming from '../components/Coming.astro';
+import { observations, obsStats } from '../lib/observations.js';
+import targets from '../data/targets.json';
+import gallery from '../data/gallery.json';
+const base = import.meta.env.BASE_URL;
+const telescopes = [...new Set(observations.map(o => o.telescope))].sort();
+const targetNames = [...new Set(observations.map(o => o.target))].sort();
+const statuses = [...new Set(observations.map(o => o.status))].sort();
+const fmt = (v, d = 2) => (v === null || v === undefined ? '–' : Number(v).toFixed(d));
+const cols = [
+  ['date', 'Date (UTC)', 's'], ['telescope', 'Telescope', 's'], ['instrument', 'Instrument', 's'], ['target', 'Target', 's'], ['filter', 'Filter', 's'],
+  ['exposure_s', 'Exp (s)', 'n'], ['frames', 'Frames', 'n'], ['airmass_start', 'Airmass start', 'n'], ['airmass_end', 'Airmass end', 'n'], ['seeing_arcsec', 'Seeing (")', 'n'], ['status', 'Status', 's'], ['notes', 'Notes', 's'],
+];
+const types = [...new Set(gallery.map(g => g.type))];
 ---
-<Base title="Calar Alto Observations" section="obs" eyebrow="Fieldwork" lede="Observation log, gallery and an interactive sky viewer.">
-  <Coming stage="3" items={["Filterable, sortable log (3.5 m / 2.2 m / 1.23 m)","Image and plot gallery","Aladin Lite centred on each target"]} />
+<Base title="Calar Alto Observations" section="obs" eyebrow="Fieldwork"
+      lede="Observation log, image gallery and an interactive sky viewer for the three targets. Calar Alto Observatory (CAHA), Spain: 37.2236° N, 2.5462° W, 2,168 m.">
+  <nav class="subnav" aria-label="On this page"><a href="#log">Log</a><a href="#sky">Sky viewer</a><a href="#gallery">Gallery</a><a href="#telescopes">Telescopes</a></nav>
+
+  <section class="s" id="log"><header><span class="eyebrow">Observation log</span><h2>Nights at the telescope</h2></header>
+    <div class="grid c4" style="margin-bottom:14px">
+      <div class="card stat"><div class="n">{obsStats.nightsObserved} / 5</div><div class="l">nights observed</div></div>
+      <div class="card stat"><div class="n">{obsStats.exposureHours.toFixed(1)}</div><div class="l">hours on target</div></div>
+      <div class="card stat"><div class="n">{targets.length}</div><div class="l">targets</div></div>
+      <div class="card stat"><div class="n" id="shown">{observations.length}</div><div class="l">rows shown</div></div>
+    </div>
+    {obsStats.onlyExamples && <aside class="callout todo"><span class="k">Example data</span><div>Every row below is a labelled example so you can try sorting and filtering. Edit <code>src/data/observations.csv</code> (one line per exposure sequence, <code>status</code> = observed, planned, cancelled…) and rows with <code>status</code> other than <code>example</code> automatically feed the stats here and on the Overview.</div></aside>}
+    <div class="filters">
+      <input type="search" id="oq" placeholder="Search the log…" aria-label="Search observation log" />
+      <select id="ftel" aria-label="Telescope"><option value="">All telescopes</option>{telescopes.map(t => <option>{t}</option>)}</select>
+      <select id="ftar" aria-label="Target"><option value="">All targets</option>{targetNames.map(t => <option>{t}</option>)}</select>
+      <select id="fsta" aria-label="Status"><option value="">All statuses</option>{statuses.map(t => <option>{t}</option>)}</select>
+      <button type="button" class="theme-btn" id="copycsv">Copy CSV</button>
+    </div>
+    <div class="tablewrap">
+      <table class="obs" id="obs">
+        <thead><tr>{cols.map(([k, l, t]) => <th data-k={k} data-t={t} tabindex="0" role="columnheader" aria-sort="none">{l}<i></i></th>)}</tr></thead>
+        <tbody>
+          {observations.map(o => (
+            <tr data-text={Object.values(o).join(' ').toLowerCase()} data-tel={o.telescope} data-tar={o.target} data-sta={o.status}>
+              {cols.map(([k, , t]) => (
+                <td data-v={t === 'n' ? (o[k] ?? '') : String(o[k]).toLowerCase()} class={k === 'status' ? 'st' : k === 'notes' ? 'notes' : undefined}>
+                  {k === 'status' ? <span class={`pill ${o.status}`}>{o.status}</span> : t === 'n' ? fmt(o[k], k.startsWith('airmass') || k.startsWith('seeing') ? 2 : 0) : o[k]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="byline" id="onone" hidden>No rows match.</p>
+  </section>
+
+  <section class="s" id="sky"><header><span class="eyebrow">Sky viewer</span><h2>Target fields in Aladin Lite</h2></header>
+    <p class="lede" style="margin-bottom:14px">Jump to a target, switch survey, and overlay a circle matching your detector's field of view to check for comparison stars. Coordinates come from the CDS name resolver (SIMBAD/Sesame) and the live centre is shown below.</p>
+    <div class="filters" id="skyctl">
+      {targets.map(t => <button type="button" class="tagbtn" data-target={t.name.replace(/b$/, '')}>{t.name}</button>)}
+      <select id="survey" aria-label="Survey"><option value="P/DSS2/color">DSS2 colour</option><option value="P/2MASS/color">2MASS colour</option><option value="P/PanSTARRS/DR1/color-i-r-g">Pan-STARRS DR1</option></select>
+      <label class="rng">Field of view circle <input type="range" id="fov" min="2" max="30" value="10" /> <b id="fovv">10′</b></label>
+    </div>
+    <div class="skybox"><div id="aladin" aria-label="Interactive sky map"></div><div class="skymsg" id="skymsg"><button type="button" class="theme-btn" id="skyload">Load sky viewer</button><small>Loads Aladin Lite and survey tiles from CDS (needs an internet connection).</small></div></div>
+    <p class="byline" id="skyinfo" style="margin-top:8px">Centre: –</p>
+  </section>
+
+  <section class="s" id="gallery"><header><span class="eyebrow">Gallery</span><h2>Images, spectra and reduced data</h2></header>
+    <div class="filters">
+      <div class="tagbar" style="margin:0" id="gtypes"><button type="button" class="tagbtn on" data-type="">all</button>{types.map(t => <button type="button" class="tagbtn" data-type={t}>{t}</button>)}</div>
+    </div>
+    <div class="gallery" id="gal">
+      {gallery.map((g, i) => (
+        <figure class="gitem" data-type={g.type} tabindex="0" data-i={i}>
+          <img src={`${base}gallery/${g.file}`} data-full={`${base}gallery/${g.file}`} alt={g.title} loading="lazy" />
+          <figcaption><b>{g.title}</b><span>{[g.target, g.telescope, g.date].filter(Boolean).join(' · ')}</span></figcaption>
+          <i hidden data-cap={g.caption}></i>
+        </figure>
+      ))}
+    </div>
+    <label class="drop" id="drop"><input type="file" accept="image/*" multiple hidden id="gfile" /><b>Drop images here</b> or click to preview them locally<small>Stays in your browser. To publish, add the file to <code>public/gallery/</code> and an entry in <code>src/data/gallery.json</code>.</small></label>
+    <dialog id="lb"><figure><img id="lbimg" alt="" /><figcaption id="lbcap"></figcaption></figure><button type="button" class="theme-btn" id="lbclose">Close ✕</button></dialog>
+  </section>
+
+  <section class="s" id="telescopes"><header><span class="eyebrow">Observatory</span><h2>Calar Alto telescopes</h2></header>
+    <div class="grid c3">
+      {['3.5 m', '2.2 m', '1.23 m'].map(t => (<div class="card" style="--c: var(--c-obs)"><span class="k">CAHA</span><h3>{t} telescope</h3><p>Instrument and filter details to be confirmed once your allocation is known.</p></div>))}
+    </div>
+    <p class="byline" style="margin-top:12px">More at the <a href="https://www.caha.es/" target="_blank" rel="noopener">Calar Alto Observatory website</a>.</p>
+  </section>
+
+  <script>
+    // ---------- observation log: filter + sort ----------
+    const tbl = document.getElementById('obs'), tb = tbl.tBodies[0], rows = [...tb.rows];
+    const q = document.getElementById('oq'), ft = document.getElementById('ftel'), fr = document.getElementById('ftar'), fs = document.getElementById('fsta');
+    const apply = () => {
+      const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+      rows.forEach(r => { const ok = w.every(x => r.dataset.text.includes(x)) && (!ft.value || r.dataset.tel === ft.value) && (!fr.value || r.dataset.tar === fr.value) && (!fs.value || r.dataset.sta === fs.value); r.hidden = !ok; if (ok) n++; });
+      document.getElementById('shown').textContent = n; document.getElementById('onone').hidden = n > 0;
+    };
+    [q, ft, fr, fs].forEach(e => e.addEventListener('input', apply));
+    let sortK = -1, dir = 1;
+    const ths = [...tbl.tHead.rows[0].cells];
+    const sortBy = (i) => {
+      dir = sortK === i ? -dir : 1; sortK = i; const num = ths[i].dataset.t === 'n';
+      rows.sort((a, b) => { const x = a.cells[i].dataset.v, y = b.cells[i].dataset.v;
+        if (num) { if (x === '' && y === '') return 0; if (x === '') return 1; if (y === '') return -1; return (x - y) * dir; }
+        return x.localeCompare(y) * dir; }).forEach(r => tb.append(r));
+      ths.forEach((t, j) => t.setAttribute('aria-sort', j === i ? (dir > 0 ? 'ascending' : 'descending') : 'none'));
+    };
+    ths.forEach((th, i) => { th.addEventListener('click', () => sortBy(i)); th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(i); } }); });
+    document.getElementById('copycsv').addEventListener('click', async (e) => {
+      const head = ths.map(t => t.dataset.k).join(','), vis = rows.filter(r => !r.hidden);
+      const csv = [head, ...vis.map(r => [...r.cells].map(c => { const v = c.dataset.v ?? c.textContent; const s = c.classList.contains('st') ? c.textContent : (c.textContent.trim() === '–' ? '' : c.textContent.trim()); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(','))].join('\n');
+      const b = e.currentTarget, o = b.textContent; try { await navigator.clipboard.writeText(csv); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Copy failed'; } setTimeout(() => (b.textContent = o), 1500);
+    });
+
+    // ---------- gallery: filter, lightbox, local previews ----------
+    const gal = document.getElementById('gal'), lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
+    const items = () => [...gal.querySelectorAll('.gitem')].filter(g => !g.hidden); let cur = 0;
+    const show = (g) => { lbimg.src = g.querySelector('img').dataset.full; lbimg.alt = g.querySelector('img').alt; lbcap.innerHTML = `<b>${g.querySelector('b').textContent}</b><br>${g.querySelector('span').textContent}<br>${g.querySelector('i').dataset.cap ?? ''}`; };
+    const open = (g) => { const l = items(); cur = l.indexOf(g); show(g); if (!lb.open) lb.showModal(); };
+    gal.addEventListener('click', e => { const g = e.target.closest('.gitem'); if (g) open(g); });
+    gal.addEventListener('keydown', e => { if (e.key === 'Enter') { const g = e.target.closest('.gitem'); if (g) open(g); } });
+    lb.addEventListener('keydown', e => { const l = items(); if (e.key === 'ArrowRight') { cur = (cur + 1) % l.length; show(l[cur]); } if (e.key === 'ArrowLeft') { cur = (cur - 1 + l.length) % l.length; show(l[cur]); } });
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    document.getElementById('lbclose').addEventListener('click', () => lb.close());
+    document.querySelectorAll('#gtypes .tagbtn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#gtypes .tagbtn').forEach(x => x.classList.toggle('on', x === b));
+      gal.querySelectorAll('.gitem').forEach(g => (g.hidden = !!b.dataset.type && g.dataset.type !== b.dataset.type));
+    }));
+    const addLocal = (files) => [...files].filter(f => f.type.startsWith('image/')).forEach(f => {
+      const url = URL.createObjectURL(f), fig = document.createElement('figure'); fig.className = 'gitem'; fig.dataset.type = 'local'; fig.tabIndex = 0;
+      fig.innerHTML = `<img alt=""><figcaption><b></b><span>Local preview, not saved</span></figcaption><i hidden></i>`;
+      fig.querySelector('img').src = url; fig.querySelector('img').dataset.full = url; fig.querySelector('img').alt = f.name; fig.querySelector('b').textContent = f.name; fig.querySelector('i').dataset.cap = `${(f.size / 1024).toFixed(0)} kB`;
+      gal.append(fig);
+    });
+    const drop = document.getElementById('drop'), gfile = document.getElementById('gfile');
+    gfile.addEventListener('change', () => addLocal(gfile.files));
+    ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+    drop.addEventListener('drop', e => addLocal(e.dataTransfer.files));
+
+    // ---------- Aladin Lite (loaded on demand) ----------
+    const msg = document.getElementById('skymsg'), info = document.getElementById('skyinfo');
+    let aladin = null, A = null, overlay = null, tgt = null;
+    const hms = (ra) => { const h = ra / 15, H = Math.floor(h), m = (h - H) * 60, M = Math.floor(m); return `${String(H).padStart(2, '0')}h ${String(M).padStart(2, '0')}m ${((m - M) * 60).toFixed(1).padStart(4, '0')}s`; };
+    const dms = (d) => { const s = d < 0 ? '−' : '+', a = Math.abs(d), D = Math.floor(a), m = (a - D) * 60, M = Math.floor(m); return `${s}${String(D).padStart(2, '0')}° ${String(M).padStart(2, '0')}′ ${((m - M) * 60).toFixed(0).padStart(2, '0')}″`; };
+    const showCentre = () => { if (!aladin) return; const [ra, de] = aladin.getRaDec(); info.textContent = `Centre: ${hms(ra)}  ${dms(de)}  (RA ${ra.toFixed(4)}°, Dec ${de.toFixed(4)}°)`; };
+    const drawFov = () => {
+      const arcmin = +document.getElementById('fov').value; document.getElementById('fovv').textContent = `${arcmin}′`;
+      if (!aladin || !tgt) return; overlay.removeAll();
+      overlay.add(A.circle(tgt[0], tgt[1], arcmin / 2 / 60, { color: '#f5c56b', lineWidth: 2 }));
+    };
+    const goto = (name) => new Promise((res) => {
+      let done = false; const fin = (ok, why) => { if (done) return; done = true; clearTimeout(t); if (!ok) info.textContent = `Could not resolve “${name}”: ${why}. The CDS name resolver may be unreachable from this network.`; res(ok); };
+      const t = setTimeout(() => fin(false, 'timed out'), 8000);
+      aladin.gotoObject(name, {
+        success: (radec) => { tgt = radec; aladin.setFoV(0.4); drawFov(); showCentre(); fin(true); },
+        error: () => fin(false, 'not found'),
+      });
+    });
+    const start = async () => {
+      if (aladin) return; msg.querySelector('button').disabled = true; msg.querySelector('small').textContent = 'Loading…';
+      try {
+        const mod = await import('aladin-lite'); A = mod.default; await A.init;
+        aladin = A.aladin('#aladin', { survey: document.getElementById('survey').value, fov: 0.4, target: '06 30 32.79 +29 40 20.3', showReticle: true, showCooGridControl: false, showSimbadPointerControl: false, showGotoControl: false, showLayersControl: false });
+        overlay = A.graphicOverlay({ color: '#f5c56b', lineWidth: 2 }); aladin.addOverlay(overlay);
+        aladin.on('positionChanged', showCentre); msg.hidden = true;
+        tgt = aladin.getRaDec(); drawFov(); showCentre(); await goto('WASP-12');
+      } catch (err) { msg.querySelector('small').textContent = 'Could not start the sky viewer: ' + (err?.message ?? err); msg.querySelector('button').disabled = false; }
+    };
+    document.getElementById('skyload').addEventListener('click', start);
+    document.querySelectorAll('#skyctl [data-target]').forEach(b => b.addEventListener('click', async () => { await start(); if (aladin) { document.querySelectorAll('#skyctl [data-target]').forEach(x => x.classList.toggle('on', x === b)); goto(b.dataset.target); } }));
+    document.getElementById('survey').addEventListener('change', e => aladin && aladin.setBaseImageLayer(e.target.value));
+    document.getElementById('fov').addEventListener('input', drawFov);
+  </script>
 </Base>

@@ -1,0 +1,6 @@
+date,telescope,instrument,target,filter,exposure_s,frames,airmass_start,airmass_end,seeing_arcsec,status,notes
+2027-03-09,1.23 m,CCD imager (TBC),WASP-12b,R,30,420,1.08,1.95,1.6,example,"EXAMPLE ROW: full transit, differential photometry"
+2027-03-10,1.23 m,CCD imager (TBC),WASP-12b,R,30,380,1.04,1.7,1.4,example,"EXAMPLE ROW: partial transit (egress missed)"
+2027-03-11,2.2 m,CAFOS (TBC),TrES-5b,R,45,300,1.55,1.31,1.8,example,"EXAMPLE ROW: circumpolar target, pre-dawn transit"
+2027-03-12,2.2 m,CAFOS (TBC),WASP-45b,I,60,240,2.4,3.1,2.2,example,"EXAMPLE ROW: low altitude; clear southern horizon needed"
+2027-03-13,1.23 m,CCD imager (TBC),WASP-12b,R,30,0,,,,example,"EXAMPLE ROW: lost to cloud"

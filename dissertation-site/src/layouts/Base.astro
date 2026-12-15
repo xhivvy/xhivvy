@@ -75,6 +75,7 @@ const secVar = { home: '--c-home', research: '--c-research', refs: '--c-refs', o
     // ---- global search over chapters + references (index built at build time) ----
     const gs = document.getElementById('gsearch'), gr = document.getElementById('gresults');
     let index = null;
+    const sroot = gs.dataset.index.replace(/search-index\.json$/, '');
     const load = async () => { if (!index) { try { index = await (await fetch(gs.dataset.index)).json(); } catch { index = []; } } return index; };
     const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const search = async () => {
@@ -89,7 +90,7 @@ const secVar = { home: '--c-home', research: '--c-research', refs: '--c-refs', o
         const snip = i < 0 ? '' : (i > 40 ? '…' : '') + it.text.slice(Math.max(0, i - 40), i + 70);
         return { it, score, snip };
       }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
-      gr.innerHTML = hits.length ? hits.map((h) => `<a href="${h.it.url}"><small>${h.it.type}</small>${esc(h.it.title)}${h.snip ? `<small style="text-transform:none;letter-spacing:0">${esc(h.snip)}</small>` : ''}</a>`).join('') : '<div class="none">No matches.</div>';
+      gr.innerHTML = hits.length ? hits.map((h) => `<a href="${sroot}${h.it.url}"><small>${h.it.type}</small>${esc(h.it.title)}${h.snip ? `<small style="text-transform:none;letter-spacing:0">${esc(h.snip)}</small>` : ''}</a>`).join('') : '<div class="none">No matches.</div>';
       gr.hidden = false;
     };
     gs.addEventListener('input', search);
