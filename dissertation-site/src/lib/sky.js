@@ -113,10 +113,10 @@ export function transitSchedule(obs, targets, startUtc, endUtc, { minAlt = 30, b
       const ok = (p) => p.alt >= minAlt && p.sun < -18, okT = (p) => p.alt >= minAlt && p.sun < -12;
       const all = ['pre', 'ingress', 'mid', 'egress', 'post'].every(k => ok(pts[k]));
       const tr = ['ingress', 'mid', 'egress'];
-      const full = tr.every(k => ok(pts[k])) && ['pre', 'post'].every(k => okT(pts[k]) || ok(pts[k]));
+      const preOk = okT(pts.pre) || ok(pts.pre), postOk = okT(pts.post) || ok(pts.post), full = tr.every(k => ok(pts[k]));
       const some = tr.some(k => okT(pts[k]));
       const mo = moon(obs, mid), sep = separationDeg(t.ra, t.dec, mo.ra, mo.dec);
-      out.push({ target: t.name, targetId: t.id, epoch: n, mid, ingress: pts.ingress.t, egress: pts.egress.t, pts, sepMoon: sep, moonIllum: mo.illum, moonAlt: mo.alt, grade: all ? 'full' : full ? 'good' : some ? 'partial' : 'no' });
+      out.push({ target: t.name, targetId: t.id, epoch: n, mid, ingress: pts.ingress.t, egress: pts.egress.t, pts, sepMoon: sep, moonIllum: mo.illum, moonAlt: mo.alt, preOk, postOk, grade: all ? 'full' : full ? 'good' : some ? 'partial' : 'no' });
     }
   });
   return out.sort((a, b) => a.mid - b.mid);

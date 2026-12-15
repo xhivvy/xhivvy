@@ -38,10 +38,10 @@
   {
     "id": "tres-5b",
     "name": "TrES-5b",
-    "role": "Backup",
+    "role": "Not visible in March",
     "host": "G dwarf",
     "periodDays": 1.482246565,
-    "note": "Circumpolar from Calar Alto; peaks before dawn in mid-March. Flagged as a decay candidate by Sodickson & Grunblatt (2025).",
+    "note": "Circumpolar from Calar Alto but low in the north all evening; it only passes 30° after about 04:00, and none of its transits in 8–21 March fall there. Flagged as a decay candidate by Sodickson & Grunblatt (2025). Kept for the archival dry run.",
     "cite": [
       "sodickson2025search"
     ],
@@ -67,10 +67,10 @@
   {
     "id": "wasp-45b",
     "name": "WASP-45b",
-    "role": "Backup",
+    "role": "Not visible in March",
     "host": "K2V",
     "periodDays": 3.12607676,
-    "note": "Transits near midnight in mid-March; slow drift, low maximum altitude (needs a clear southern horizon).",
+    "note": "Near the Sun in March (RA 0h 21m, Dec −36°): never above the horizon in dark sky from Calar Alto. Kept for the archival dry run.",
     "cite": [
       "sodickson2025search"
     ],
@@ -91,6 +91,114 @@
       "aRs": 9.5,
       "incDeg": 84.69,
       "source": "Ciceri et al. 2016"
+    }
+  },
+  {
+    "id": "xo-3b",
+    "name": "XO-3b",
+    "role": "Backup",
+    "host": "F5 dwarf",
+    "periodDays": 3.19152416,
+    "note": "Eccentric orbit (e ≈ 0.28), so apsidal precession is a live alternative to decay. Massive planet around an F star. Was a backup on the earlier site.",
+    "cite": [],
+    "ra": 65.469602,
+    "dec": 57.817192,
+    "simbad": "XO-3",
+    "coordSource": "SIMBAD ICRS J2000: 04 21 52.7044 +57 49 01.892 (Gaia DR2 470650560777348352). Proper motion -2.516, 4.003 mas/yr.",
+    "coordVerified": true,
+    "ephemeris": {
+      "t0Bjd": 2458691.40475,
+      "t0Err": 0.0001,
+      "periodErr": 1.5e-07,
+      "t14Hours": 2.94,
+      "source": "ExoClock (Kokori et al. 2025): T0 and period; duration from Wong et al. 2014"
+    },
+    "transit": {
+      "k": 0.0882,
+      "aRs": 7.05,
+      "incDeg": 84.11,
+      "source": "Wong et al. 2014 (eccentric orbit: e 0.2769, ω 347.2°; the impact parameter here ignores the eccentricity, a small effect)"
+    }
+  },
+  {
+    "id": "tres-3b",
+    "name": "TrES-3b",
+    "role": "Backup",
+    "host": "G dwarf",
+    "periodDays": 1.306186314,
+    "note": "Short period and deep transit (about 2.6%), so it gives precise timing in a single night. Was a backup on the earlier site.",
+    "cite": [],
+    "ra": 268.029244,
+    "dec": 37.546177,
+    "simbad": "TrES-3 (1SWASP J175207.01+373246.3)",
+    "coordSource": "SIMBAD ICRS J2000: 17 52 07.0185 +37 32 46.237 (Gaia DR2 4609131509318715136). Proper motion -24.529, 34.809 mas/yr.",
+    "coordVerified": true,
+    "ephemeris": {
+      "t0Bjd": 2457657.754796,
+      "t0Err": 2.3e-05,
+      "periodErr": 3.3e-08,
+      "t14Hours": 1.36,
+      "source": "ExoClock (Kokori et al. 2025): T0 and period; duration from Christiansen et al. 2011"
+    },
+    "transit": {
+      "k": 0.16309,
+      "aRs": 6.0,
+      "incDeg": 82.0,
+      "source": "Christiansen et al. 2011"
+    }
+  },
+  {
+    "id": "hat-p-3b",
+    "name": "HAT-P-3b",
+    "role": "Backup",
+    "host": "K dwarf",
+    "periodDays": 2.899738134,
+    "note": "The host is a K dwarf, not a G or F star, so it is a weaker fit for the science question. Included for visibility only.",
+    "cite": [],
+    "ra": 206.094141,
+    "dec": 48.028668,
+    "simbad": "HAT-P-3",
+    "coordSource": "SIMBAD ICRS J2000: 13 44 22.5939 +48 01 43.206 (Gaia DR2 1510191594552968832). Proper motion -19.746, -24.008 mas/yr. The values were supplied under the label HAT-P-33b but are those of HAT-P-3.",
+    "coordVerified": true,
+    "ephemeris": {
+      "t0Bjd": 2457411.371104,
+      "t0Err": 7e-05,
+      "periodErr": 9.9e-08,
+      "t14Hours": 2.08,
+      "source": "ExoClock (Kokori et al. 2025): T0 and period; duration from Chan et al. 2011"
+    },
+    "transit": {
+      "k": 0.1063,
+      "aRs": 10.4,
+      "incDeg": 87.1,
+      "source": "Chan et al. 2011"
+    }
+  },
+  {
+    "id": "hat-p-9b",
+    "name": "HAT-P-9b",
+    "role": "Backup",
+    "host": "F dwarf",
+    "periodDays": 3.92281143,
+    "note": "Long period, so fewer transits in the window. Slightly eccentric orbit (e ≈ 0.08).",
+    "cite": [],
+    "ra": 110.168567,
+    "dec": 37.140651,
+    "simbad": "HAT-P-9",
+    "coordSource": "SIMBAD ICRS J2000: 07 20 40.4562 +37 08 26.342 (Gaia DR2 898130030131443584). Proper motion -9.63, -13.043 mas/yr.",
+    "coordVerified": true,
+    "ephemeris": {
+      "t0Bjd": 2457336.4804,
+      "t0Err": 0.00014,
+      "periodErr": 2.6e-07,
+      "t14Hours": 3.34,
+      "source": "ExoClock (Kokori et al. 2025): T0 and period; duration from Wang et al. 2019"
+    },
+    "transit": {
+      "k": 0.107,
+      "aRs": 8.5,
+      "incDeg": 86.4,
+      "source": "Wang et al. 2019"
     }
   }
 ]
