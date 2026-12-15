@@ -1,0 +1,52 @@
+{
+ "files": [
+  {
+   "path": "examples/example-frame.fits",
+   "name": "example-frame.fits",
+   "folder": "examples",
+   "ext": "fits",
+   "kind": "fits",
+   "size": 20160,
+   "modified": "2026-12-15",
+   "title": "Example FITS frame",
+   "description": "Synthetic 64x64 image with a header, to test the FITS preview.",
+   "tags": [
+    "fits",
+    "example"
+   ],
+   "status": "example"
+  },
+  {
+   "path": "examples/example-notes.md",
+   "name": "example-notes.md",
+   "folder": "examples",
+   "ext": "md",
+   "kind": "text",
+   "size": 182,
+   "modified": "2026-12-15",
+   "title": "About the examples",
+   "description": "",
+   "tags": [
+    "example"
+   ],
+   "status": "example"
+  },
+  {
+   "path": "examples/example-oc.csv",
+   "name": "example-oc.csv",
+   "folder": "examples",
+   "ext": "csv",
+   "kind": "table",
+   "size": 139,
+   "modified": "2026-12-15",
+   "title": "Example O–C table",
+   "description": "Four made-up mid-times.",
+   "tags": [
+    "timing",
+    "example"
+   ],
+   "status": "example"
+  }
+ ],
+ "external": []
+}

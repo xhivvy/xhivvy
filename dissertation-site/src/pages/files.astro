@@ -1,7 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
-import Coming from '../components/Coming.astro';
+import idx from '../data/files-index.json';
+const base = import.meta.env.BASE_URL;
+const kinds = [...new Set(idx.files.map(f => f.kind))];
+const label = { pdf: 'PDF', image: 'Image', table: 'Table', fits: 'FITS', text: 'Text / code', other: 'Other' };
 ---
-<Base title="Files & Data Archive" section="files" eyebrow="Archive" lede="Browse, preview and download dissertation files.">
-  <Coming stage="6" items={["Drop-in public/files folder with auto-built index","Client-side drag-and-drop preview","Optional Netlify upload function later"]} />
+<Base title="Files & Data Archive" section="files" eyebrow="Archive"
+      lede="Reports, tables, figures and FITS files for the project. Preview most types in the browser, or download them.">
+  <nav class="subnav" aria-label="On this page"><a href="#browse">Browse</a><a href="#local">Preview a local file</a><a href="#add">Adding files</a></nav>
+
+  <section class="s" id="browse"><header><span class="eyebrow">Archive</span><h2>Project files</h2></header>
+    <div class="filters" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+      <input type="search" id="fq" placeholder="Filter files…" aria-label="Filter files" style="min-width:220px" />
+      <span id="fk" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="tagbtn on" data-k="">All ({idx.files.length})</button>{kinds.map(k => <button type="button" class="tagbtn" data-k={k}>{label[k]} ({idx.files.filter(f => f.kind === k).length})</button>)}</span>
+    </div>
+    {idx.files.length === 0 ? <p class="lede">No files yet. Add some to <code>public/files/</code> (see below).</p> :
+    <div class="tablewrap"><table class="obs" id="ftable" style="min-width:0">
+      <thead><tr><th>File</th><th>Type</th><th>Size</th><th>Modified</th><th></th></tr></thead>
+      <tbody>{idx.files.map(f => (
+        <tr data-kind={f.kind} data-text={`${f.path} ${f.title} ${f.description} ${f.tags.join(' ')} ${f.status}`.toLowerCase()}>
+          <td><b>{f.title || f.name}</b>{f.status && <> <span class={`pill ${f.status}`}>{f.status}</span></>}<br /><span class="mono" style="color:var(--faint);font-size:.78rem">{f.path}</span>{f.description && <><br /><small style="color:var(--muted)">{f.description}</small></>}</td>
+          <td>{label[f.kind]}</td><td class="mono" data-size={f.size}></td><td class="mono">{f.modified}</td>
+          <td style="white-space:nowrap"><button type="button" class="theme-btn pv" data-full={`${base}files/${f.path}`} data-name={f.name} data-size={f.size} disabled={f.kind === 'other'}>Preview</button> <a class="theme-btn" href={`${base}files/${f.path}`} download={f.name}>Download</a></td>
+        </tr>))}</tbody>
+    </table></div>}
+    <p id="fcount" style="color:var(--muted);font-size:.85rem;margin-top:8px"></p>
+    {idx.external.length > 0 && <div class="grid c2" style="margin-top:14px">{idx.external.map(x => <a class="card" href={x.url} target="_blank" rel="noopener" style="text-decoration:none"><span class="k">External</span><h3>{x.title} ↗</h3><p>{x.note}</p></a>)}</div>}
+  </section>
+
+  <section class="s" id="local"><header><span class="eyebrow">Quick look</span><h2>Preview a file from your computer</h2></header>
+    <label class="drop" id="fdrop"><input type="file" id="ffile" hidden /><b>Drop a file here</b> or click to choose<small>PDF, image, CSV/TSV, FITS (header only) or text. It stays in your browser and is never uploaded.</small></label>
+    <div id="localbox" style="margin-top:14px"></div>
+  </section>
+
+  <section class="s" id="add"><header><span class="eyebrow">How it works</span><h2>Adding files</h2></header>
+    <ol class="steps" style="color:var(--muted)">
+      <li>Copy files into <code>public/files/</code> (sub-folders are fine).</li>
+      <li>Optionally describe them in <code>public/files/manifest.json</code> (title, description, tags, status).</li>
+      <li>Commit and push. The index is rebuilt automatically on every build (<code>npm run build</code>), so the table above updates itself.</li>
+    </ol>
+    <aside class="callout note"><span class="k">Size</span><div>GitHub rejects files over 100 MB and large raw FITS cubes slow every deploy. Keep this folder for reduced products, tables, figures and reports, and link bulk raw data from an external store (add the link under <code>external</code> in the manifest).</div></aside>
+    <aside class="callout todo"><span class="k">Browser uploads</span><div>Uploading from the website itself needs a server-side step (a Netlify function plus storage and a password). It is not part of this static build; the drop-in folder is the supported route for now.</div></aside>
+  </section>
+
+  <dialog id="pvd" style="max-width:min(94vw,1100px);width:100%;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--panel-solid);color:var(--ink);padding:16px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px"><b id="pvt" class="mono"></b><span><a class="theme-btn" id="pvo" target="_blank" rel="noopener">Open in new tab</a> <button type="button" class="theme-btn" id="pvx">Close</button></span></div>
+    <div id="pvb"></div>
+  </dialog>
+
+  <script>
+    import { renderPreview, human } from '../lib/preview.js';
+    const $ = (id) => document.getElementById(id);
+    document.querySelectorAll('[data-size]').forEach(c => { if (c.tagName === 'TD') c.textContent = human(+c.dataset.size); });
+    // filter
+    let kind = '';
+    const rows = [...document.querySelectorAll('#ftable tbody tr')];
+    const apply = () => { const q = $('fq').value.trim().toLowerCase(); let n = 0; rows.forEach(r => { const ok = (!kind || r.dataset.kind === kind) && (!q || r.dataset.text.includes(q)); r.hidden = !ok; if (ok) n++; }); $('fcount').textContent = rows.length ? `${n} of ${rows.length} file(s)` : ''; };
+    $('fq').addEventListener('input', apply);
+    document.querySelectorAll('#fk [data-k]').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; document.querySelectorAll('#fk [data-k]').forEach(x => x.classList.toggle('on', x === b)); apply(); }));
+    apply();
+    // preview dialog
+    const dlg = $('pvd');
+    document.querySelectorAll('.pv').forEach(b => b.addEventListener('click', () => {
+      const url = new URL(b.dataset.full, location.href).href;
+      $('pvt').textContent = b.dataset.name; $('pvo').href = url; dlg.showModal();
+      renderPreview($('pvb'), { name: b.dataset.name, size: +b.dataset.size, url });
+    }));
+    $('pvx').addEventListener('click', () => dlg.close()); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    // local file
+    const drop = $('fdrop'), inp = $('ffile');
+    const local = (f) => { if (!f) return; $('localbox').replaceChildren(Object.assign(document.createElement('p'), { className: 'mono', textContent: `${f.name} · ${human(f.size)}` }), Object.assign(document.createElement('div'), { id: 'lb2' })); renderPreview($('lb2'), { name: f.name, size: f.size, file: f }); };
+    ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+    drop.addEventListener('drop', e => local(e.dataTransfer.files[0])); inp.addEventListener('change', () => local(inp.files[0]));
+  </script>
 </Base>

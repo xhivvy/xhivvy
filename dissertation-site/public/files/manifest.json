@@ -1,0 +1,11 @@
+{
+  "_help": "Optional. Keys are paths inside public/files/. Add title, description, tags, status ('example' | 'final' ...). Files not listed here still appear automatically.",
+  "files": {
+    "examples/example-frame.fits": { "title": "Example FITS frame", "description": "Synthetic 64x64 image with a header, to test the FITS preview.", "tags": ["fits", "example"], "status": "example" },
+    "examples/example-oc.csv": { "title": "Example O–C table", "description": "Four made-up mid-times.", "tags": ["timing", "example"], "status": "example" },
+    "examples/example-notes.md": { "title": "About the examples", "tags": ["example"], "status": "example" }
+  },
+  "external": [
+    { "title": "Large raw frames (add a Zenodo, Drive or university-storage link here)", "url": "", "note": "Raw FITS cubes are too large for a git-hosted site; link them instead." }
+  ]
+}
