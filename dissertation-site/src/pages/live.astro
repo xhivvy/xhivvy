@@ -8,7 +8,6 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
 <Base title="Live Observatory & Sky Tracker" section="live" eyebrow="Tonight"
       lede="Clocks, weather and target visibility for Calar Alto. Everything is computed in your browser; only the weather forecast is fetched.">
   <script type="application/json" id="livecfg" set:html={JSON.stringify(cfg)} />
-  <nav class="subnav" aria-label="On this page"><a href="#clocks">Clocks</a><a href="#now">Targets now</a><a href="#planner">Night planner</a><a href="#weather">Weather</a><a href="#links">Webcams &amp; links</a></nav>
 
   <section class="s" id="clocks"><header><span class="eyebrow">Clocks</span><h2>{live.site.name}</h2></header>
     <p class="lede" style="margin-bottom:14px">{live.site.lat.toFixed(4)}° N, {Math.abs(live.site.lon).toFixed(4)}° W, {live.site.heightM} m.</p>

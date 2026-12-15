@@ -11,7 +11,6 @@ const lines = (s) => s.trim().split('\n').length;
 ---
 <Base title="Python & Methodology" section="python" eyebrow="Method"
       lede="Everything needed to reproduce the analysis: a tested environment, the reduction pipeline, annotated Python skeletons for each stage, and an interactive O–C model comparison.">
-  <nav class="subnav" aria-label="On this page"><a href="#env">Environment</a><a href="#pipeline">Pipeline</a><a href="#skeletons">Code</a><a href="#oc">O–C explorer</a><a href="#notebooks">Notebooks</a><a href="#resources">Resources</a></nav>
 
   <section class="s" id="env"><header><span class="eyebrow">Environment</span><h2>Reproduce the Python setup</h2></header>
     <p class="lede" style="margin-bottom:14px">These {pk.packages.length} packages were installed together and the pipeline skeletons were run against them on Python {pk.python} ({pk.testedOn}). The pins are exact, so <code>pip freeze</code> output from your own working environment should replace them once you finish.</p>
