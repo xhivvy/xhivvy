@@ -8,7 +8,9 @@
   },
   "fieldwork": {
     "start": "2027-03-08",
-    "end": "2027-03-21"
+    "end": "2027-03-21",
+    "likelyStart": "2027-03-08",
+    "likelyEnd": "2027-03-14"
   },
   "minAltitudeDeg": 30,
   "thresholds": {

@@ -5,44 +5,15 @@ import RefsPanel from '../../components/RefsPanel.astro';
 import MathEq from '../../components/Math.astro';
 import { chapters } from '../../lib/chapters.js';
 import { refs } from '../../lib/refs.js';
-import proj from '../../data/project.json';
 import targets from '../../data/targets.json';
 const base = import.meta.env.BASE_URL;
 const tags = [...new Set(chapters.flatMap(c => c.tags))].sort();
 const label = { complete: 'Complete', draft: 'Draft', planned: 'Planned' };
-const tabs = [{ id: 'project', label: 'Project' }, { id: 'chapters', label: 'Review chapters' }, { id: 'references', label: `References (${refs.length})` }, { id: 'questions', label: 'Questions' }];
+const tabs = [{ id: 'chapters', label: 'Review chapters' }, { id: 'references', label: `References (${refs.length})` }, { id: 'questions', label: 'Questions' }];
 ---
 <Base title="Research" section="research" eyebrow="Plan, read, write"
-      lede="Where the project stands, the literature review, the reference library, and the questions it answers.">
+      lede="The literature review, the reference library, and the two questions the project answers.">
   <Tabs tabs={tabs} />
-
-  <section class="s" id="project" data-panel>
-    <p class="panel-sub">Your project timeline, in the four stages from the course. Click a stage to see what it needs. Ticks are saved in this browser only.</p>
-    <div class="stages" id="stages" data-stages={JSON.stringify(proj.stages.map(s => ({ id: s.id })))}>
-      {proj.stages.map((s, i) => (
-        <button type="button" class={`stage ${s.status}`} data-id={s.id} style={`--c:${s.color}`}>
-          <span class="n">{i + 1}</span><b>{s.title}</b><small class="pct">0%</small>
-          <i class="bar"><u></u></i>
-        </button>
-      ))}
-    </div>
-    <div id="stagedetail">
-      {proj.stages.map(s => (
-        <div class="stagebody" id={`sb-${s.id}`} hidden style={`--c:${s.color}`}>
-          <h3 class="subh" style="margin-top:6px">{s.title}</h3>
-          <p class="panel-sub" style="margin-bottom:12px">{s.blurb}</p>
-          <div class="grid c2">
-            <div class="card" style={`--c:${s.color}`}><span class="k">Do</span>
-              <ul class="todo">{s.tasks.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></div>
-            <div class="card" style={`--c:${s.color}`}><span class="k">Hand in</span>
-              <ul class="todo">{s.outputs.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></div>
-          </div>
-          {s.loose.length > 0 && <details class="more"><summary>Loose ends for this stage ({s.loose.length})</summary>
-            <ul class="todo">{s.loose.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} data-loose="1" /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></details>}
-        </div>
-      ))}
-    </div>
-  </section>
 
   <section class="s" id="chapters" data-panel>
     <ol class="chlist">
@@ -91,24 +62,12 @@ const tabs = [{ id: 'project', label: 'Project' }, { id: 'chapters', label: 'Rev
 
   
   <script>
-    import proj from '../../data/project.json';
-    import { project } from '../../lib/store.js';
     // chapter filter
     const q = document.getElementById('q'), rows = [...document.querySelectorAll('.chcard')], none = document.getElementById('none'), active = new Set();
     const run = () => { const s = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0; rows.forEach(c => { const ok = s.every(w => c.dataset.text.includes(w)) && [...active].every(t => c.dataset.tags.split(' ').includes(t)); c.parentElement.hidden = !ok; if (ok) n++; }); none.hidden = n > 0; };
     q.addEventListener('input', run);
     document.querySelectorAll('#tags .tagbtn').forEach(b => b.addEventListener('click', () => { const t = b.dataset.tag; active.has(t) ? active.delete(t) : active.add(t); b.classList.toggle('on'); run(); }));
-    // project board
-    const boxes = [...document.querySelectorAll('#stagedetail input')], btns = [...document.querySelectorAll('.stage')];
-    const paint = () => {
-      const st = project.state();
-      boxes.forEach(b => { b.checked = b.dataset.id in st ? !!st[b.dataset.id] : b.dataset.def === '1'; });
-      proj.stages.forEach(s => { const p = project.progress(s, st), b = btns.find(x => x.dataset.id === s.id); b.querySelector('.pct').textContent = `${p.done}/${p.total}`; b.querySelector('.bar u').style.width = p.pct + '%'; });
-    };
-    const pick = (id) => { btns.forEach(b => b.classList.toggle('sel', b.dataset.id === id)); proj.stages.forEach(s => (document.getElementById('sb-' + s.id).hidden = s.id !== id)); };
-    boxes.forEach(b => b.addEventListener('change', () => project.set(b.dataset.id, b.checked)));
-    btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.id)));
-    window.addEventListener('projectchange', paint);
-    paint(); pick(proj.current);
+    // the project board moved to the Plan tab; keep old #project links working
+    if (location.hash === '#project') location.replace(location.pathname.replace(/research\/?$/, 'plan/'));
   </script>
 </Base>

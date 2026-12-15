@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Tabs from '../components/Tabs.astro';
+import proj from '../data/project.json';
+const tabs = [{ id: 'timeline', label: 'Timeline' }, { id: 'goals', label: 'Weekly goals' }];
+// Timeline strip geometry (build time). Range is Mon 26 Oct 2026 to Fri 30 Apr 2027.
+const T0 = Date.UTC(2026, 9, 26), T1 = Date.UTC(2027, 3, 30), pos = (iso) => Math.min(100, Math.max(0, ((Date.parse(iso + 'T12:00:00Z') - T0) / (T1 - T0)) * 100));
+const months = ['2026-11-01', '2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01'].map(d => ({ d, x: pos(d), l: new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) }));
+const segs = proj.stages.filter(s => s.start).map(s => ({ ...s, x0: pos(s.start), x1: pos(s.due) }));
+const trip = proj.events[0];
+const flags = [
+  { x: pos('2026-11-01'), l: 'Lit review in', d: '1 Nov', lvl: 0, c: 'var(--c-obs)' },
+  { x: pos('2027-02-01'), l: 'Data review', d: 'wk of 1 Feb', lvl: 0, c: 'var(--c-python)' },
+  { x: pos('2027-02-22'), l: 'Proposal', d: 'wk of 22 Feb', lvl: 1, c: 'var(--c-research)', r: true },
+  { x: pos(trip.date), l: 'Field trip', d: 'wk of 8 Mar', lvl: 0, c: 'var(--c-live)' },
+  { x: pos('2027-04-19'), l: 'Paper + oral', d: 'wk of 19 Apr', lvl: 1, c: 'var(--accent)', r: true },
+];
+---
+<Base title="Plan" section="plan" eyebrow="Dates, goals, next steps"
+      lede="Your course timeline with real dates, the stage you are in, and a small set of goals for each week.">
+  <Tabs tabs={tabs} />
+
+  <section class="s" id="timeline" data-panel>
+    <div class="tl" aria-label="Timeline from November 2026 to April 2027">
+      <div class="tl-flags">{flags.map(f => <div class={`tl-flag l${f.lvl}${f.r ? ' r' : ''}`} style={`left:${f.x}%;--c:${f.c}`}><b>{f.l}</b><small>{f.d}</small></div>)}</div>
+      <div class="tl-bar">
+        {segs.map(s => <i class="tl-seg" style={`left:${s.x0}%;width:${s.x1 - s.x0}%;--c:${s.color}`} title={s.title}></i>)}
+        <i class="tl-band" style={`left:${pos(trip.date)}%;width:${pos('2027-03-21') - pos(trip.date)}%`} title="UCD fieldwork window 8–21 Mar"></i>
+        <i class="tl-likely" style={`left:${pos(trip.date)}%;width:${pos('2027-03-14') - pos(trip.date)}%`} title="Likely trip week 8–14 Mar"></i>
+        <i class="tl-today" id="tl-today" hidden><em>Today</em></i>
+      </div>
+      <div class="tl-months">{months.map(m => <span style={`left:${m.x}%`}>{m.l}</span>)}</div>
+    </div>
+    <p class="panel-sub" style="margin-top:6px">Bars are the stages of the course. Where a deadline says "week of", the site counts down to the Monday of that week. The 8–21 March fieldwork window is shown lightly; the trip is most likely 8–14 March. Exact dates are yours to set in <code>src/data/project.json</code>.</p>
+
+    <div class="stages" id="stages">
+      {proj.stages.map((s, i) => (
+        <button type="button" class={`stage ${s.status}`} data-id={s.id} style={`--c:${s.color}`}>
+          <span class="n">{i + 1}</span><b>{s.title}</b><small class="pct">0%</small>
+          <small class="due" data-id={s.id}></small>
+          <i class="bar"><u></u></i>
+        </button>
+      ))}
+    </div>
+    <div id="stagedetail">
+      {proj.stages.map(s => (
+        <div class="stagebody" id={`sb-${s.id}`} hidden style={`--c:${s.color}`}>
+          <h3 class="subh" style="margin-top:6px">{s.title}</h3>
+          <p class="panel-sub" style="margin-bottom:6px">{s.blurb}</p>
+          <p class="pace" data-id={s.id}></p>
+          <div class="grid c2">
+            <div class="card" style={`--c:${s.color}`}><span class="k">Do</span>
+              <ul class="todo">{s.tasks.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></div>
+            <div class="card" style={`--c:${s.color}`}><span class="k">Hand in</span>
+              <ul class="todo">{s.outputs.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></div>
+          </div>
+          {s.loose.length > 0 && <details class="more"><summary>Loose ends for this stage ({s.loose.length})</summary>
+            <ul class="todo">{s.loose.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></details>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="s" id="goals" data-panel>
+    <p class="panel-sub">Pick a few things you will finish this week. Small and specific works best. Unfinished goals can be carried into next week with one click. Saved in this browser only.</p>
+    <div class="weeknav">
+      <button type="button" class="theme-btn" id="wprev" aria-label="Previous week">‹</button>
+      <div><b id="wtitle"></b><small id="wsub"></small></div>
+      <button type="button" class="theme-btn" id="wnext" aria-label="Next week">›</button>
+      <button type="button" class="theme-btn" id="wnow">This week</button>
+    </div>
+    <div class="card" style="--c: var(--c-plan)">
+      <div class="wh"><span class="k">Goals</span><span class="stagename" id="gcount"></span></div>
+      <ul class="todo" id="glist"></ul>
+      <form class="addrow" id="gform"><input type="text" id="gtext" placeholder="Add a goal, e.g. “Draw the pipeline flowchart”" aria-label="New goal" maxlength="140" /><button class="theme-btn" type="submit">Add</button></form>
+      <div class="chips" id="gsuggest" style="margin-top:12px"></div>
+      <p class="byline" id="gcarry" style="margin-top:10px"></p>
+    </div>
+    <div class="grid c3" style="margin-top:14px" id="gstats"></div>
+  </section>
+
+  <script type="application/json" id="plandata" set:html={JSON.stringify({ stages: proj.stages.map(({ id, title, tasks, outputs, due, start, dueNote }) => ({ id, title, tasks, outputs, due, start, dueNote })), current: proj.current })} />
+  <script>
+    import { project, checkins, goals, localDay, weekStart, addDays, fmtDay, fmtWeek, stageClock, daysBetween } from '../lib/store.js';
+    const D = JSON.parse(document.getElementById('plandata').textContent), $ = (i) => document.getElementById(i);
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // ---- today marker
+    { const T0 = Date.UTC(2026, 9, 26), T1 = Date.UTC(2027, 3, 30), n = Date.now(); if (n >= T0 && n <= T1) { const t = $('tl-today'); t.style.left = ((n - T0) / (T1 - T0) * 100) + '%'; t.hidden = false; } }
+    // ---- stage board
+    const boxes = [...document.querySelectorAll('#stagedetail input')], btns = [...document.querySelectorAll('#stages .stage')];
+    const wording = { done: 'All ticked.', ok: 'On pace.', behind: 'A little behind a straight-line pace.', overdue: 'Past the due week.' };
+    const paintBoard = () => {
+      const st = project.state(), today = localDay();
+      boxes.forEach(b => { b.checked = b.dataset.id in st ? !!st[b.dataset.id] : b.dataset.def === '1'; });
+      D.stages.forEach(s => {
+        const c = stageClock(Object.assign({}, s), st, today), b = btns.find(x => x.dataset.id === s.id);
+        b.querySelector('.pct').textContent = `${c.done}/${c.total}`; b.querySelector('.bar u').style.width = c.pct + '%';
+        b.querySelector('.due').textContent = c.state === 'done' && c.daysLeft < 0 ? (s.id === 'lit' ? 'Handed in' : 'Done') : c.daysLeft < 0 ? 'Past due' : `${c.daysLeft} days left`;
+        const w = Math.ceil(c.daysLeft / 7), per = c.perWeek, pace = document.querySelector(`.pace[data-id="${s.id}"]`);
+        pace.textContent = `${s.dueNote}. ${c.daysLeft >= 0 ? `${c.daysLeft} days (about ${w} weeks) from today. ` : ''}${c.done} of ${c.total} ticked.${c.state === 'ok' || c.state === 'behind' ? ` A straight-line pace would be about ${Math.round(c.expected * c.total)} by now${per ? `, then roughly ${per.toFixed(1)} a week` : ''}. ${wording[c.state]}` : ` ${wording[c.state]}`}`;
+        pace.className = 'pace ' + c.state;
+      });
+    };
+    const pick = (id) => { btns.forEach(b => b.classList.toggle('sel', b.dataset.id === id)); D.stages.forEach(s => (document.getElementById('sb-' + s.id).hidden = s.id !== id)); };
+    boxes.forEach(b => b.addEventListener('change', () => project.set(b.dataset.id, b.checked)));
+    btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.id)));
+    window.addEventListener('projectchange', paintBoard); paintBoard(); pick(D.current);
+
+    // ---- weekly goals
+    let wk = weekStart();
+    const paintGoals = () => {
+      const today = weekStart(), list = goals.get(wk), done = list.filter(g => g.d).length;
+      $('wtitle').textContent = wk === today ? 'This week' : wk > today ? 'Coming week' : 'Earlier week';
+      $('wsub').textContent = ` ${fmtDay(wk, { day: 'numeric', month: 'short' })} to ${fmtDay(addDays(wk, 6), { day: 'numeric', month: 'short', year: 'numeric' })}`;
+      $('gcount').textContent = list.length ? `${done} of ${list.length} done` : 'None yet';
+      $('glist').innerHTML = list.map(g => `<li class="grow"><label><input type="checkbox" data-id="${g.id}" ${g.d ? 'checked' : ''} /><span><b>${esc(g.t)}</b></span></label><button type="button" class="x" data-id="${g.id}" aria-label="Remove goal">✕</button></li>`).join('') || '<li class="byline">Nothing set for this week. Add one below, or pick a suggestion.</li>';
+      // suggestions: first open items from the current stage
+      const st = project.state(), cur = D.stages.find(s => s.id === D.current), have = new Set(list.map(g => g.t));
+      const open = [...cur.tasks, ...cur.outputs].filter(i => !(i.id in st ? st[i.id] : i.done)).filter(i => !have.has(i.text)).slice(0, 4);
+      $('gsuggest').innerHTML = open.length ? '<span class="byline" style="margin-right:6px">From your current stage:</span>' + open.map(i => `<button type="button" class="tagbtn" data-t="${esc(i.text)}">+ ${esc(i.text.length > 52 ? i.text.slice(0, 50) + '…' : i.text)}</button>`).join('') : '';
+      // carry over
+      const prev = goals.get(addDays(wk, -7)).filter(g => !g.d && !have.has(g.t));
+      $('gcarry').innerHTML = prev.length ? `Last week left ${prev.length} unfinished. <button type="button" class="tagbtn" id="gcar">Carry them over</button>` : '';
+      const c = checkins.get(); let days = 0, acts = {}; for (let i = 0; i < 7; i++) { const k = addDays(wk, i), a = c[k] ?? []; if (a.length) days++; a.forEach(x => (acts[x] = (acts[x] ?? 0) + 1)); }
+      $('gstats').innerHTML = `<div class="card stat"><div class="n">${done}/${list.length}</div><div class="l">goals done</div></div><div class="card stat"><div class="n">${days}/7</div><div class="l">days with a check-in</div></div><div class="card stat"><div class="n" style="font-size:1.05rem">${Object.entries(acts).map(([k, v]) => `${k} ${v}`).join(' · ') || '–'}</div><div class="l">what you worked on</div></div>`;
+    };
+    $('glist').addEventListener('change', (e) => { if (e.target.dataset.id) goals.toggle(wk, e.target.dataset.id, e.target.checked); });
+    $('glist').addEventListener('click', (e) => { const x = e.target.closest('.x'); if (x) goals.remove(wk, x.dataset.id); });
+    $('gform').addEventListener('submit', (e) => { e.preventDefault(); const v = $('gtext').value.trim(); if (v) { goals.add(wk, v); $('gtext').value = ''; } });
+    $('gsuggest').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) goals.add(wk, b.dataset.t); });
+    $('gcarry').addEventListener('click', (e) => { if (e.target.id === 'gcar') goals.put(wk, [...goals.get(wk), ...goals.get(addDays(wk, -7)).filter(g => !g.d).map(g => ({ ...g, id: g.id + 'c', d: false }))]); });
+    $('wprev').addEventListener('click', () => { wk = addDays(wk, -7); paintGoals(); }); $('wnext').addEventListener('click', () => { wk = addDays(wk, 7); paintGoals(); }); $('wnow').addEventListener('click', () => { wk = weekStart(); paintGoals(); });
+    window.addEventListener('goalschange', paintGoals); window.addEventListener('projectchange', paintGoals); paintGoals();
+  </script>
+</Base>

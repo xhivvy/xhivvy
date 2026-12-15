@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import ms from '../data/milestones.json';
 import live from '../data/live.json';
 import targets from '../data/targets.json';
 import proj from '../data/project.json';
@@ -29,18 +28,18 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
 
   <section class="widgets" aria-label="Dashboard">
     <div class="w w6 card" style="--c: var(--c-python)">
-      <div class="wh"><span class="k">Project stage</span><a href={`${base}research/#project`}>Open the board →</a></div>
+      <div class="wh"><span class="k">Project stage</span><a href={`${base}plan/#timeline`}>Open the timeline →</a></div>
       <div class="stages" id="hstages">
         {proj.stages.map((s, i) => (
-          <a class={`stage ${s.status}`} data-id={s.id} href={`${base}research/#project`} style={`--c:${s.color}`}><span class="n">{i + 1}</span><b>{s.title}</b><small class="pct">0%</small><i class="bar"><u></u></i></a>
+          <a class={`stage ${s.status}`} data-id={s.id} href={`${base}plan/#timeline`} style={`--c:${s.color}`}><span class="n">{i + 1}</span><b>{s.title}</b><small class="pct">0%</small><i class="bar"><u></u></i></a>
         ))}
       </div>
     </div>
 
-    <div class="w w3 card" style="--c: var(--c-python)">
-      <div class="wh"><span class="k">Next up</span><span class="stagename" id="focusstage"></span></div>
+    <div class="w w3 card" style="--c: var(--c-plan)">
+      <div class="wh"><span class="k" id="focuskind">This week</span><a id="focuslink" href={`${base}plan/#goals`}>Plan the week →</a></div>
       <ul class="todo" id="focus"></ul>
-      <p class="byline" id="focusdone" hidden>Everything in this stage is ticked. Move on to the next one.</p>
+      <p class="byline" id="focusdone" hidden></p>
     </div>
 
     <div class="w w3 card" style="--c: var(--c-research)">
@@ -53,7 +52,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
       <p class="byline" id="weeksum"></p>
     </div>
 
-    <div class="w w2 card" style="--c: var(--c-home)"><span class="k">Countdown</span><div class="big" id="cd-big">–</div><p id="countdown">{ms.fieldwork.label}</p></div>
+    <div class="w w2 card" style="--c: var(--c-home)"><span class="k">Next deadline</span><div class="big" id="cd-big">–</div><p id="countdown"></p><p class="byline" id="cd-trip"></p></div>
     <div class="w w2 card" style="--c: var(--c-obs)"><span class="k">First good transit</span><div class="big" id="nt-big">–</div><p id="nt-sub"></p><a href={`${base}observations/`}>Fieldwork plan →</a></div>
     <div class="w w2 card" style="--c: var(--c-live)"><span class="k">Tonight at Calar Alto</span><div class="big" id="tn-big">–</div><p id="tn-sub"></p><a href={`${base}live/`}>Live tab →</a></div>
 
@@ -67,21 +66,34 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
   <script>
     import * as S from '../lib/sky.js';
     import proj from '../data/project.json';
-    import { project, checkins, localDay, note } from '../lib/store.js';
+    import { project, checkins, goals, localDay, weekStart, daysBetween, fmtDay, stageClock, note } from '../lib/store.js';
     const $ = (i) => document.getElementById(i), cfg = JSON.parse($('homecfg').textContent);
 
-    // ---- project stage + next-up
+    // ---- project stage, this week's goals (or the next stage tasks), next deadline
     const cur = proj.stages.find(s => s.id === proj.current) ?? proj.stages[0];
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const paintProject = () => {
-      const st = project.state();
+      const st = project.state(), today = localDay();
       document.querySelectorAll('#hstages .stage').forEach(a => { const s = proj.stages.find(x => x.id === a.dataset.id), p = project.progress(s, st); a.querySelector('.pct').textContent = `${p.done}/${p.total}`; a.querySelector('.bar u').style.width = p.pct + '%'; a.classList.toggle('sel', s.id === cur.id); });
-      $('focusstage').textContent = cur.title;
-      const open = [...cur.tasks, ...cur.outputs].filter(i => !project.isDone(i, st)).slice(0, 3);
-      $('focus').innerHTML = open.map(i => `<li><label><input type="checkbox" data-id="${i.id}" /><span><b>${i.text}</b></span></label></li>`).join('');
-      $('focusdone').hidden = open.length > 0;
-      $('focus').querySelectorAll('input').forEach(b => b.addEventListener('change', () => project.set(b.dataset.id, b.checked)));
+      const wk = weekStart(), gl = goals.get(wk);
+      if (gl.length) {
+        $('focuskind').textContent = `This week · ${gl.filter(g => g.d).length}/${gl.length}`; $('focuslink').textContent = 'Edit goals →';
+        $('focus').innerHTML = gl.slice(0, 5).map(g => `<li><label><input type="checkbox" data-g="${g.id}" ${g.d ? 'checked' : ''} /><span><b>${esc(g.t)}</b></span></label></li>`).join('');
+        $('focus').querySelectorAll('input').forEach(b => b.addEventListener('change', () => goals.toggle(wk, b.dataset.g, b.checked)));
+        $('focusdone').hidden = true;
+      } else {
+        $('focuskind').textContent = 'Next up'; $('focuslink').textContent = 'Set this week’s goals →';
+        const open = [...cur.tasks, ...cur.outputs].filter(i => !project.isDone(i, st)).slice(0, 3);
+        $('focus').innerHTML = open.map(i => `<li><label><input type="checkbox" data-id="${i.id}" /><span><b>${esc(i.text)}</b></span></label></li>`).join('');
+        $('focus').querySelectorAll('input').forEach(b => b.addEventListener('change', () => project.set(b.dataset.id, b.checked)));
+        $('focusdone').hidden = open.length > 0; $('focusdone').textContent = 'Everything in this stage is ticked. Move on to the next one.';
+      }
+      // next deadline = the earliest stage that is not complete
+      const nxt = proj.stages.map(s => ({ s, c: stageClock(s, st, today) })).find(x => x.c.state !== 'done');
+      if (nxt) { const d = nxt.c.daysLeft; $('cd-big').textContent = d < 0 ? 'Past due' : d === 0 ? 'This week' : d < 14 ? `${d} days` : `${Math.round(d / 7)} weeks`; $('countdown').textContent = `${nxt.s.title}. ${nxt.s.dueNote}.`; }
+      else { $('cd-big').textContent = 'All done'; $('countdown').textContent = 'Every stage is ticked.'; }
     };
-    paintProject(); window.addEventListener('projectchange', paintProject);
+    paintProject(); window.addEventListener('projectchange', paintProject); window.addEventListener('goalschange', paintProject);
 
     // ---- daily check-in (habit tracker)
     const paintHabit = () => {
@@ -101,7 +113,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
 
     // ---- sky widgets
     const now = new Date(), s0 = new Date(cfg.fieldwork.start + 'T00:00:00Z'), e0 = new Date(cfg.fieldwork.end + 'T23:59:59Z');
-    $('cd-big').textContent = now > e0 ? 'Window closed' : now >= s0 ? 'Window open' : `T−${Math.ceil((s0 - now) / 864e5)} days`;
+    $('cd-trip').textContent = now > e0 ? 'Fieldwork window closed.' : now >= s0 ? 'Fieldwork window is open.' : `Field trip, most likely the week of 8 Mar: ${Math.ceil((s0 - now) / 864e5)} days.`;
     const obs = S.makeObserver(cfg.site), tz = cfg.site.tz;
     try {
       const from = new Date(Math.max(now.getTime(), new Date(cfg.fieldwork.start + 'T12:00:00Z').getTime())), to2 = new Date(cfg.fieldwork.end + 'T23:00:00Z');

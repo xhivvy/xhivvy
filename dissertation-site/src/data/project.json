@@ -65,7 +65,10 @@
      "text": "Add the O–C and spin-up figures from the review",
      "detail": "Put them in public/files/ and src/data/gallery.json."
     }
-   ]
+   ],
+   "due": "2026-11-01",
+   "start": null,
+   "dueNote": "Handed in 1 Nov 2026"
   },
   {
    "id": "data",
@@ -112,13 +115,16 @@
      "text": "Confirm the exact nights, telescope and instrument",
      "detail": "Update Observations and src/data/observations.csv once CAHA confirms."
     }
-   ]
+   ],
+   "due": "2027-02-01",
+   "start": "2026-11-01",
+   "dueNote": "Due the week of 1 Feb 2027"
   },
   {
    "id": "prop",
    "title": "Project proposal",
    "color": "var(--c-live)",
-   "blurb": "Say exactly what you will do.",
+   "blurb": "Your observing proposal: what you will do, what data you need and how you will analyse it.",
    "status": "next",
    "tasks": [
     {
@@ -148,10 +154,13 @@
     },
     {
      "id": "webcam",
-     "text": "Find a Calar Alto camera image URL",
-     "detail": "Add it to src/data/live.json."
+     "text": "Add a webcam image to the Live tab",
+     "detail": "Open the CAHA webcams page, right-click a camera image, choose \"Copy image address\", and paste it into webcams in src/data/live.json. An external webcam is fine if no CAHA camera works."
     }
-   ]
+   ],
+   "due": "2027-02-22",
+   "start": "2027-02-01",
+   "dueNote": "Due the week of 22 Feb 2027"
   },
   {
    "id": "proj",
@@ -176,7 +185,10 @@
      "text": "Oral presentation"
     }
    ],
-   "loose": []
+   "loose": [],
+   "due": "2027-04-19",
+   "start": "2027-02-22",
+   "dueNote": "Paper and oral presentation due the week of 19 Apr 2027"
   }
  ],
  "tools": [
@@ -272,6 +284,15 @@
    "output": "ΔBIC for linear, decay and apsidal models",
    "tool": "scipy, emcee",
    "check": "Archival points alone reproduce the published period change."
+  }
+ ],
+ "events": [
+  {
+   "id": "trip",
+   "date": "2027-03-08",
+   "end": "2027-03-14",
+   "label": "Calar Alto field trip",
+   "note": "Most likely the week of 8 Mar. The UCD fieldwork window is 8–21 Mar."
   }
  ]
 }

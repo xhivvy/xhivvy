@@ -9,6 +9,7 @@ const { title, section = 'home', eyebrow, lede, narrow = false, hero = false } =
 const base = import.meta.env.BASE_URL;
 const icons = {
   home: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  plan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>',
   research: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M9 7h6M9 11h6"/>',
   obs: '<path d="M3 13l12-6 2 4-12 6z"/><path d="M13 14l-3 7M12 14l5 7M14 7l1.5-3"/>',
   python: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
@@ -17,13 +18,14 @@ const icons = {
 };
 const nav = [
   { id: 'home', label: 'Overview', href: '', c: 'var(--c-home)' },
+  { id: 'plan', label: 'Plan', href: 'plan/', c: 'var(--c-plan)' },
   { id: 'research', label: 'Research', href: 'research/', c: 'var(--c-research)' },
   { id: 'obs', label: 'Observations', href: 'observations/', c: 'var(--c-obs)' },
   { id: 'python', label: 'Methods', href: 'python/', c: 'var(--c-python)' },
   { id: 'live', label: 'Live', href: 'live/', c: 'var(--c-live)' },
   { id: 'files', label: 'Files', href: 'files/', c: 'var(--c-files)' },
 ];
-const secVar = { home: '--c-home', research: '--c-research', obs: '--c-obs', python: '--c-python', live: '--c-live', files: '--c-files' }[section] ?? '--c-home';
+const secVar = { home: '--c-home', plan: '--c-plan', research: '--c-research', obs: '--c-obs', python: '--c-python', live: '--c-live', files: '--c-files' }[section] ?? '--c-home';
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">

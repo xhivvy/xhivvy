@@ -14,3 +14,27 @@ export const checkins = {
 };
 export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const note = { get: () => read('quicknote-v1', ''), set: (t) => write('quicknote-v1', t) };
+
+// ---- dates, pace and weekly goals ----
+export const parseDay = (s) => new Date(s + 'T12:00:00');
+export const addDays = (s, n) => { const d = parseDay(s); d.setDate(d.getDate() + n); return localDay(d); };
+export const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
+export const weekStart = (s = localDay()) => { const d = parseDay(s), k = (d.getDay() + 6) % 7; return addDays(s, -k); };            // Monday
+export const fmtDay = (s, o = { day: 'numeric', month: 'short', year: 'numeric' }) => parseDay(s).toLocaleDateString('en-GB', o);
+export const fmtWeek = (s) => `week of ${fmtDay(s, { day: 'numeric', month: 'short' })}`;
+// "week of X" deadlines are treated as due on the Monday that starts that week (the cautious reading).
+export function stageClock(stage, st, today = localDay()) {
+  const p = project.progress(stage, st), left = daysBetween(today, stage.due);
+  const total = stage.start ? Math.max(1, daysBetween(stage.start, stage.due)) : 1, spent = stage.start ? Math.min(total, Math.max(0, daysBetween(stage.start, today))) : total;
+  const expected = spent / total, actual = p.total ? p.done / p.total : 1;
+  const state = p.done === p.total ? 'done' : left < 0 ? 'overdue' : actual + 0.15 < expected ? 'behind' : 'ok';
+  return { ...p, daysLeft: left, weeksLeft: Math.max(0, left) / 7, expected, actual, state, perWeek: left > 0 ? (p.total - p.done) / (left / 7) : null };
+}
+export const goals = {
+  all: () => read('goals-v1', {}),
+  get: (wk) => read('goals-v1', {})[wk] ?? [],
+  put(wk, list) { const g = read('goals-v1', {}); if (list.length) g[wk] = list; else delete g[wk]; write('goals-v1', g); window.dispatchEvent(new Event('goalschange')); },
+  add(wk, t) { const l = goals.get(wk); l.push({ id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t, d: false }); goals.put(wk, l); },
+  toggle(wk, id, v) { goals.put(wk, goals.get(wk).map(g => g.id === id ? { ...g, d: v } : g)); },
+  remove(wk, id) { goals.put(wk, goals.get(wk).filter(g => g.id !== id)); },
+};
