@@ -2,67 +2,113 @@
 import Base from '../../layouts/Base.astro';
 import Tabs from '../../components/Tabs.astro';
 import RefsPanel from '../../components/RefsPanel.astro';
+import MathEq from '../../components/Math.astro';
 import { chapters } from '../../lib/chapters.js';
 import { refs } from '../../lib/refs.js';
-import todo from '../../data/todo.json';
+import proj from '../../data/project.json';
+import targets from '../../data/targets.json';
 const base = import.meta.env.BASE_URL;
 const tags = [...new Set(chapters.flatMap(c => c.tags))].sort();
 const label = { complete: 'Complete', draft: 'Draft', planned: 'Planned' };
-const tabs = [{ id: 'chapters', label: `Chapters (${chapters.length})` }, { id: 'references', label: `References (${refs.length})` }, { id: 'todo', label: 'To-do' }];
+const tabs = [{ id: 'project', label: 'Project' }, { id: 'chapters', label: 'Review chapters' }, { id: 'references', label: `References (${refs.length})` }, { id: 'questions', label: 'Questions' }];
 ---
-<Base title="Research & Literature" section="research" eyebrow="Reading and writing"
-      lede="The literature review as chapters, the full reference library with one-click BibTeX, and the open items to close before the trip.">
+<Base title="Research" section="research" eyebrow="Plan, read, write"
+      lede="Where the project stands, the literature review, the reference library, and the questions it answers.">
   <Tabs tabs={tabs} />
 
-  <section class="s" id="chapters" data-panel>
-    <div class="filters">
-      <input type="search" id="q" placeholder="Filter chapters…" aria-label="Filter chapters" />
-      <div class="tagbar" id="tags">{tags.map(t => <button type="button" class="tagbtn" data-tag={t}>{t}</button>)}</div>
-    </div>
-    <div class="grid c2" id="list" style="margin-top:16px">
-      {chapters.map(c => (
-        <a class="card chcard" href={`${base}research/${c.slug}/`} style={`--c: var(--c-research)`} data-tags={c.tags.join(' ')} data-text={`${c.title} ${c.summary} ${c.tags.join(' ')}`.toLowerCase()}>
-          <span class="k">Chapter {c.order} · {label[c.status] ?? c.status}</span>
-          <h3>{c.title}</h3><p>{c.summary}</p>
-          <div class="chips">{c.tags.map(t => <span class="chip">{t}</span>)}</div>
-        </a>
+  <section class="s" id="project" data-panel>
+    <p class="panel-sub">Your project timeline, in the four stages from the course. Click a stage to see what it needs. Ticks are saved in this browser only.</p>
+    <div class="stages" id="stages" data-stages={JSON.stringify(proj.stages.map(s => ({ id: s.id })))}>
+      {proj.stages.map((s, i) => (
+        <button type="button" class={`stage ${s.status}`} data-id={s.id} style={`--c:${s.color}`}>
+          <span class="n">{i + 1}</span><b>{s.title}</b><small class="pct">0%</small>
+          <i class="bar"><u></u></i>
+        </button>
       ))}
     </div>
+    <div id="stagedetail">
+      {proj.stages.map(s => (
+        <div class="stagebody" id={`sb-${s.id}`} hidden style={`--c:${s.color}`}>
+          <h3 class="subh" style="margin-top:6px">{s.title}</h3>
+          <p class="panel-sub" style="margin-bottom:12px">{s.blurb}</p>
+          <div class="grid c2">
+            <div class="card" style={`--c:${s.color}`}><span class="k">Do</span>
+              <ul class="todo">{s.tasks.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></div>
+            <div class="card" style={`--c:${s.color}`}><span class="k">Hand in</span>
+              <ul class="todo">{s.outputs.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></div>
+          </div>
+          {s.loose.length > 0 && <details class="more"><summary>Loose ends for this stage ({s.loose.length})</summary>
+            <ul class="todo">{s.loose.map(i => <li><label><input type="checkbox" data-id={i.id} data-def={i.done ? '1' : ''} data-loose="1" /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul></details>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="s" id="chapters" data-panel>
+    <ol class="chlist">
+      {chapters.map(c => (
+        <li><a class="chrow chcard" href={`${base}research/${c.slug}/`} data-tags={c.tags.join(' ')} data-text={`${c.title} ${c.summary} ${c.tags.join(' ')}`.toLowerCase()}>
+          <span class="no">{c.order}</span><span class="tt"><b>{c.title}</b><small>{c.summary}</small></span><span class={`pill ${c.status === 'complete' ? 'observed' : c.status === 'draft' ? 'partial' : 'example'}`}>{label[c.status] ?? c.status}</span>
+        </a></li>
+      ))}
+    </ol>
+    <details class="more"><summary>Filter by tag or search</summary>
+      <div class="filters" style="padding:10px 0"><input type="search" id="q" placeholder="Filter chapters…" aria-label="Filter chapters" /></div>
+      <div class="tagbar" id="tags" style="padding-bottom:10px">{tags.map(t => <button type="button" class="tagbtn" data-tag={t}>{t}</button>)}</div>
+    </details>
     <p id="none" class="byline" hidden>No chapters match.</p>
-    <p class="byline" style="margin-top:18px">To add a chapter, copy <code>src/content/research/_TEMPLATE.mdx</code> to <code>10-my-note.mdx</code> and write. Cite with <code>&lt;Cite id="key" /&gt;</code> using keys from <code>references.bib</code>.</p>
+    <p class="byline" style="margin-top:14px">To add a chapter, copy <code>src/content/research/_TEMPLATE.mdx</code> to <code>10-my-note.mdx</code>. Cite with <code>&lt;Cite id="key" /&gt;</code>.</p>
   </section>
 
   <section class="s" id="references" data-panel><RefsPanel /></section>
 
-  <section class="s" id="todo" data-panel>
-    <p class="panel-sub">Open items collected from the review and the site. Ticks are saved in this browser only.</p>
-    <div id="todolist">
-      {todo.groups.map(g => (
-        <div class="card todo-group" style="--c: var(--c-research); margin-bottom:14px">
-          <span class="k">{g.title}</span>
-          <ul class="todo">{g.items.map(i => <li><label><input type="checkbox" data-id={i.id} checked={!!i.done} /><span><b>{i.text}</b>{i.detail && <small>{i.detail}</small>}</span></label></li>)}</ul>
-        </div>
+<section class="s" id="questions" data-panel>
+    <h3 class="subh" style="margin-top:0">Two questions</h3>
+    <div class="question"><b>Primary</b>Can new ground-based transit-timing photometry of a G- or F-type hot-Jupiter host strengthen the indirect orbital-decay evidence used to infer ongoing tidal interaction, when tested equally against linear and apsidal-precession models?</div>
+    <div class="question"><b>Secondary</b>Is the target's orbital timing behaviour consistent with the population-level stellar spin-up pattern for its spectral type?</div>
+    <div class="grid c2" style="margin-top:20px">
+      <div class="card" style="--c: var(--c-research)"><span class="k">Locking timescale</span>
+        <MathEq display tex={String.raw`\tau_{\rm lock}\sim\frac{Q_p}{k_{2,p}}\,\frac{M_p\,a^{6}}{G\,M_\star^{2}\,R_p^{3}}\,\omega_0`} /></div>
+      <div class="card" style="--c: var(--c-research)"><span class="k">Quadratic ephemeris</span>
+        <MathEq display tex={String.raw`T_c(E)=T_0+PE+\tfrac12\,\dot P\,E^{2}`} /></div>
+    </div>
+    <details class="more"><summary>Read the abstract</summary>
+      <p>Tidal locking is the expected end-state of most short-period exoplanets, yet it has been directly confirmed for only one rocky planet (LHS 3844b), around a cool M dwarf. For hotter, more massive G- and F-type hosts, tidal evolution is slower and we rely on two <em>indirect</em> lines of evidence: <b>transit timing</b>, which can reveal orbital decay consistent with tidal dissipation, and <b>host-star rotation</b>, which can reveal spin-up from angular momentum transferred out of the planet's orbit.</p>
+    <p>Both are ambiguous for G/F hosts. Even WASP-12b needed apsidal precession and light-travel-time artefacts ruled out before its decay was accepted, and the WASP-4b claim is disputed. This project proposes new ground-based transit-timing photometry of a G/F hot-Jupiter host, tested equally against linear, quadratic-decay and apsidal-precession models, and compared with population-level spin-up trends.</p>
+  
+    </details>
+  
+    <h3 class="subh">Targets</h3>
+    <div class="grid c3">
+      {targets.map(t => (
+        <div class="card" style="--c: var(--c-obs)"><span class="chip">{t.role}</span>
+          <h3 style="margin-top:10px">{t.name}</h3>
+          <p><b>{t.host}</b> host · P = {t.periodDays} d · transit {t.ephemeris?.t14Hours} h{t.pdotMsPerYr ? <> · <MathEq tex={String.raw`\dot P\approx ${t.pdotMsPerYr}\ \mathrm{ms\,yr^{-1}}`} /></> : null}</p>
+          <p style="margin-top:6px">{t.note}</p></div>
       ))}
     </div>
-    <p class="byline" id="todocount"></p>
   </section>
 
+  
   <script>
-    const q = document.getElementById('q'), cards = [...document.querySelectorAll('.chcard')], none = document.getElementById('none');
-    const active = new Set();
-    const run = () => {
-      const s = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
-      cards.forEach(c => { const ok = s.every(w => c.dataset.text.includes(w)) && [...active].every(t => c.dataset.tags.split(' ').includes(t)); c.hidden = !ok; if (ok) n++; });
-      none.hidden = n > 0;
-    };
+    import proj from '../../data/project.json';
+    import { project } from '../../lib/store.js';
+    // chapter filter
+    const q = document.getElementById('q'), rows = [...document.querySelectorAll('.chcard')], none = document.getElementById('none'), active = new Set();
+    const run = () => { const s = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0; rows.forEach(c => { const ok = s.every(w => c.dataset.text.includes(w)) && [...active].every(t => c.dataset.tags.split(' ').includes(t)); c.parentElement.hidden = !ok; if (ok) n++; }); none.hidden = n > 0; };
     q.addEventListener('input', run);
     document.querySelectorAll('#tags .tagbtn').forEach(b => b.addEventListener('click', () => { const t = b.dataset.tag; active.has(t) ? active.delete(t) : active.add(t); b.classList.toggle('on'); run(); }));
-    // to-do ticks persist locally
-    const KEY = 'todo-v1', boxes = [...document.querySelectorAll('#todolist input')];
-    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
-    boxes.forEach(b => { if (b.dataset.id in saved) b.checked = saved[b.dataset.id]; });
-    const count = () => { document.getElementById('todocount').textContent = `${boxes.filter(b => b.checked).length} of ${boxes.length} done`; };
-    boxes.forEach(b => b.addEventListener('change', () => { saved[b.dataset.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} count(); }));
-    count();
+    // project board
+    const boxes = [...document.querySelectorAll('#stagedetail input')], btns = [...document.querySelectorAll('.stage')];
+    const paint = () => {
+      const st = project.state();
+      boxes.forEach(b => { b.checked = b.dataset.id in st ? !!st[b.dataset.id] : b.dataset.def === '1'; });
+      proj.stages.forEach(s => { const p = project.progress(s, st), b = btns.find(x => x.dataset.id === s.id); b.querySelector('.pct').textContent = `${p.done}/${p.total}`; b.querySelector('.bar u').style.width = p.pct + '%'; });
+    };
+    const pick = (id) => { btns.forEach(b => b.classList.toggle('sel', b.dataset.id === id)); proj.stages.forEach(s => (document.getElementById('sb-' + s.id).hidden = s.id !== id)); };
+    boxes.forEach(b => b.addEventListener('change', () => project.set(b.dataset.id, b.checked)));
+    btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.id)));
+    window.addEventListener('projectchange', paint);
+    paint(); pick(proj.current);
   </script>
 </Base>

@@ -1,0 +1,277 @@
+{
+ "current": "data",
+ "stages": [
+  {
+   "id": "lit",
+   "title": "Literature review",
+   "color": "var(--c-obs)",
+   "blurb": "Define the science and the measurables.",
+   "status": "done",
+   "tasks": [
+    {
+     "id": "lit-topic",
+     "text": "Definition of science topic",
+     "done": true
+    },
+    {
+     "id": "lit-goals",
+     "text": "Identification of research goals",
+     "done": true
+    },
+    {
+     "id": "lit-methods",
+     "text": "Identification of research methods",
+     "done": true
+    },
+    {
+     "id": "lit-meas",
+     "text": "Identification of measurables",
+     "done": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "lit-q",
+     "text": "Initial scientific questions and why they matter",
+     "done": true
+    },
+    {
+     "id": "lit-feas",
+     "text": "Initial assessment of feasibility",
+     "done": true
+    }
+   ],
+   "loose": [
+    {
+     "id": "eq2",
+     "text": "Settle the notation in Eq. 2",
+     "detail": "The review uses Ṗ for dP/dE, but −31.97 ms/yr is dP/dt (see the orbital-decay chapter)."
+    },
+    {
+     "id": "pdot",
+     "text": "Check −31.97 ms/yr against Yee et al. 2020 and Biswas et al. 2026"
+    },
+    {
+     "id": "uncited",
+     "text": "Cite or remove kane2022atmospheric and espinoza2024inhomogeneous",
+     "detail": "Both are in references.bib but not cited in the review."
+    },
+    {
+     "id": "methodrefs",
+     "text": "Add Eastman 2010, Kreidberg 2015, Foreman-Mackey 2013 and Patra 2017 to references.bib"
+    },
+    {
+     "id": "figs",
+     "text": "Add the O–C and spin-up figures from the review",
+     "detail": "Put them in public/files/ and src/data/gallery.json."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Data analysis review",
+   "color": "var(--c-python)",
+   "blurb": "Show you know how to turn frames into measurables.",
+   "status": "active",
+   "tasks": [
+    {
+     "id": "data-tools",
+     "text": "Identify the tools needed (software, equipment)",
+     "detail": "Methods → Data review lists them with their status."
+    },
+    {
+     "id": "data-use",
+     "text": "Describe how to use the tools to obtain the measurables",
+     "detail": "Calibration, photometry, transit fit, O–C. The skeletons are on the Methods tab."
+    },
+    {
+     "id": "data-io",
+     "text": "Identify the inputs and outputs of each analysis step",
+     "detail": "Methods → Data review has the table."
+    }
+   ],
+   "outputs": [
+    {
+     "id": "data-method",
+     "text": "Complete development of the experimental procedure and methodology"
+    },
+    {
+     "id": "data-feas",
+     "text": "Project feasibility confirmation",
+     "detail": "Use the timing-precision calculator on Methods → Data review."
+    }
+   ],
+   "loose": [
+    {
+     "id": "dryrun",
+     "text": "Dry-run the pipeline on an archival WASP-12b light curve",
+     "detail": "Checks the linear, decay and apsidal fits before real data arrive."
+    },
+    {
+     "id": "nights",
+     "text": "Confirm the exact nights, telescope and instrument",
+     "detail": "Update Observations and src/data/observations.csv once CAHA confirms."
+    }
+   ]
+  },
+  {
+   "id": "prop",
+   "title": "Project proposal",
+   "color": "var(--c-live)",
+   "blurb": "Say exactly what you will do.",
+   "status": "next",
+   "tasks": [
+    {
+     "id": "prop-obj",
+     "text": "Definition of immediate objectives"
+    },
+    {
+     "id": "prop-data",
+     "text": "Definition of the data needed"
+    },
+    {
+     "id": "prop-meth",
+     "text": "Definition of the methods to use"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "prop-def",
+     "text": "Concrete project definition with known context, aim and methods"
+    }
+   ],
+   "loose": [
+    {
+     "id": "schedule",
+     "text": "Pick the five nights from the transit schedule",
+     "detail": "Observations → Fieldwork plan."
+    },
+    {
+     "id": "webcam",
+     "text": "Find a Calar Alto camera image URL",
+     "detail": "Add it to src/data/live.json."
+    }
+   ]
+  },
+  {
+   "id": "proj",
+   "title": "Research project",
+   "color": "var(--c-research)",
+   "blurb": "Carry out the plan and write it up.",
+   "status": "planned",
+   "tasks": [
+    {
+     "id": "proj-run",
+     "text": "Execute the proposed plan",
+     "detail": "Fieldwork 8–21 March 2027, reduction, mid-transit times, three-model O–C comparison, spin-up cross-check."
+    }
+   ],
+   "outputs": [
+    {
+     "id": "proj-paper",
+     "text": "Research paper"
+    },
+    {
+     "id": "proj-talk",
+     "text": "Oral presentation"
+    }
+   ],
+   "loose": []
+  }
+ ],
+ "tools": [
+  {
+   "name": "Python environment",
+   "use": "All analysis",
+   "status": "ready",
+   "note": "15 pinned packages tested on Python 3.13 (Methods → Setup)."
+  },
+  {
+   "name": "Transit-time conversion (BJD_TDB)",
+   "use": "Time stamps",
+   "status": "ready",
+   "note": "UTC ↔ BJD_TDB built into this site and checked against astropy."
+  },
+  {
+   "name": "Telescope and instrument",
+   "use": "Photometric data",
+   "status": "decide",
+   "note": "3.5 m, 2.2 m or 1.23 m and camera are not yet confirmed."
+  },
+  {
+   "name": "Filter and exposure time",
+   "use": "Signal-to-noise and cadence",
+   "status": "decide",
+   "note": "Depends on the instrument. Use the calculator below once chosen."
+  },
+  {
+   "name": "Comparison stars and finder charts",
+   "use": "Differential photometry",
+   "status": "todo",
+   "note": "Gaia DR3 stars within about 1 mag of each target, 3–6 per field."
+  },
+  {
+   "name": "Archival mid-times",
+   "use": "O–C baseline",
+   "status": "todo",
+   "note": "ExoClock, ETD and the cited papers (Yee 2020, Biswas 2026)."
+  },
+  {
+   "name": "Photometry pipeline",
+   "use": "Frames to light curves",
+   "status": "draft",
+   "note": "Skeletons exist for every stage; none has been run on real frames yet."
+  }
+ ],
+ "io": [
+  {
+   "step": "Calibrate",
+   "input": "Raw science, bias, dark and flat frames",
+   "output": "Calibrated science frames",
+   "tool": "ccdproc",
+   "check": "Master flat is smooth and the bias level is stable."
+  },
+  {
+   "step": "Align and centroid",
+   "input": "Calibrated frames",
+   "output": "Star positions per frame",
+   "tool": "photutils",
+   "check": "Centroid drift stays within a few pixels."
+  },
+  {
+   "step": "Aperture photometry",
+   "input": "Frames and apertures",
+   "output": "Flux per star per frame",
+   "tool": "photutils",
+   "check": "Choose the radius that minimises the out-of-transit scatter."
+  },
+  {
+   "step": "Differential light curve",
+   "input": "Target and comparison fluxes",
+   "output": "Normalised relative flux",
+   "tool": "numpy, astropy",
+   "check": "Comparison stars are flat against each other."
+  },
+  {
+   "step": "Time stamps",
+   "input": "Mid-exposure JD (UTC)",
+   "output": "BJD_TDB",
+   "tool": "astropy.time",
+   "check": "Matches this site's converter to a second."
+  },
+  {
+   "step": "Transit fit",
+   "input": "Light curve, priors from ExoClock",
+   "output": "Mid-time T_c with uncertainty",
+   "tool": "batman, emcee",
+   "check": "Residual rms matches the expected noise; try a red-noise factor."
+  },
+  {
+   "step": "O–C and model comparison",
+   "input": "New and archival mid-times",
+   "output": "ΔBIC for linear, decay and apsidal models",
+   "tool": "scipy, emcee",
+   "check": "Archival points alone reproduce the published period change."
+  }
+ ]
+}

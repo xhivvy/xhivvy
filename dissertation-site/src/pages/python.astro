@@ -3,18 +3,50 @@ import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
 import Tabs from '../components/Tabs.astro';
 import pk from '../data/packages.json';
+import proj from '../data/project.json';
+import targets from '../data/targets.json';
 import m from '../data/methodology.json';
 import { requirementsTxt, environmentYml, venvCmds, condaCmds } from '../lib/py.js';
 const srcs = import.meta.glob('../content/skeletons/*.py', { query: '?raw', import: 'default', eager: true });
 const skel = Object.fromEntries(Object.entries(srcs).map(([p, s]) => [p.split('/').pop(), s]));
 const themes = { light: 'github-light', dark: 'github-dark-dimmed' };
-const tabs = [{ id: 'env', label: 'Setup' }, { id: 'pipeline', label: 'Pipeline' }, { id: 'skeletons', label: 'Code' }, { id: 'oc', label: 'O–C explorer' }, { id: 'notebooks', label: 'Notebooks' }, { id: 'resources', label: 'Data sources' }];
+const tabs = [{ id: 'review', label: 'Data review' }, { id: 'env', label: 'Setup' }, { id: 'pipeline', label: 'Pipeline' }, { id: 'skeletons', label: 'Code' }, { id: 'oc', label: 'O–C explorer' }, { id: 'notebooks', label: 'Notebooks' }, { id: 'resources', label: 'Data sources' }];
 const lines = (s) => s.trim().split('\n').length;
 ---
 <Base title="Python & Methodology" section="python" eyebrow="Method"
       lede="Everything needed to reproduce the analysis: a tested environment, the reduction pipeline, annotated Python skeletons for each stage, and an interactive O–C model comparison.">
 
   <Tabs tabs={tabs} />
+
+  <section class="s" id="review" data-panel>
+    <p class="panel-sub">The "data analysis review" stage: which tools you need, how each step turns frames into a measurable, and whether the project is feasible. Work through the three parts below.</p>
+
+    <h3 class="subh" style="margin-top:0">1. Tools needed</h3>
+    <div class="tablewrap"><table class="obs" style="min-width:0"><thead><tr><th>Tool</th><th>Used for</th><th>Status</th><th>Note</th></tr></thead><tbody>
+      {proj.tools.map(t => <tr><td><b>{t.name}</b></td><td>{t.use}</td><td><span class={`pill ${{ ready: 'observed', decide: 'partial', todo: 'planned', draft: 'example' }[t.status]}`}>{{ ready: 'Ready', decide: 'Needs a decision', todo: 'To do', draft: 'Drafted' }[t.status]}</span></td><td class="notes">{t.note}</td></tr>)}
+    </tbody></table></div>
+
+    <h3 class="subh">2. From frames to a measurable</h3>
+    <p class="panel-sub" style="margin-bottom:10px">Inputs, outputs and a sanity check for every step. The code for each step is on the Code tab.</p>
+    <div class="tablewrap"><table class="obs" style="min-width:0"><thead><tr><th>Step</th><th>Input</th><th>Output</th><th>Tool</th><th>Check before moving on</th></tr></thead><tbody>
+      {proj.io.map((r, i) => <tr><td><b>{i + 1}. {r.step}</b></td><td>{r.input}</td><td>{r.output}</td><td class="mono">{r.tool}</td><td class="notes">{r.check}</td></tr>)}
+    </tbody></table></div>
+
+    <h3 class="subh">3. Is it feasible? Timing precision calculator</h3>
+    <p class="panel-sub" style="margin-bottom:12px">How precisely one transit fixes the mid-time, for white noise (Carter et al. 2008): <span class="mono">σ<sub>T</sub> = β (σ<sub>p</sub> / δ) √(τ · t<sub>cad</sub> / 2)</span>, where σ<sub>p</sub> is the scatter per exposure, δ the depth, τ the ingress time and β a red-noise factor. Replace the assumed scatter with a value from the exposure-time calculator for your telescope.</p>
+    <div class="ocgrid">
+      <div class="card" style="--c: var(--c-python)">
+        <div class="filters" style="display:grid;gap:12px">
+          <label>Target <select id="ftar">{targets.map(t => <option value={t.id}>{t.name}</option>)}</select></label>
+          <label>Scatter per exposure <b id="fsv" class="mono"></b><input type="range" id="fs" min="0.5" max="10" step="0.1" value="3" /></label>
+          <label>Cadence (exposure + overhead) <b id="fcv" class="mono"></b><input type="range" id="fc" min="10" max="180" step="5" value="60" /></label>
+          <label>Red-noise factor β <b id="fbv" class="mono"></b><input type="range" id="fb" min="1" max="2" step="0.05" value="1.3" /></label>
+        </div>
+      </div>
+      <div class="card" style="--c: var(--c-python)" id="fout" aria-live="polite"></div>
+    </div>
+    <p class="byline" style="margin-top:10px">An order-of-magnitude guide, not an exposure-time calculator. The scatter is assumed, and the effect of seeing and comparison stars is not modelled.</p>
+  </section>
 
   <section class="s" id="env" data-panel><header><span class="eyebrow">Environment</span><h2>Reproduce the Python setup</h2></header>
     <p class="lede" style="margin-bottom:14px">These {pk.packages.length} packages were installed together and the pipeline skeletons were run against them on Python {pk.python} ({pk.testedOn}). The pins are exact, so <code>pip freeze</code> output from your own working environment should replace them once you finish.</p>
@@ -97,7 +129,22 @@ const lines = (s) => s.trim().split('\n').length;
     <p class="byline" style="margin-top:14px">Method references used above (not yet in <code>references.bib</code>): Eastman, Siverd &amp; Gaudi (2010) on BJD time conversion; Kreidberg (2015) for batman; Foreman-Mackey et al. (2013) for emcee; Patra et al. (2017) for the Q′⋆ relation.</p>
   </section>
 
+  <script type="application/json" id="feasdata" set:html={JSON.stringify(targets.map(({ id, name, periodDays, transit, ephemeris, pdotMsPerYr }) => ({ id, name, periodDays, transit, t14: ephemeris?.t14Hours, t0: ephemeris?.t0Bjd, pdot: pdotMsPerYr })))} />
   <script>
+    // ---------- feasibility calculator ----------
+    {
+      const T = JSON.parse(document.getElementById('feasdata').textContent), $ = (i) => document.getElementById(i);
+      const calc = () => {
+        const t = T.find(x => x.id === $('ftar').value), sig = +$('fs').value / 1000, cad = +$('fc').value, beta = +$('fb').value;
+        $('fsv').textContent = (sig * 1000).toFixed(1) + ' mmag'; $('fcv').textContent = cad + ' s'; $('fbv').textContent = beta.toFixed(2);
+        const k = t.transit.k, b = t.transit.aRs * Math.cos(t.transit.incDeg * Math.PI / 180), delta = k * k, tau = t.t14 * 3600 * k / (1 - b * b);
+        const sigT = beta * (sig / delta) * Math.sqrt(tau * cad / 2), nIn = Math.floor(t.t14 * 3600 / cad), n10 = Math.ceil((sigT / 10) ** 2);
+        let decay = '';
+        if (t.pdot && t.t0) { const E = Math.round((2461475 - t.t0) / t.periodDays), dPdE = (t.pdot / 1000 / (365.25 * 86400)) * t.periodDays * 86400, shift = Math.abs(0.5 * dPdE * E * E); decay = `<div class="row"><span>Decay offset vs linear (indicative)</span><b>${(shift / 60).toFixed(0)} min</b></div><div class="row"><span>Offset / single-transit precision</span><b>${(shift / sigT).toFixed(0)}σ</b></div>`; }
+        $('fout').innerHTML = `<span class="k">Result</span><div class="big" style="font-family:var(--display);font-size:2rem;color:var(--ink-strong)">±${sigT.toFixed(0)} s</div><p style="margin:0 0 10px">per-transit mid-time precision for ${t.name}</p><div class="row"><span>Depth δ = k²</span><b>${(delta * 100).toFixed(2)}%</b></div><div class="row"><span>Impact parameter b</span><b>${b.toFixed(2)}</b></div><div class="row"><span>Ingress time τ</span><b>${(tau / 60).toFixed(0)} min</b></div><div class="row"><span>Exposures in transit</span><b>${nIn}</b></div><div class="row"><span>Transits to average to ±10 s</span><b>${n10}</b></div>${decay}`;
+      };
+      ['ftar', 'fs', 'fc', 'fb'].forEach(i => $(i).addEventListener('input', calc)); calc();
+    }
     // ---------- copy / download buttons on code blocks ----------
     const flash = (b, t) => { const o = b.textContent; b.textContent = t; setTimeout(() => (b.textContent = o), 1400); };
     document.querySelectorAll('figure.code').forEach(fig => {

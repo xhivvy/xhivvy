@@ -27,7 +27,13 @@
     "pm": [
       -1.519,
       -6.761
-    ]
+    ],
+    "transit": {
+      "k": 0.1178,
+      "aRs": 3.04,
+      "incDeg": 83.4,
+      "source": "Collins et al. 2017"
+    }
   },
   {
     "id": "tres-5b",
@@ -50,6 +56,12 @@
       "periodErr": 5.5e-08,
       "t14Hours": 1.82,
       "source": "ExoClock (Kokori et al. 2025): T0 and period; duration from Maciejewski et al. 2016"
+    },
+    "transit": {
+      "k": 0.142,
+      "aRs": 6.19,
+      "incDeg": 84.65,
+      "source": "Maciejewski et al. 2016"
     }
   },
   {
@@ -73,6 +85,12 @@
       "periodErr": 5e-07,
       "t14Hours": 1.74,
       "source": "ExoClock (Kokori et al. 2025): T0 and period; duration from Ciceri et al. 2016"
+    },
+    "transit": {
+      "k": 0.1163,
+      "aRs": 9.5,
+      "incDeg": 84.69,
+      "source": "Ciceri et al. 2016"
     }
   }
 ]
