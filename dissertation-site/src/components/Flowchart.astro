@@ -1,0 +1,44 @@
+---
+// Static, build-time flowchart. Nodes sit on a col/row grid; edges are routed from named sides (t, b, l, r).
+// No client JS is needed to draw it, so it also prints and exports cleanly (see the Download buttons on the page).
+const { id, title, desc, nodes, edges, nw = 176, nh = 92, gx = 48, gy = 44, dh = 96, pad = 36, color = 'var(--c-python)' } = Astro.props;
+const wrap = (s, n, max = 3) => { const out = []; let cur = ''; for (const w of String(s ?? '').split(/\s+/)) { if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out.slice(0, max); };
+const pitchX = nw + gx, pitchY = Math.max(nh, dh) + gy;
+const pos = {}; for (const n of nodes) { const w = nw, h = n.kind === 'dec' ? dh : (n.h ?? nh); pos[n.id] = { ...n, w, h, cx: pad + n.col * pitchX + nw / 2, cy: pad + n.row * pitchY + Math.max(nh, dh) / 2 }; }
+const anchor = (p, s) => s === 't' ? [p.cx, p.cy - p.h / 2] : s === 'b' ? [p.cx, p.cy + p.h / 2] : s === 'l' ? [p.cx - p.w / 2, p.cy] : [p.cx + p.w / 2, p.cy];
+const OFF = 30;
+const route = (a, as, b, bs) => {
+  const [x1, y1] = a, [x2, y2] = b, V = (s) => s === 't' || s === 'b';
+  if (as === bs) { // loop around the outside
+    if (as === 'r') { const x = Math.max(x1, x2) + OFF; return [[x1, y1], [x, y1], [x, y2], [x2, y2]]; }
+    if (as === 'l') { const x = Math.min(x1, x2) - OFF; return [[x1, y1], [x, y1], [x, y2], [x2, y2]]; }
+    if (as === 't') { const y = Math.min(y1, y2) - OFF; return [[x1, y1], [x1, y], [x2, y], [x2, y2]]; }
+    const y = Math.max(y1, y2) + OFF; return [[x1, y1], [x1, y], [x2, y], [x2, y2]];
+  }
+  if (V(as) && V(bs)) return x1 === x2 ? [[x1, y1], [x2, y2]] : [[x1, y1], [x1, (y1 + y2) / 2], [x2, (y1 + y2) / 2], [x2, y2]];
+  if (!V(as) && !V(bs)) return y1 === y2 ? [[x1, y1], [x2, y2]] : [[x1, y1], [(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2], [x2, y2]];
+  return V(as) ? [[x1, y1], [x1, y2], [x2, y2]] : [[x1, y1], [x2, y1], [x2, y2]];
+};
+const lines = edges.map((e, i) => { const A = pos[e.from], B = pos[e.to], pts = route(anchor(A, e.fs), e.fs, anchor(B, e.ts), e.ts);
+  let best = 0, bl = -1; for (let k = 0; k < pts.length - 1; k++) { const L = Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]); if (L > bl) { bl = L; best = k; } }
+  const [p, q] = [pts[best], pts[best + 1]], horiz = p[1] === q[1];
+  return { ...e, i, d: 'M' + pts.map(([x, y]) => `${x} ${y}`).join(' L'), lx: (p[0] + q[0]) / 2 + (horiz ? 0 : 7), ly: (p[1] + q[1]) / 2 + (horiz ? -7 : 4), anchor: horiz ? 'middle' : 'start' }; });
+const W = pad * 2 + (Math.max(...nodes.map(n => n.col)) + 1) * pitchX - gx + OFF, H = pad * 2 + (Math.max(...nodes.map(n => n.row)) + 1) * pitchY - gy;
+---
+<figure class="fc" id={id} data-fc>
+  <div class="fc-scroll">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t ${id}-d`} data-w={W} data-h={H} style={`--c:${color}`}>
+      <title id={`${id}-t`}>{title}</title><desc id={`${id}-d`}>{desc}</desc>
+      <defs><marker id={`${id}-ah`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fc-arrow" /></marker></defs>
+      {lines.map(l => <g><path class="fc-edge" d={l.d} fill="none" marker-end={`url(#${id}-ah)`} />{l.label && <text class="fc-lab" x={l.lx} y={l.ly} text-anchor={l.anchor}>{l.label}</text>}</g>)}
+      {Object.values(pos).map(n => {
+        const tl = wrap(n.t, n.kind === 'dec' ? 15 : Math.floor((n.w - 22) / 7.4), n.kind === 'dec' ? 4 : n.sub ? 2 : 3), sl = wrap(n.sub, n.kind === 'dec' ? 0 : Math.floor((n.w - 22) / 6.4), 3).filter(() => n.kind !== 'dec');
+        const lh = 17, sh = 14.5, total = tl.length * lh + sl.length * sh + (sl.length ? 3 : 0); let y = n.cy - total / 2 + lh * 0.78;
+        const shape = n.kind === 'dec' ? <polygon class="fc-node dec" points={`${n.cx},${n.cy - n.h / 2} ${n.cx + n.w / 2},${n.cy} ${n.cx},${n.cy + n.h / 2} ${n.cx - n.w / 2},${n.cy}`} /> : <rect class={`fc-node ${n.kind ?? 'proc'}`} x={n.cx - n.w / 2} y={n.cy - n.h / 2} width={n.w} height={n.h} rx={n.kind === 'start' || n.kind === 'end' ? n.h / 2 : 12} />;
+        const body = <Fragment>{shape}<text class="fc-t" text-anchor="middle">{tl.map((s, k) => <tspan x={n.cx} y={y + k * lh}>{s}</tspan>)}</text>{sl.length > 0 && <text class="fc-sub" text-anchor="middle">{sl.map((s, k) => <tspan x={n.cx} y={y + tl.length * lh + 3 + k * sh}>{s}</tspan>)}</text>}</Fragment>;
+        return n.href ? <a href={n.href} class="fc-link"><title>{n.t}</title>{body}</a> : <g>{body}</g>;
+      })}
+    </svg>
+  </div>
+  <figcaption class="fc-bar"><span>{title}</span><span class="fc-btns"><button type="button" class="theme-btn" data-dl="svg">Download SVG</button><button type="button" class="theme-btn" data-dl="png">Download PNG</button></span></figcaption>
+</figure>

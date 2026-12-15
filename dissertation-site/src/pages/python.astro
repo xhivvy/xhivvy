@@ -6,11 +6,42 @@ import pk from '../data/packages.json';
 import proj from '../data/project.json';
 import targets from '../data/targets.json';
 import m from '../data/methodology.json';
+import Flowchart from '../components/Flowchart.astro';
 import { requirementsTxt, environmentYml, venvCmds, condaCmds } from '../lib/py.js';
 const srcs = import.meta.glob('../content/skeletons/*.py', { query: '?raw', import: 'default', eager: true });
 const skel = Object.fromEntries(Object.entries(srcs).map(([p, s]) => [p.split('/').pop(), s]));
 const themes = { light: 'github-light', dark: 'github-dark-dimmed' };
-const tabs = [{ id: 'review', label: 'Data review' }, { id: 'env', label: 'Setup' }, { id: 'pipeline', label: 'Pipeline' }, { id: 'skeletons', label: 'Code' }, { id: 'oc', label: 'O–C explorer' }, { id: 'notebooks', label: 'Notebooks' }, { id: 'resources', label: 'Data sources' }];
+const tabs = [{ id: 'review', label: 'Data review' }, { id: 'flow', label: 'Flowcharts' }, { id: 'dry', label: 'Dry run' }, { id: 'env', label: 'Setup' }, { id: 'pipeline', label: 'Pipeline' }, { id: 'skeletons', label: 'Code' }, { id: 'oc', label: 'O–C explorer' }, { id: 'notebooks', label: 'Notebooks' }, { id: 'resources', label: 'Data sources' }];
+// Flowchart 1 is generated from the same inputs-and-outputs table as the Data review tab, so the two cannot drift apart.
+const io = proj.io, st = (i, col, row) => ({ id: `s${i}`, col, row, t: `${i + 1}. ${io[i].step}`, sub: `${io[i].tool}: ${io[i].output}`, href: '#skeletons' });
+const pipeNodes = [
+  { id: 'raw', col: 0, row: 0, kind: 'start', t: 'Raw frames from Calar Alto', sub: io[0].input }, st(0, 1, 0), st(1, 2, 0), st(2, 3, 0), st(3, 4, 0),
+  { id: 'd1', col: 4, row: 1, kind: 'dec', t: 'Light curve clean?' }, st(4, 3, 1), st(5, 2, 1), { id: 'd2', col: 1, row: 1, kind: 'dec', t: 'Fit converged, residuals white?' }, st(6, 0, 1),
+  { id: 'd3', col: 0, row: 2, kind: 'dec', t: 'ΔBIC above 10 for one model?' },
+  { id: 'yes', col: 1, row: 2, kind: 'end', t: 'Report the preferred model with its ΔBIC', h: 80 }, { id: 'spin', col: 2, row: 2, t: 'Spin-up cross-check', sub: 'Compare with the population trend for the host type (question 2)', h: 80 }, { id: 'paper', col: 3, row: 2, kind: 'end', t: 'Paper figures, tables and oral talk', h: 80 },
+  { id: 'inc', col: 0, row: 3, kind: 'end', t: 'Report as inconclusive and quote limits', h: 80 },
+];
+const pipeEdges = [
+  { from: 'raw', to: 's0', fs: 'r', ts: 'l' }, { from: 's0', to: 's1', fs: 'r', ts: 'l' }, { from: 's1', to: 's2', fs: 'r', ts: 'l' }, { from: 's2', to: 's3', fs: 'r', ts: 'l' },
+  { from: 's3', to: 'd1', fs: 'b', ts: 't' }, { from: 'd1', to: 's4', fs: 'l', ts: 'r', label: 'Yes' }, { from: 'd1', to: 's3', fs: 'r', ts: 'r', label: 'No' },
+  { from: 's4', to: 's5', fs: 'l', ts: 'r' }, { from: 's5', to: 'd2', fs: 'l', ts: 'r' }, { from: 'd2', to: 's6', fs: 'l', ts: 'r', label: 'Yes' }, { from: 'd2', to: 's5', fs: 't', ts: 't', label: 'No' },
+  { from: 's6', to: 'd3', fs: 'b', ts: 't' }, { from: 'd3', to: 'yes', fs: 'r', ts: 'l', label: 'Yes' }, { from: 'd3', to: 'inc', fs: 'b', ts: 't', label: 'No' },
+  { from: 'yes', to: 'spin', fs: 'r', ts: 'l' }, { from: 'spin', to: 'paper', fs: 'r', ts: 'l' }, { from: 'inc', to: 'spin', fs: 'r', ts: 'b' },
+];
+const nightNodes = [
+  { id: 'a', col: 0, row: 0, kind: 'start', t: 'Dusk at Calar Alto: check dome and sky', h: 80 },
+  { id: 'w', col: 0, row: 1, kind: 'dec', t: 'Weather within limits?' }, { id: 'wait', col: 1, row: 1, kind: 'end', t: 'Stand by and re-check each hour', h: 80 },
+  { id: 'p', col: 0, row: 2, kind: 'dec', t: 'Good WASP-12b transit tonight?' }, { id: 'b', col: 1, row: 2, kind: 'dec', t: 'TrES-5b or WASP-45b transit usable?' },
+  { id: 'o1', col: 0, row: 3, t: 'Observe WASP-12b', sub: 'Start an hour before ingress, stop an hour after egress', h: 80 }, { id: 'o2', col: 1, row: 3, t: 'Observe the backup target', sub: 'Same plan on its own transit window', h: 80 },
+  { id: 'cal', col: 2, row: 2, kind: 'end', t: 'Calibrations and comparison-star checks', h: 90 },
+  { id: 'log', col: 0, row: 4, t: 'Log the night', sub: 'Frames, seeing and airmass (Observations, Log tab)', h: 80 },
+];
+const nightEdges = [
+  { from: 'a', to: 'w', fs: 'b', ts: 't' }, { from: 'w', to: 'wait', fs: 'r', ts: 'l', label: 'No' }, { from: 'w', to: 'p', fs: 'b', ts: 't', label: 'Yes' },
+  { from: 'p', to: 'o1', fs: 'b', ts: 't', label: 'Yes' }, { from: 'p', to: 'b', fs: 'r', ts: 'l', label: 'No' },
+  { from: 'b', to: 'o2', fs: 'b', ts: 't', label: 'Yes' }, { from: 'b', to: 'cal', fs: 'r', ts: 'l', label: 'No' },
+  { from: 'o1', to: 'log', fs: 'b', ts: 't' }, { from: 'o2', to: 'log', fs: 'b', ts: 'r' },
+];
 const lines = (s) => s.trim().split('\n').length;
 ---
 <Base title="Python & Methodology" section="python" eyebrow="Method"
@@ -46,6 +77,55 @@ const lines = (s) => s.trim().split('\n').length;
       <div class="card" style="--c: var(--c-python)" id="fout" aria-live="polite"></div>
     </div>
     <p class="byline" style="margin-top:10px">An order-of-magnitude guide, not an exposure-time calculator. The scatter is assumed, and the effect of seeing and comparison stars is not modelled.</p>
+  </section>
+
+
+  <section class="s" id="flow" data-panel>
+    <p class="panel-sub">Two flowcharts for the data analysis review. Both are drawn from the data on this site, so they stay in step with the tables. Use the buttons under each chart to download a white-background SVG or PNG for your report.</p>
+    <h3 class="subh" style="margin-top:0">1. From raw frames to a result</h3>
+    <Flowchart id="fc-pipeline" nw={190} nh={104} title="Data analysis flowchart: raw frames to a three-model timing result" desc="Seven analysis steps from calibration to the O minus C model comparison, with checks after the light curve, the transit fit and the model comparison, ending in a spin-up cross-check." nodes={pipeNodes} edges={pipeEdges} />
+    <p class="byline" style="margin-top:-8px;margin-bottom:22px">Each box shows the tool and the data product it hands on; click a step to open its code. “No” after the light-curve check means choosing new apertures or comparison stars. “No” after the fit means revisiting detrending, limb darkening and priors. ΔBIC above 10 is the usual “very strong” threshold.</p>
+    <h3 class="subh">2. Deciding what to observe on the night</h3>
+    <Flowchart id="fc-night" nw={190} nh={90} color="var(--c-obs)" title="Observing-night decision flowchart" desc="Weather check, then the WASP-12b transit, then a backup target, then calibration, ending in the observation log." nodes={nightNodes} edges={nightEdges} />
+    <p class="byline" style="margin-top:-8px">“Good” means the transit is observable above your minimum altitude, with the Sun below the horizon (Observations, Fieldwork plan). Weather limits come from the Live tab. The backups here are TrES-5b and WASP-45b. Your earlier site's flowchart listed XO-3b, TrES-3b and WASP-43b, so reconcile them before handing in.</p>
+  </section>
+
+  <section class="s" id="dry" data-panel>
+    <p class="panel-sub">Rehearse the analysis on archival mid-times before the trip, so the first time you meet your pipeline is not with real data. Paste or open a table of published transit times, and this converts it to O−C against the ExoClock ephemeris, fits the three models and shows what one new March transit could add. It runs in your browser.</p>
+    <ol class="steps" id="drysteps">
+      <li><label><input type="checkbox" data-k="get" /> <span><b>Get archival mid-times</b> for WASP-12b from a public archive (see Data sources). Use full BJD<sub>TDB</sub> and an uncertainty column.</span></label></li>
+      <li><label><input type="checkbox" data-k="load" /> <span><b>Paste them below</b>, or try the synthetic example first to see the output.</span></label></li>
+      <li><label><input type="checkbox" data-k="fit" /> <span><b>Read the fit:</b> which model wins, and by how much?</span></label></li>
+      <li><label><input type="checkbox" data-k="check" /> <span><b>Check it against the literature:</b> does Ṗ agree with the published value, within its error?</span></label></li>
+      <li><label><input type="checkbox" data-k="note" /> <span><b>Write down</b> the result and any problems for your methodology section.</span></label></li>
+    </ol>
+    <div class="ocgrid" style="margin-top:18px">
+      <div class="card" style="--c: var(--c-python)">
+        <div class="filters" style="display:grid;gap:12px">
+          <label>Target <select id="dtar">{targets.map(t => <option value={t.id}>{t.name}</option>)}</select></label>
+          <label>Open a CSV or text file <input type="file" id="dfile" accept=".csv,.tsv,.txt,text/*" /></label>
+          <button type="button" class="theme-btn" id="dex">Load synthetic example</button>
+          <button type="button" class="theme-btn" id="dclear">Clear</button>
+        </div>
+        <p class="byline" style="margin-top:12px">Columns: time (BJD<sub>TDB</sub>), uncertainty (days, or name the column <code>sigma_s</code> or <code>sigma_min</code>), optional epoch.</p>
+      </div>
+      <div class="card" style="--c: var(--c-python)"><textarea id="dtext" rows="9" spellcheck="false" aria-label="Mid-times" placeholder="tc_bjd_tdb,sigma_d&#10;2454508.97678,0.00021&#10;2455000.31245,0.00035&#10;…"></textarea>
+        <div style="margin-top:10px"><button type="button" class="theme-btn" id="drun">Fit the three models</button></div>
+        <ul class="issues" id="dissues"></ul></div>
+    </div>
+    <div id="dout" hidden>
+      <div id="dplot" class="plot" aria-label="O minus C diagram of the pasted mid-times" style="margin-top:16px"></div>
+      <div class="tablewrap" style="margin-top:14px"><table class="obs" style="min-width:0" id="dtable"><thead><tr><th>Model</th><th>k</th><th>χ²</th><th>BIC</th><th>ΔBIC</th><th>Fitted parameter</th></tr></thead><tbody></tbody></table></div>
+      <p class="verdict" id="dverdict"></p>
+      <h3 class="subh">What would one March 2027 transit add?</h3>
+      <div class="ocgrid">
+        <div class="card" style="--c: var(--c-python)"><div class="filters" style="display:grid;gap:12px">
+          <label>Timing error of your new point <b id="dsv" class="mono"></b><input type="range" id="dsig" min="10" max="180" step="5" value="60" /></label>
+          <p class="byline" style="margin:0">The Data review calculator gives a first estimate for this.</p></div></div>
+        <div class="card" style="--c: var(--c-python)" id="dnew" aria-live="polite"></div>
+      </div>
+      <p class="byline" style="margin-top:10px">The separation is the gap between the fitted models' predictions at the epoch of the 9 March 2027 transit. It ignores the uncertainty of the fits themselves, so treat it as a best case.</p>
+    </div>
   </section>
 
   <section class="s" id="env" data-panel><header><span class="eyebrow">Environment</span><h2>Reproduce the Python setup</h2></header>
@@ -129,6 +209,70 @@ const lines = (s) => s.trim().split('\n').length;
     <p class="byline" style="margin-top:14px">Method references used above (not yet in <code>references.bib</code>): Eastman, Siverd &amp; Gaudi (2010) on BJD time conversion; Kreidberg (2015) for batman; Foreman-Mackey et al. (2013) for emcee; Patra et al. (2017) for the Q′⋆ relation.</p>
   </section>
 
+  <script type="application/json" id="drycfg" set:html={JSON.stringify(targets.map(({ id, name, ra, dec, periodDays, ephemeris }) => ({ id, name, ra, dec, periodDays, t0Bjd: ephemeris.t0Bjd })))} />
+  <script>
+    // ---------- archival dry run ----------
+    import { parseTimes, newPointOutlook } from '../lib/archival.js';
+    import { simulate, fitAll } from '../lib/ocfit.js';
+    import { draw, palette } from '../lib/plot.js';
+    import * as S from '../lib/sky.js';
+    const $ = (id) => document.getElementById(id), T = JSON.parse($('drycfg').textContent);
+    const KEY = 'dryrun-v1', ld = () => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } }, sv = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+    const st = ld(); document.querySelectorAll('#drysteps input').forEach(b => { b.checked = !!st[b.dataset.k]; b.addEventListener('change', () => { const o = ld(); o[b.dataset.k] = b.checked; sv(o); }); });
+    const tick = (k) => { const b = document.querySelector(`#drysteps [data-k="${k}"]`); if (b && !b.checked) { b.checked = true; const o = ld(); o[k] = true; sv(o); } };
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const tgt = () => T.find(t => t.id === $('dtar').value);
+    // a transit in the planned week, for the "what would March add" estimate
+    const marchEpoch = (t) => { const mid = new Date('2027-03-09T22:00:00Z'); return Math.round((S.dateToBjdTdb(mid, t.ra, t.dec) - t.t0Bjd) / t.periodDays); };
+    let last = null;
+    const outlook = () => {
+      if (!last) return; const sg = +$('dsig').value; $('dsv').textContent = sg + ' s';
+      const E = marchEpoch(tgt()), o = newPointOutlook(last.f.models, E, sg), names = { decay: 'decay', linear: 'linear', apsidal: 'apsidal' };
+      $('dnew').innerHTML = `<div class="row"><span>Epoch of an early-March 2027 transit</span><b class="mono">${E}</b></div>` + o.pairs.map(p => `<div class="row"><span>${names[p.a]} vs ${names[p.b]}</span><b class="mono">${(p.sepS / 60).toFixed(1)} min · ${p.sigmas.toFixed(1)}σ · ${(p.pCorrect * 100).toFixed(0)}% right</b></div>`).join('') + '<p class="byline" style="margin:8px 0 0">“% right” is the chance one timing lands nearer the true model, from the separation and your timing error.</p>';
+    };
+    const run = async () => {
+      const t = tgt(), r = parseTimes($('dtext').value, { t0Bjd: t.t0Bjd, periodDays: t.periodDays });
+      $('dissues').innerHTML = r.issues.map(i => `<li>${esc(i)}</li>`).join('');
+      if (r.rows.length < 6) { $('dout').hidden = true; if (r.rows.length) $('dissues').insertAdjacentHTML('beforeend', '<li>At least 6 mid-times are needed to fit the three models.</li>'); return; }
+      const Emax = Math.max(...r.rows.map(x => Math.abs(x.E)), 1), f = fitAll({ E: r.rows.map(x => x.E), y: r.rows.map(x => x.y), sig: r.rows.map(x => x.sig), Ps: t.periodDays * 86400 }, Emax);
+      last = { f, r }; $('dout').hidden = false; tick('load'); tick('fit');
+      const c = palette(), lin = f.models[0], grid = Array.from({ length: 400 }, (_, i) => -Emax + (i / 399) * 2 * Emax), min = (s) => s / 60;
+      await draw($('dplot'), [
+        { x: r.rows.map(x => x.E), y: r.rows.map(x => min(x.y - lin.curve(x.E))), error_y: { type: 'data', array: r.rows.map(x => min(x.sig)), visible: true, color: c[0], thickness: 1 }, mode: 'markers', name: 'mid-times', marker: { color: c[0], size: 7 }, hovertemplate: 'epoch %{x}<br>O−C %{y:.2f} min<extra></extra>' },
+        ...f.models.map((m, j) => ({ x: grid, y: grid.map(e => min(m.curve(e) - lin.curve(e))), mode: 'lines', name: m.name, line: { color: [c[3], c[1], c[2]][j], width: 2.5, dash: j === 0 ? 'dot' : 'solid' }, hoverinfo: 'skip' })),
+      ], { xaxis: { title: 'Epoch (from the ExoClock ephemeris)' }, yaxis: { title: 'O − C relative to the linear fit (minutes)' }, legend: { orientation: 'h', y: 1.12 }, height: 420 });
+      $('dtable').tBodies[0].innerHTML = f.models.map(m => `<tr class="${m === f.winner ? 'best' : ''}"><td>${m.name}</td><td>${m.k}</td><td>${m.chi2.toFixed(1)}</td><td>${m.bic.toFixed(1)}</td><td>${m.dbic.toFixed(1)}</td><td class="notes">${m.note}</td></tr>`).join('');
+      $('dverdict').innerHTML = `<b>${f.winner.name}</b> has the lowest BIC across ${f.n} mid-times. ` + (f.margin > 10 ? `The margin over the next model is ΔBIC = ${f.margin.toFixed(1)} (above 10, “very strong”).` : `The margin over the next model is only ΔBIC = ${f.margin.toFixed(1)}, so these data <b>do not decisively</b> separate the models.`);
+      outlook();
+    };
+    $('drun').addEventListener('click', run); $('dsig').addEventListener('input', outlook);
+    $('dtar').addEventListener('change', () => $('dtext').value.trim() && run());
+    $('dclear').addEventListener('click', () => { $('dtext').value = ''; $('dout').hidden = true; $('dissues').innerHTML = ''; last = null; });
+    $('dfile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) { $('dtext').value = await f.text(); run(); } });
+    // synthetic example: made up here, with a known decay rate, and sent through the same parser as real data
+    $('dex').addEventListener('click', () => {
+      const t = tgt(), Emax = 2800, d = simulate({ kind: 'decay', pdotMsYr: -30, n: 45, sigmaS: 50, Emax: 2 * Emax, Pdays: t.periodDays, seed: 11 });
+      const rows = d.E.map((e, i) => { const E = e - Emax, y = d.y[i] - 0.5 * d.q * e * e + 0.5 * d.q * E * E; return `${(t.t0Bjd + t.periodDays * E + y / 86400).toFixed(6)},${d.sig[i].toFixed(1)}`; });
+      $('dtext').value = '# SYNTHETIC EXAMPLE: generated here with a true decay of -30 ms/yr. Not real data.\nbjd_tdb,sigma_s\n' + rows.join('\n'); run();
+    });
+  </script>
+  <script>
+    // ---------- flowchart downloads: restyled for white paper, saved as SVG or as a 3x PNG ----------
+    const PAPER = `text{font-family:Arial,Helvetica,sans-serif}.fc-node{fill:#fff;stroke:#3b4a7a;stroke-width:1.6}.fc-node.start{fill:#eaf2ff}.fc-node.end{fill:#fff4d6;stroke:#a77b00}.fc-node.dec{fill:#fff0e0;stroke:#b85c00}.fc-t{fill:#111;font-size:13.5px;font-weight:700}.fc-sub{fill:#444;font-size:11.5px}.fc-edge{stroke:#555;stroke-width:1.6;fill:none}.fc-arrow{fill:#555}.fc-lab{fill:#333;font-size:11.5px;font-style:italic;paint-order:stroke;stroke:#fff;stroke-width:4px}`;
+    const paperSvg = (svg) => {
+      const c = svg.cloneNode(true), w = +svg.dataset.w, h = +svg.dataset.h; c.setAttribute('width', w); c.setAttribute('height', h); c.removeAttribute('style'); c.removeAttribute('role');
+      c.querySelectorAll('a').forEach(a => a.replaceWith(...a.childNodes)); c.querySelectorAll('a title, g title').forEach(t => t.remove());
+      c.insertAdjacentHTML('afterbegin', `<style>${PAPER}</style><rect width="100%" height="100%" fill="#fff"/>`);
+      return { text: '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(c), w, h };
+    };
+    const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    document.querySelectorAll('[data-fc]').forEach(fig => fig.querySelectorAll('[data-dl]').forEach(btn => btn.addEventListener('click', () => {
+      const { text, w, h } = paperSvg(fig.querySelector('svg')), name = fig.id.replace('fc-', 'flowchart-');
+      if (btn.dataset.dl === 'svg') return save(new Blob([text], { type: 'image/svg+xml' }), name + '.svg');
+      const img = new Image(), k = 3; img.onload = () => { const cv = document.createElement('canvas'); cv.width = w * k; cv.height = h * k; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height); cv.toBlob(b => save(b, name + '.png'), 'image/png'); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text);
+    })));
+  </script>
   <script type="application/json" id="feasdata" set:html={JSON.stringify(targets.map(({ id, name, periodDays, transit, ephemeris, pdotMsPerYr }) => ({ id, name, periodDays, transit, t14: ephemeris?.t14Hours, t0: ephemeris?.t0Bjd, pdot: pdotMsPerYr })))} />
   <script>
     // ---------- feasibility calculator ----------
