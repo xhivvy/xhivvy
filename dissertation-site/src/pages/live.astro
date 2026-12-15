@@ -62,7 +62,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
 
   <section class="s" id="webcams" data-panel>
     <div class="grid c2" id="cams"></div>
-    {live.webcams.length === 0 && <aside class="callout todo"><span class="k">Webcam</span><div>No verified live camera URL is configured yet. Add one under <code>webcams</code> in <code>src/data/live.json</code> as <code>{`{"name":"…","type":"image","url":"…"}`}</code> and it will refresh every minute here.</div></aside>}
+    {live.webcams.length === 0 && <aside class="callout todo"><span class="k">Webcam</span><div>No live camera image is configured yet. To add one: open the CAHA webcams page below, right-click a camera image, choose “Copy image address”, and paste it as the <code>url</code> under <code>webcams</code> in <code>src/data/live.json</code> as <code>{`{"name":"…","type":"image","url":"…"}`}</code> and it will refresh every minute here.</div></aside>}
     <div class="grid c2" style="margin-top:14px">
       {live.links.map(l => <a class="card" href={l.url} target="_blank" rel="noopener" style="text-decoration:none"><span class="k">External</span><h3>{l.name} ↗</h3><p>{l.use}</p></a>)}
     </div>

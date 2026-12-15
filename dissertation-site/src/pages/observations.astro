@@ -15,11 +15,11 @@ const cols = [
   ['exposure_s', 'Exp (s)', 'n'], ['frames', 'Frames', 'n'], ['airmass_start', 'Airmass start', 'n'], ['airmass_end', 'Airmass end', 'n'], ['seeing_arcsec', 'Seeing (")', 'n'], ['status', 'Status', 's'], ['notes', 'Notes', 's'],
 ];
 const types = [...new Set(gallery.map(g => g.type))];
-const tabs = [{ id: 'plan', label: 'Fieldwork plan' }, { id: 'log', label: 'Log' }, { id: 'sky', label: 'Sky viewer' }, { id: 'gallery', label: 'Gallery' }, { id: 'telescopes', label: 'Telescopes' }];
-const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitudeDeg, targets: targets.map(({ id, name, ra, dec, periodDays, ephemeris, pdotMsPerYr }) => ({ id, name, ra, dec, periodDays, ephemeris, pdotMsPerYr })) };
+const tabs = [{ id: 'plan', label: 'Fieldwork plan' }, { id: 'sheet', label: 'Night sheet' }, { id: 'log', label: 'Log' }, { id: 'sky', label: 'Finder & comparison stars' }, { id: 'gallery', label: 'Gallery' }, { id: 'telescopes', label: 'Telescopes' }];
+const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitudeDeg, targets: targets.map(({ id, name, ra, dec, periodDays, ephemeris, pdotMsPerYr, transit }) => ({ id, name, ra, dec, periodDays, ephemeris, pdotMsPerYr, transit })) };
 ---
 <Base title="Calar Alto Observations" section="obs" eyebrow="Fieldwork"
-      lede="Observation log, image gallery and an interactive sky viewer for the three targets. Calar Alto Observatory (CAHA), Spain: 37.2236° N, 2.5462° W, 2,168 m.">
+      lede="Fieldwork plan, a printable night sheet, the observation log, finder charts and comparison stars for the three targets. Calar Alto Observatory (CAHA), Spain: 37.2236° N, 2.5462° W, 2,168 m.">
 
   <Tabs tabs={tabs} />
 
@@ -31,6 +31,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
       <label>Show <select id="pgr"><option value="use">Usable transits</option><option value="all">All transits</option></select></label>
       <button type="button" class="theme-btn" id="pcsv">Copy CSV</button>
     </div>
+    <p class="byline" style="margin:0 0 8px"><span class="swatch"></span> Outlined nights are the likely trip week (8–14 March). The UCD window runs 8–21 March.</p>
     <div id="nightgrid" class="nightgrid" aria-label="Usable transits by night"></div>
     <div class="tablewrap" style="margin-top:16px"><table class="obs" style="min-width:0">
       <thead><tr><th>Night</th><th>Target</th><th>Ingress</th><th>Mid-transit</th><th>Egress</th><th>Alt at mid</th><th>Sun</th><th>Moon</th><th>Coverage</th></tr></thead>
@@ -41,6 +42,17 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
     <p id="decay" class="byline"></p>
   </section>
 
+  <section class="s" id="sheet" data-panel>
+    <p class="panel-sub">One printable page for a night at the telescope: darkness, the transit in local time and UTC, an altitude chart, your comparison stars, a checklist and a blank log. Choose a night, then print or save as PDF.</p>
+    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px">
+      <label>Night <select id="shn"></select></label>
+      <label>Target <select id="sht"><option value="">Best transit that night</option>{targets.map(t => <option value={t.id}>{t.name}</option>)}</select></label>
+      <label>Minimum altitude <input type="range" id="shmin" min="15" max="60" step="1" /> <b id="shminv" class="mono"></b></label>
+      <button type="button" class="theme-btn" id="shprint">Print or save PDF</button>
+    </div>
+    <article class="sheet" id="sheetdoc" aria-label="Night sheet"></article>
+  </section>
+
   <section class="s" id="log" data-panel><header><span class="eyebrow">Observation log</span><h2>Nights at the telescope</h2></header>
     <div class="grid c4" style="margin-bottom:14px">
       <div class="card stat"><div class="n">{obsStats.nightsObserved} / 5</div><div class="l">nights observed</div></div>
@@ -48,6 +60,30 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
       <div class="card stat"><div class="n">{targets.length}</div><div class="l">targets</div></div>
       <div class="card stat"><div class="n" id="shown">{observations.length}</div><div class="l">rows shown</div></div>
     </div>
+    <details class="more" id="lf-wrap" open><summary>Add an entry</summary>
+      <form id="lf" class="lform" novalidate>
+        <label>Date (UTC, evening of the night)<input type="date" name="date" required /><small class="err" data-for="date"></small></label>
+        <label>Target<select name="target">{targets.map(t => <option>{t.name}</option>)}</select><small class="err" data-for="target"></small></label>
+        <label>Telescope<select name="telescope"><option>TBC</option><option>3.5 m</option><option>2.2 m</option><option>1.23 m</option></select></label>
+        <label>Instrument<input type="text" name="instrument" value="TBC" /></label>
+        <label>Filter<input type="text" name="filter" list="filters" placeholder="R" /><datalist id="filters"><option>B</option><option>V</option><option>R</option><option>I</option><option>g</option><option>r</option><option>i</option><option>z</option><option>Clear</option></datalist></label>
+        <label>Exposure (s)<input type="number" name="exposure_s" min="0" step="any" /><small class="err" data-for="exposure_s"></small></label>
+        <label>Frames<input type="number" name="frames" min="0" step="1" /><small class="err" data-for="frames"></small></label>
+        <label>Airmass at start<input type="number" name="airmass_start" min="1" max="5" step="0.01" /><small class="err" data-for="airmass_start"></small></label>
+        <label>Airmass at end<input type="number" name="airmass_end" min="1" max="5" step="0.01" /><small class="err" data-for="airmass_end"></small></label>
+        <label>Seeing (arcsec)<input type="number" name="seeing_arcsec" min="0" step="0.1" /><small class="err" data-for="seeing_arcsec"></small></label>
+        <label>Status<select name="status"><option>observed</option><option>planned</option><option>cancelled</option></select></label>
+        <label class="wide">Notes<input type="text" name="notes" placeholder="Clouds from 02:10, moved to backup target…" /></label>
+        <div class="wide"><button class="theme-btn" type="submit">Add to my entries</button> <span class="byline" id="lfmsg"></span></div>
+      </form>
+    </details>
+    <div id="mine" hidden>
+      <h3 class="subh">My entries <small class="byline">(saved in this browser)</small></h3>
+      <div class="tablewrap"><table class="obs" style="min-width:0" id="minetbl"><thead><tr><th>Date</th><th>Target</th><th>Telescope</th><th>Filter</th><th>Exp (s)</th><th>Frames</th><th>Airmass</th><th>Seeing</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="filters" style="margin-top:10px"><button type="button" class="theme-btn" id="mcopy">Copy CSV rows</button><button type="button" class="theme-btn" id="mdl">Download CSV</button></div>
+      <p class="byline" style="margin-top:8px">To make entries permanent on the site, paste the rows under the header line of <code>src/data/observations.csv</code>. The table and counters below read that file.</p>
+    </div>
+    <h3 class="subh">From observations.csv</h3>
     {obsStats.onlyExamples && <aside class="callout todo"><span class="k">Example data</span><div>Every row below is a labelled example so you can try sorting and filtering. Edit <code>src/data/observations.csv</code> (one line per exposure sequence, <code>status</code> = observed, planned, cancelled…) and rows with <code>status</code> other than <code>example</code> automatically feed the stats here and on the Overview.</div></aside>}
     <div class="filters">
       <input type="search" id="oq" placeholder="Search the log…" aria-label="Search observation log" />
@@ -75,7 +111,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
     <p class="byline" id="onone" hidden>No rows match.</p>
   </section>
 
-  <section class="s" id="sky" data-panel><header><span class="eyebrow">Sky viewer</span><h2>Target fields in Aladin Lite</h2></header>
+  <section class="s" id="sky" data-panel><header><span class="eyebrow">Finder</span><h2>Finder charts and comparison stars</h2></header>
     <p class="lede" style="margin-bottom:14px">Jump to a target, switch survey, and overlay a circle matching your detector's field of view to check for comparison stars. Positions are the SIMBAD ICRS J2000 coordinates stored in <code>src/data/targets.json</code> (* = not yet verified), and the live centre is shown below.</p>
     <div class="filters" id="skyctl">
       {targets.map(t => <button type="button" class="tagbtn" data-ra={t.ra} data-dec={t.dec} data-name={t.name} title={t.coordVerified ? 'SIMBAD coordinates' : 'Coordinates not yet verified'}>{t.name}{t.coordVerified ? '' : ' *'}</button>)}
@@ -84,6 +120,26 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
     </div>
     <div class="skybox"><div id="aladin" aria-label="Interactive sky map"></div><div class="skymsg" id="skymsg"><button type="button" class="theme-btn" id="skyload">Load sky viewer</button><small>Loads Aladin Lite and survey tiles from CDS (needs an internet connection).</small></div></div>
     <p class="byline" id="skyinfo" style="margin-top:8px">Centre: –</p>
+    <h3 class="subh">Comparison stars</h3>
+    <p class="panel-sub" style="margin-bottom:12px">Differential photometry needs comparison stars of similar brightness and colour to the target, well inside the detector and not blended. Fetch the field from Gaia DR3 (via VizieR) or paste your own table, and this ranks the candidates. The field of view circle above sets the field size.</p>
+    <div class="ocgrid">
+      <div class="card" style="--c: var(--c-obs)"><div class="filters" style="display:grid;gap:12px">
+        <label>Target <select id="cst">{targets.map(t => <option value={t.id}>{t.name}</option>)}</select></label>
+        <label>Target brightness (G mag) <input type="number" id="cmag" step="0.01" placeholder="from the fetch, or enter" /></label>
+        <label>Target colour (BP−RP, optional) <input type="number" id="ccol" step="0.01" /></label>
+        <label>Brightness window <b id="cmwv" class="mono"></b><input type="range" id="cmw" min="0.3" max="3" step="0.1" value="1" /></label>
+        <label>Colour window <b id="ccwv" class="mono"></b><input type="range" id="ccw" min="0.1" max="1" step="0.05" value="0.3" /></label>
+        <button type="button" class="theme-btn" id="cfetch">Fetch Gaia DR3 field</button>
+        <button type="button" class="theme-btn" id="crank">Rank pasted list</button>
+      </div></div>
+      <div class="card" style="--c: var(--c-obs)"><textarea id="ctext" rows="8" spellcheck="false" aria-label="Star table" placeholder="name,ra,dec,mag,bp-rp&#10;Gaia 123,97.6402,29.6715,11.74,0.81&#10;…"></textarea>
+        <p class="byline" id="cmsg" style="margin:8px 0 0" aria-live="polite">The fetch needs an internet connection and may be blocked on some networks. If it fails, paste a table instead (ra and dec in degrees).</p></div>
+    </div>
+    <div id="cout" hidden>
+      <div class="tablewrap" style="margin-top:14px"><table class="obs" style="min-width:0" id="ctbl"><thead><tr><th>Use</th><th>Star</th><th>RA (°)</th><th>Dec (°)</th><th>G</th><th>BP−RP</th><th>Δmag</th><th>Distance</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+      <div class="filters" style="margin-top:10px"><button type="button" class="theme-btn" id="ccopy">Copy chosen stars</button><button type="button" class="theme-btn" id="cshow">Show in sky viewer</button><span class="byline" id="cpicked"></span></div>
+      <p class="byline" style="margin-top:6px">Chosen stars are printed on the night sheet. A good set has 3 to 6 stars. Check that none is variable or saturated on your detector.</p>
+    </div>
   </section>
 
   <section class="s" id="gallery" data-panel><header><span class="eyebrow">Gallery</span><h2>Images, spectra and reduced data</h2></header>
@@ -130,7 +186,7 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
         const nights = {}; all.filter(r => r.grade !== 'no' && (!ptar.value || r.targetId === ptar.value)).forEach(r => (nights[nightKey(r.mid)] ??= []).push(r));
         const fmtN = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
         const keys = []; for (let t = start.getTime(); t < end.getTime(); t += 86400e3) keys.push(nightKey(new Date(t + 13 * 3600e3)));
-        $('nightgrid').innerHTML = [...new Set(keys)].map(k => { const rs = nights[k] ?? []; return `<div class="nightcell ${rs.length ? '' : 'empty'}"><b>${fmtN(k)}</b>${rs.map(r => `<span class="pill ${cls[r.grade]}" title="${lab[r.grade]}, mid ${uh(r.mid)} UTC">${r.target.replace('b', '')} ${hm(r.mid)}</span>`).join('') || '<small>none</small>'}</div>`; }).join('');
+        $('nightgrid').innerHTML = [...new Set(keys)].map(k => { const rs = nights[k] ?? []; return `<div class="nightcell ${rs.length ? '' : 'empty'}${k >= cfg.fieldwork.likelyStart && k <= cfg.fieldwork.likelyEnd ? ' likely' : ''}"><b>${fmtN(k)}</b>${rs.map(r => `<span class="pill ${cls[r.grade]}" title="${lab[r.grade]}, mid ${uh(r.mid)} UTC">${r.target.replace('b', '')} ${hm(r.mid)}</span>`).join('') || '<small>none</small>'}</div>`; }).join('');
         $('ptb').innerHTML = rows.map(r => `<tr class="${r.grade === 'full' ? 'best' : ''}"><td>${fmtN(nightKey(r.mid))}</td><td><b>${r.target}</b></td><td class="mono" title="${uh(r.ingress)} UTC">${hm(r.ingress)}</td><td class="mono" title="${uh(r.mid)} UTC">${hm(r.mid)}</td><td class="mono" title="${uh(r.egress)} UTC">${hm(r.egress)}</td><td class="mono">${r.pts.mid.alt.toFixed(0)}°</td><td class="mono">${r.pts.mid.sun.toFixed(0)}°</td><td class="mono">${r.sepMoon.toFixed(0)}° · ${(r.moonIllum * 100).toFixed(0)}%${r.moonAlt < 0 ? ' (down)' : ''}</td><td><span class="pill ${cls[r.grade]}">${lab[r.grade]}</span></td></tr>`).join('') || '<tr><td colspan="9">No transits match.</td></tr>';
         const n = all.filter(r => r.grade === 'full' || r.grade === 'good').length;
         $('pnote').textContent = `${rows.length} transit(s) shown; ${n} have a full transit in the window above ${minAlt}°.`;
@@ -219,5 +275,161 @@ const cfg = { site: live.site, fieldwork: live.fieldwork, minAlt: live.minAltitu
     document.querySelectorAll('#skyctl [data-ra]').forEach(b => b.addEventListener('click', async () => { await start(); if (aladin) { document.querySelectorAll('#skyctl [data-ra]').forEach(x => x.classList.toggle('on', x === b)); goto(+b.dataset.ra, +b.dataset.dec); } }));
     document.getElementById('survey').addEventListener('change', e => aladin && aladin.setBaseImageLayer(e.target.value));
     document.getElementById('fov').addEventListener('input', drawFov);
+    document.addEventListener('showcomps', async (e) => {
+      await start(); if (!aladin) return; const { target, stars } = e.detail; goto(target.ra, target.dec);
+      try { const cat = A.catalog({ name: 'Comparison stars', sourceSize: 14, color: '#6ee9b0' }); aladin.addCatalog(cat); cat.addSources(stars.map(s => A.source(s.ra, s.dec, { name: s.name }))); } catch (err) { info.textContent = 'Could not draw markers: ' + err.message; }
+    });
+  </script>
+
+  <script>
+    // ---------- printable night sheet ----------
+    import * as S from '../lib/sky.js';
+    {
+      const $ = (i) => document.getElementById(i), cfg = JSON.parse($('plancfg').textContent), tz = cfg.site.tz, obs = S.makeObserver(cfg.site);
+      const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const fmtN = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const nightKey = (d) => S.wall(new Date(d.getTime() - 12 * 3600e3), tz).slice(0, 10), order = { full: 3, good: 2, partial: 1, no: 0 };
+      const lab = { full: 'Full transit with an hour of dark baseline', good: 'Full transit', partial: 'Partial transit', no: 'Not observable' };
+      const loc = (d) => (d ? S.fmtZoned(d, tz) : '–'), utc = (d) => (d ? d.toISOString().slice(11, 16) : '–'), both = (d) => (d ? `${loc(d)} <span style="color:#555b75">(${utc(d)} UT)</span>` : 'does not occur');
+      const dms = (d) => { const a = Math.abs(d), D = Math.floor(a), m = (a - D) * 60, M = Math.floor(m); return `${d < 0 ? '−' : '+'}${String(D).padStart(2, '0')}° ${String(M).padStart(2, '0')}′ ${((m - M) * 60).toFixed(0).padStart(2, '0')}″`; };
+      const nights = []; for (let t = Date.parse(cfg.fieldwork.start + 'T12:00:00Z'); t <= Date.parse(cfg.fieldwork.end + 'T12:00:00Z'); t += 864e5) nights.push(new Date(t).toISOString().slice(0, 10));
+      const fw = cfg.fieldwork, inLikely = (k) => k >= fw.likelyStart && k <= fw.likelyEnd;
+      $('shn').innerHTML = `<optgroup label="Likely trip week">${nights.filter(inLikely).map(k => `<option value="${k}">${fmtN(k)}</option>`).join('')}</optgroup><optgroup label="Rest of the window">${nights.filter(k => !inLikely(k)).map(k => `<option value="${k}">${fmtN(k)}</option>`).join('')}</optgroup>`;
+      $('shmin').value = cfg.minAlt;
+      // default night: the best grade of the primary target in the likely week
+      { const start = S.zonedToUtc(...fw.start.split('-').map(Number), 12, 0, tz), end = S.zonedToUtc(...fw.end.split('-').map(Number).map((v, i) => (i === 2 ? v + 1 : v)), 12, 0, tz);
+        const all = S.transitSchedule(obs, [cfg.targets[0]], start, end, { minAlt: cfg.minAlt }).filter(r => inLikely(nightKey(r.mid))).sort((a, b) => order[b.grade] - order[a.grade] || a.mid - b.mid);
+        $('shn').value = all.length && all[0].grade !== 'no' ? nightKey(all[0].mid) : fw.likelyStart; }
+      const chart = (grid, ti, tr, minAlt) => {
+        const W = 720, H = 200, L = 34, R = 10, T = 10, B = 26, n = grid.times.length, sunDown = grid.sun.findIndex(v => v < -0.833), sunUp = n - 1 - [...grid.sun].reverse().findIndex(v => v < -0.833);
+        const i0 = Math.max(0, sunDown - 12), i1 = Math.min(n - 1, sunUp + 12), t0 = grid.times[i0].getTime(), t1 = grid.times[i1].getTime();
+        const X = (ms) => L + ((ms - t0) / (t1 - t0)) * (W - L - R), Y = (a) => T + (1 - Math.max(0, Math.min(90, a)) / 90) * (H - T - B);
+        const band = (v) => (v < -18 ? '#cfd5e8' : v < -12 ? '#e1e5f2' : v < -6 ? '#eef0f8' : v < -0.833 ? '#f7f8fc' : '#fff');
+        let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Altitude of the target through the night" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="10">`;
+        for (let i = i0; i < i1; i++) o += `<rect x="${X(grid.times[i].getTime()).toFixed(1)}" y="${T}" width="${(X(grid.times[i + 1].getTime()) - X(grid.times[i].getTime()) + 0.6).toFixed(1)}" height="${H - T - B}" fill="${band(grid.sun[i])}"/>`;
+        [0, 30, 60, 90].forEach(a => (o += `<line x1="${L}" x2="${W - R}" y1="${Y(a)}" y2="${Y(a)}" stroke="#b9c0d8" stroke-width=".6"/><text x="${L - 4}" y="${Y(a) + 3}" text-anchor="end" fill="#555b75">${a}°</text>`));
+        const off = S.tzOffsetMin(grid.times[(i0 + i1) >> 1], tz) * 60000;
+        for (let t = Math.ceil((t0 + off) / 3600e3) * 3600e3 - off; t <= t1; t += 3600e3) { const hh = new Date(t + off).getUTCHours(); o += `<line x1="${X(t)}" x2="${X(t)}" y1="${H - B}" y2="${H - B + 4}" stroke="#555b75"/><text x="${X(t)}" y="${H - B + 14}" text-anchor="middle" fill="#555b75">${String(hh).padStart(2, '0')}</text>`; }
+        if (tr) { const half = cfg.targets[ti].ephemeris.t14Hours / 2 * 3600e3, m = tr.mid.getTime();
+          o += `<rect x="${X(m - half - 3600e3)}" y="${T}" width="${X(m + half + 3600e3) - X(m - half - 3600e3)}" height="${H - T - B}" fill="#ffb000" opacity=".16"/><rect x="${X(m - half)}" y="${T}" width="${X(m + half) - X(m - half)}" height="${H - T - B}" fill="#ffb000" opacity=".35"/>`; }
+        o += `<line x1="${L}" x2="${W - R}" y1="${Y(minAlt)}" y2="${Y(minAlt)}" stroke="#b03a00" stroke-dasharray="5 3" stroke-width="1.2"/><text x="${W - R - 2}" y="${Y(minAlt) - 3}" text-anchor="end" fill="#b03a00">minimum altitude ${minAlt}°</text>`;
+        const pts = (arr) => arr.slice(i0, i1 + 1).map((p, k) => `${X(grid.times[i0 + k].getTime()).toFixed(1)},${Y(p).toFixed(1)}`).join(' ');
+        o += `<polyline points="${pts(grid.moon.map(m => m.alt))}" fill="none" stroke="#7b8197" stroke-dasharray="3 3" stroke-width="1.2"/><polyline points="${pts(grid.targets[ti].map(p => p.alt))}" fill="none" stroke="#12348f" stroke-width="2.2"/>`;
+        o += `<text x="${L + 4}" y="${T + 11}" fill="#12348f" font-weight="700">${esc(cfg.targets[ti].name)}</text><text x="${L + 4}" y="${T + 23}" fill="#7b8197">Moon (dashed). Shading: darker = deeper twilight. Orange: transit, lighter orange: 1 h baseline either side. Hours are local time.</text></svg>`;
+        return o;
+      };
+      const render = () => {
+        const dateStr = $('shn').value, minAlt = +$('shmin').value; $('shminv').textContent = minAlt + '°';
+        const grid = S.nightGrid(obs, cfg.targets, dateStr, tz, 4), sched = S.transitSchedule(obs, cfg.targets, grid.t0, grid.t1, { minAlt }).filter(r => r.mid >= grid.t0 && r.mid < grid.t1);
+        const best = [...sched].sort((a, b) => order[b.grade] - order[a.grade] || a.mid - b.mid)[0], tid = $('sht').value || best?.targetId || cfg.targets[0].id, ti = cfg.targets.findIndex(x => x.id === tid), t = cfg.targets[ti];
+        const tr = sched.filter(r => r.targetId === tid).sort((a, b) => order[b.grade] - order[a.grade] || a.mid - b.mid)[0], others = sched.filter(r => r !== tr && r.grade !== 'no');
+        const first = (fn) => { for (let i = 1; i < grid.times.length; i++) if (fn(grid.sun[i - 1], grid.sun[i])) return grid.times[i]; return null; }, dn = (lv) => first((a, b) => a > lv && b <= lv), up = (lv) => first((a, b) => a < lv && b >= lv);
+        const mid = grid.times[(grid.times.length / 2) | 0], mo = S.moon(obs, tr ? tr.mid : mid), off = S.tzOffsetMin(mid, tz) / 60;
+        const e = t.ephemeris, comps = (() => { try { return (JSON.parse(localStorage.getItem('compstars-v1') ?? '{}')[tid]) ?? []; } catch { return []; } })();
+        const bjd = tr ? e.t0Bjd + tr.epoch * t.periodDays : null, dPdE = t.pdotMsPerYr ? (t.pdotMsPerYr / 1000 / (365.25 * 86400)) * t.periodDays * 86400 : 0, shift = tr && t.pdotMsPerYr ? 0.5 * dPdE * tr.epoch * tr.epoch / 60 : null;
+        const sm = S.summarise(grid, [t], minAlt, tz)[0], altAt = (d) => S.altAz(obs, d, t.ra, t.dec).alt;
+        const chk = ['Flats at dusk and bias frames; dark frames if the camera needs them', 'Check the computer clock against UTC (an error here is a timing error)', 'Focus; check guiding and the field against the finder chart', 'Comparison stars all on the detector, none saturated', 'Note the peak counts as a fraction of the saturation level', 'Log seeing and airmass every 30 minutes', 'Do not stop before the post-egress baseline', 'Write down clouds, tracking trouble and any gaps with the UTC time', 'Copy the night’s data to two places before leaving', 'Enter the night in the observation log'];
+        $('sheetdoc').innerHTML = `
+          <h2>Night sheet: ${esc(t.name)}</h2>
+          <p class="sub">Night of ${fmtN(dateStr)} ${dateStr.slice(0, 4)}, ${esc(cfg.site.name)}, ${cfg.site.lat.toFixed(4)}° N ${Math.abs(cfg.site.lon).toFixed(4)}° W, ${cfg.site.heightM} m. Local time = UTC${off >= 0 ? '+' : '−'}${Math.abs(off)} (CET, summer time from 28 March).</p>
+          <h4>The transit</h4>
+          ${tr ? `<div class="kv"><div><span>Ingress</span><b>${loc(tr.ingress)} (${utc(tr.ingress)} UT)</b></div><div><span>Mid-transit</span><b>${loc(tr.mid)} (${utc(tr.mid)} UT)</b></div><div><span>Egress</span><b>${loc(tr.egress)} (${utc(tr.egress)} UT)</b></div><div><span>Altitude at mid</span><b>${tr.pts.mid.alt.toFixed(0)}°</b></div><div><span>Airmass at mid</span><b>${tr.pts.mid.alt > 0 ? S.airmass(tr.pts.mid.alt).toFixed(2) : '–'}</b></div><div><span>Predicted mid, BJD<sub>TDB</sub></span><b>${bjd.toFixed(5)}</b></div></div>
+            <p style="margin:6px 0 0"><span class="big">${lab[tr.grade]}.</span> Suggested run: start ${loc(new Date(tr.ingress.getTime() - 3600e3))} (${utc(new Date(tr.ingress.getTime() - 3600e3))} UT), stop ${loc(new Date(tr.egress.getTime() + 3600e3))} (${utc(new Date(tr.egress.getTime() + 3600e3))} UT). Altitude at the start ${altAt(new Date(tr.ingress.getTime() - 3600e3)).toFixed(0)}°, at the end ${altAt(new Date(tr.egress.getTime() + 3600e3)).toFixed(0)}°.${tr.grade === 'partial' ? ` <span class="warn">${tr.pts.mid.alt < minAlt ? `Below ${minAlt}° at mid-transit.` : 'Part of the transit is lost to twilight or low altitude.'}</span>` : ''}${tr.grade === 'no' ? ` <span class="warn">${tr.pts.mid.alt < minAlt ? `Below ${minAlt}° at mid-transit` : 'Not in dark sky'}: not observable.</span>` : ''}${shift !== null ? ` If the orbit is decaying at ${t.pdotMsPerYr} ms/yr the transit would arrive about ${Math.abs(shift).toFixed(0)} min ${shift < 0 ? 'earlier' : 'later'} than this linear prediction (indicative).` : ''}</p>`
+            : `<p><span class="warn">No transit of ${esc(t.name)} falls in this night.</span> Highest altitude while dark: ${sm.maxAlt.toFixed(0)}° at ${loc(sm.maxTime)}.</p>`}
+          ${others.length ? `<p style="margin:4px 0 0">Other usable transits this night: ${others.map(r => `${esc(r.target)} mid ${loc(r.mid)} (${utc(r.mid)} UT, ${r.grade === 'partial' ? 'partial' : 'full'})`).join('; ')}.</p>` : ''}
+          <h4>Darkness and Moon</h4>
+          <table><tr><th></th><th>Sunset</th><th>Civil</th><th>Nautical</th><th>Astronomical</th><th>Astronomical</th><th>Nautical</th><th>Civil</th><th>Sunrise</th></tr>
+          <tr><th>Local (UT)</th>${[dn(-0.833), dn(-6), dn(-12), dn(-18), up(-18), up(-12), up(-6), up(-0.833)].map(d => `<td>${d ? `${loc(d)}<br><span style="color:#555b75">${utc(d)}</span>` : '–'}</td>`).join('')}</tr></table>
+          <p style="margin:4px 0 0">Moon ${(mo.illum * 100).toFixed(0)}% lit${tr ? `, ${S.separationDeg(t.ra, t.dec, mo.ra, mo.dec).toFixed(0)}° from the target at mid-transit, altitude ${mo.alt.toFixed(0)}°` : ''}${mo.alt < 0 ? ' (below the horizon)' : ''}. Dark time above ${minAlt}°: ${sm.darkHours.toFixed(1)} h.</p>
+          <h4>Altitude through the night</h4>${chart(grid, ti, tr, minAlt)}
+          <h4>Target</h4>
+          <div class="kv"><div><span>RA (ICRS)</span><b>${S.hms(t.ra / 15, 1)}</b></div><div><span>Dec</span><b>${dms(t.dec)}</b></div><div><span>Period</span><b>${t.periodDays} d</b></div><div><span>Transit duration</span><b>${e.t14Hours} h</b></div><div><span>Depth (k²)</span><b>${t.transit ? (t.transit.k ** 2 * 100).toFixed(2) + '%' : '–'}</b></div><div><span>Epoch of this transit</span><b>${tr ? tr.epoch : '–'}</b></div></div>
+          <h4>Set-up (fill in)</h4>
+          <div class="fill"><div>Telescope</div><div>Instrument</div><div>Filter</div><div>Binning / readout</div><div>Exposure (s)</div><div>Cadence incl. overhead (s)</div></div>
+          <h4>Comparison stars</h4>
+          <table><tr><th>#</th><th>Star</th><th>RA (°)</th><th>Dec (°)</th><th>G</th><th>BP−RP</th><th>Peak counts</th></tr>${(comps.length ? comps : [0, 1, 2, 3]).map((c, i) => `<tr class="${comps.length ? '' : 'blank'}"><td>${i + 1}</td><td>${comps.length ? esc(c.name) : ''}</td><td>${comps.length ? c.ra.toFixed(5) : ''}</td><td>${comps.length ? c.dec.toFixed(5) : ''}</td><td>${comps.length ? c.mag.toFixed(2) : ''}</td><td>${comps.length && c.col != null ? c.col.toFixed(2) : ''}</td><td></td></tr>`).join('')}</table>
+          <h4>Checklist</h4><ul class="chk">${chk.map(c => `<li>${c}</li>`).join('')}</ul>
+          <h4>Log</h4>
+          <table><tr><th>UT</th><th>Frames</th><th>Airmass</th><th>Seeing</th><th>Peak</th><th>Notes</th></tr>${'<tr class="blank"><td></td><td></td><td></td><td></td><td></td><td style="width:42%"></td></tr>'.repeat(11)}</table>`;
+      };
+      ['shn', 'sht', 'shmin'].forEach(i => $(i).addEventListener('input', render)); window.addEventListener('compschange', render);
+      $('shprint').addEventListener('click', () => window.print());
+      render();
+    }
+  </script>
+  <script>
+    // ---------- observing log entry form ----------
+    import { validate, toCsv, COLS } from '../lib/obslog.js';
+    {
+      const $ = (i) => document.getElementById(i), f = $('lf'), KEY = 'obslog-v1', DRAFT = 'obslog-draft-v1';
+      const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') ?? d; } catch { return d; } }, sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const get = () => Object.fromEntries(COLS.map(c => [c, (f.elements[c]?.value ?? '').trim()]));
+      const draft = ld(DRAFT, null); if (draft) COLS.forEach(c => { if (f.elements[c] && draft[c] !== undefined) f.elements[c].value = draft[c]; });
+      if (!f.elements.date.value) f.elements.date.value = new Date().toISOString().slice(0, 10);
+      f.addEventListener('input', () => sv(DRAFT, get()));
+      const pill = { observed: 'observed', planned: 'planned', cancelled: 'example' };
+      const paint = () => {
+        const rows = ld(KEY, []).sort((a, b) => a.date.localeCompare(b.date)); $('mine').hidden = !rows.length;
+        $('minetbl').tBodies[0].innerHTML = rows.map((r, i) => `<tr><td class="mono">${esc(r.date)}</td><td><b>${esc(r.target)}</b></td><td>${esc(r.telescope)}</td><td>${esc(r.filter)}</td><td>${esc(r.exposure_s)}</td><td>${esc(r.frames)}</td><td>${esc(r.airmass_start)}${r.airmass_end ? '→' + esc(r.airmass_end) : ''}</td><td>${esc(r.seeing_arcsec)}</td><td><span class="pill ${pill[r.status]}">${esc(r.status)}</span></td><td class="notes">${esc(r.notes)}</td><td><button type="button" class="x" data-i="${i}" aria-label="Delete entry" style="background:none;border:0;color:var(--faint);cursor:pointer">✕</button></td></tr>`).join('');
+      };
+      f.addEventListener('submit', (e) => {
+        e.preventDefault(); const r = get(), err = validate(r);
+        f.querySelectorAll('.err').forEach(x => (x.textContent = err[x.dataset.for] ?? '')); [...f.elements].forEach(el => el.classList?.toggle('bad', !!err[el.name]));
+        if (Object.keys(err).length) { $('lfmsg').textContent = 'Fix the marked fields.'; return; }
+        const rows = ld(KEY, []); rows.push(r); sv(KEY, rows); ['frames', 'airmass_start', 'airmass_end', 'seeing_arcsec', 'notes'].forEach(c => (f.elements[c].value = '')); sv(DRAFT, get()); $('lfmsg').textContent = 'Added.'; paint();
+      });
+      $('minetbl').addEventListener('click', (e) => { const b = e.target.closest('.x'); if (!b) return; const rows = ld(KEY, []).sort((a, b2) => a.date.localeCompare(b2.date)); rows.splice(+b.dataset.i, 1); sv(KEY, rows); paint(); });
+      $('mcopy').addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(toCsv(ld(KEY, []).sort((a, b2) => a.date.localeCompare(b2.date)), false)); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Copy failed'; } setTimeout(() => (b.textContent = 'Copy CSV rows'), 1500); });
+      $('mdl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toCsv(ld(KEY, []).sort((x, y) => x.date.localeCompare(y.date)))], { type: 'text/csv' })); a.download = 'my-observations.csv'; document.body.append(a); a.click(); a.remove(); });
+      paint();
+    }
+  </script>
+  <script>
+    // ---------- comparison stars ----------
+    import { parseCatalog, rankStars, findTarget } from '../lib/compstars.js';
+    {
+      const $ = (i) => document.getElementById(i), cfg = JSON.parse($('plancfg').textContent), KEY = 'compstars-v1';
+      const ld = () => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } }, sv = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+      const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const tgt = () => cfg.targets.find(t => t.id === $('cst').value), fov = () => +document.getElementById('fov').value;
+      let stars = [], ranked = [], chosen = [];
+      const key = (s) => `${s.name}|${s.ra.toFixed(5)}`;
+      const say = (m) => ($('cmsg').textContent = m);
+      const paint = () => {
+        const win = +$('cmw').value, cw = +$('ccw').value; $('cmwv').textContent = '± ' + win.toFixed(1); $('ccwv').textContent = '± ' + cw.toFixed(2);
+        $('cout').hidden = !ranked.length; if (!ranked.length) return;
+        const set = new Set(chosen.map(key));
+        $('ctbl').tBodies[0].innerHTML = ranked.slice(0, 30).map((s, i) => `<tr class="${s.ok ? 'best' : ''}"><td><input type="checkbox" data-i="${i}" ${set.has(key(s)) ? 'checked' : ''} aria-label="Use ${esc(s.name)}" /></td><td><b>${esc(s.name)}</b></td><td class="mono">${s.ra.toFixed(5)}</td><td class="mono">${s.dec.toFixed(5)}</td><td class="mono">${s.mag.toFixed(2)}</td><td class="mono">${s.col != null ? s.col.toFixed(2) : '–'}</td><td class="mono">${s.dmag >= 0 ? '+' : ''}${s.dmag.toFixed(2)}</td><td class="mono">${(s.sep / 60).toFixed(1)}′</td><td class="notes">${s.ok ? 'suitable' : esc(s.flags.join(', '))}</td></tr>`).join('');
+        $('cpicked').textContent = `${chosen.length} chosen for ${tgt().name}`;
+      };
+      const rank = () => {
+        const t = tgt(), mag = parseFloat($('cmag').value), col = $('ccol').value === '' ? null : parseFloat($('ccol').value);
+        if (!stars.length) { say('Fetch the field or paste a table first.'); return; } if (!Number.isFinite(mag)) { say('Enter the target’s G magnitude (or fetch the field, which fills it in).'); return; }
+        ranked = rankStars(stars, { ra: t.ra, dec: t.dec, mag, col }, { fovArcmin: fov(), magWin: +$('cmw').value, colWin: +$('ccw').value });
+        chosen = ld()[t.id] ?? []; if (!chosen.length) { chosen = ranked.filter(s => s.ok).slice(0, 5).map(({ name, ra, dec, mag, col }) => ({ name, ra, dec, mag, col })); persist(); }
+        say(`${ranked.length} candidates in a ${fov()}′ field, ${ranked.filter(s => s.ok).length} suitable. The best five are ticked; change them as you like.`); paint();
+      };
+      const persist = () => { const o = ld(); o[tgt().id] = chosen; sv(o); window.dispatchEvent(new Event('compschange')); };
+      $('ctbl').addEventListener('change', (e) => { const i = e.target.dataset.i; if (i === undefined) return; const s = ranked[+i], o = { name: s.name, ra: s.ra, dec: s.dec, mag: s.mag, col: s.col }; chosen = e.target.checked ? [...chosen.filter(c => key(c) !== key(s)), o] : chosen.filter(c => key(c) !== key(s)); persist(); $('cpicked').textContent = `${chosen.length} chosen for ${tgt().name}`; });
+      const load = (text) => { const r = parseCatalog(text); stars = r.stars; if (r.issues.length) say(r.issues.slice(0, 2).join(' ')); return r; };
+      $('crank').addEventListener('click', () => { const r = load($('ctext').value); if (stars.length) { const t = tgt(), me = findTarget(stars, t); if (me && $('cmag').value === '') { $('cmag').value = me.mag; if (me.col != null) $('ccol').value = me.col; } rank(); } else if (!r.issues.length) say('Paste a table first.'); });
+      $('cfetch').addEventListener('click', async (e) => {
+        const b = e.currentTarget, t = tgt(), o = b.textContent; b.disabled = true; b.textContent = 'Fetching…';
+        try {
+          const adql = `SELECT TOP 1500 Source, RA_ICRS, DE_ICRS, Gmag, "BP-RP" FROM "I/355/gaiadr3" WHERE 1=CONTAINS(POINT('ICRS',RA_ICRS,DE_ICRS),CIRCLE('ICRS',${t.ra},${t.dec},${(fov() / 2 / 60).toFixed(5)})) AND Gmag IS NOT NULL ORDER BY Gmag`;
+          const res = await fetch('https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?' + new URLSearchParams({ REQUEST: 'doQuery', LANG: 'ADQL', FORMAT: 'csv', QUERY: adql }), { signal: AbortSignal.timeout(25000) });
+          if (!res.ok) throw new Error('VizieR answered HTTP ' + res.status); const text = await res.text(); $('ctext').value = text;
+          const r = load(text); if (!stars.length) throw new Error(r.issues[0] ?? 'No stars came back.');
+          const me = findTarget(stars, t); if (me) { $('cmag').value = me.mag; $('ccol').value = me.col ?? ''; }
+          rank();
+        } catch (err) { say(`Could not fetch the field (${err.message}). Check your connection, or paste a table from Gaia, SIMBAD or Aladin instead.`); } finally { b.disabled = false; b.textContent = o; }
+      });
+      ['cmw', 'ccw'].forEach(i => $(i).addEventListener('input', () => (ranked.length ? rank() : paint()))); document.getElementById('fov').addEventListener('change', () => ranked.length && rank());
+      $('cst').addEventListener('change', () => { ranked = []; stars = []; $('cmag').value = ''; $('ccol').value = ''; $('ctext').value = ''; chosen = ld()[tgt().id] ?? []; say(chosen.length ? `${chosen.length} comparison stars saved for ${tgt().name}.` : 'Fetch the field or paste a table.'); paint(); });
+      $('ccopy').addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText('name,ra,dec,G,BP-RP\n' + chosen.map(s => [s.name, s.ra.toFixed(6), s.dec.toFixed(6), s.mag.toFixed(2), s.col ?? ''].join(',')).join('\n')); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Copy failed'; } setTimeout(() => (b.textContent = 'Copy chosen stars'), 1500); });
+      $('cshow').addEventListener('click', () => { document.dispatchEvent(new CustomEvent('showcomps', { detail: { target: tgt(), stars: chosen } })); $('aladin').scrollIntoView({ block: 'center' }); });
+      chosen = ld()[tgt().id] ?? []; if (chosen.length) say(`${chosen.length} comparison stars saved for ${tgt().name}.`); paint();
+    }
   </script>
 </Base>
